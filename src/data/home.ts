@@ -1,7 +1,7 @@
 import type { Dictionary } from '@/i18n/en'
 
 /**
- * Non-translatable homepage configuration: ordering, links, and images.
+ * Non-translatable configuration for the seven service categories and the process.
  * All visible copy lives in the i18n dictionaries under matching keys.
  */
 
@@ -10,78 +10,32 @@ export type ServiceId = keyof Dictionary['services']
 
 export interface PillarConfig {
   id: PillarId
-  to: string
-  image: string
-  imageWidth: number
-  imageHeight: number
-  /** object-position utility for the cropped image. */
-  imagePosition?: string
-  /** Existing service pages grouped under this practice. */
-  serviceIds: ServiceId[]
+  /** Service page for the category. */
+  main: ServiceId
+  /** Related service pages listed under it. */
+  also: ServiceId[]
 }
 
 export const pillars: PillarConfig[] = [
-  {
-    id: 'software',
-    to: '/services/custom-web-applications',
-    image: '/custom-business-website.jpg',
-    imageWidth: 1024,
-    imageHeight: 1024,
-    serviceIds: ['custom-web-applications', 'saas-product-development', 'ai-enabled-solutions'],
-  },
-  {
-    id: 'automation',
-    to: '/services/business-automation',
-    image: '/business-workflow-automation.jpg',
-    imageWidth: 4818,
-    imageHeight: 3215,
-    serviceIds: ['business-automation', 'api-system-integrations'],
-  },
-  {
-    id: 'data',
-    to: '/services/business-intelligence-analytics',
-    image: '/sales-overview.png',
-    imageWidth: 1170,
-    imageHeight: 661,
-    imagePosition: 'object-left-top',
-    serviceIds: ['business-intelligence-analytics'],
-  },
-  {
-    id: 'management',
-    to: '/products',
-    image: '/inventory-management-system.jpg',
-    imageWidth: 800,
-    imageHeight: 533,
-    serviceIds: ['ecommerce-development', 'maintenance-support'],
-  },
+  { id: 'software', main: 'custom-software-development', also: ['maintenance-support'] },
+  { id: 'web', main: 'custom-web-applications', also: ['ecommerce-development'] },
+  { id: 'data', main: 'business-intelligence-analytics', also: [] },
+  { id: 'automation', main: 'business-automation', also: [] },
+  { id: 'saas', main: 'saas-product-development', also: [] },
+  { id: 'integration', main: 'api-system-integrations', also: [] },
+  { id: 'ai', main: 'ai-enabled-solutions', also: [] },
 ]
 
-/** Technologies the team works with (from published roles and delivered work). */
-export const technologies = [
-  'React',
-  'TypeScript',
-  'JavaScript',
-  'Node.js',
-  'Express',
-  'MongoDB',
-  'REST APIs',
-  'Tailwind CSS',
-  'Vite',
-  'Power BI',
-  'DAX',
-  'Data modeling',
-]
+/** Published projects that show a service in use. Services without one simply show none. */
+export const serviceProjects: Partial<Record<ServiceId, string[]>> = {
+  'custom-software-development': ['hydroseal-erp'],
+  'custom-web-applications': ['halal-world-depot', 'inkline-apparel'],
+  'ecommerce-development': ['show-tote', 'skinnydipped', 'halal-world-depot', 'inkline-apparel'],
+  'business-intelligence-analytics': ['fleet-cost-maintenance-dashboard', 'regional-sales-dashboard'],
+}
 
 export type ProcessStepId = keyof Dictionary['home']['process']['steps']
-export const processOrder: ProcessStepId[] = ['discover', 'design', 'build', 'launch']
-
-export type ShowcaseProductId = keyof Dictionary['home']['products']['items']
-export const showcaseProducts: ShowcaseProductId[] = [
-  'hr-employee-management-system',
-  'inventory-management-system',
-  'business-kpi-dashboard',
-  'business-workflow-automation',
-]
+export const processOrder: ProcessStepId[] = ['understand', 'identify', 'define', 'build', 'deploy', 'support']
 
 export const solutionLinks = [
   { id: 'hr', to: '/products/hr-employee-management-system' },
@@ -89,23 +43,3 @@ export const solutionLinks = [
   { id: 'kpi', to: '/products/business-kpi-dashboard' },
   { id: 'saas', to: '/services/saas-product-development' },
 ] as const
-
-export type HeroSlideId = keyof Dictionary['home']['hero']['slides']
-
-export interface HeroSlide {
-  id: HeroSlideId
-  image: string
-  /** object-position utility for the full-bleed crop. */
-  imagePosition: string
-  to: string
-}
-
-export const heroSlides: HeroSlide[] = [
-  { id: 'overview', image: '/business-kpi-dashboard.jpg', imagePosition: 'object-center', to: '/portfolio' },
-  { id: 'software', image: '/custom-business-website.jpg', imagePosition: 'object-center', to: '/services/custom-web-applications' },
-  { id: 'automation', image: '/business-workflow-automation.jpg', imagePosition: 'object-center', to: '/services/business-automation' },
-  { id: 'ecommerce', image: '/show-tote.png', imagePosition: 'object-[88%_center]', to: '/portfolio#show-tote' },
-]
-
-/** Autoplay interval for the hero slider, in milliseconds. */
-export const HERO_INTERVAL = 6500

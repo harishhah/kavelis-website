@@ -34,7 +34,6 @@ export const marketplaceProducts: MarketplaceProduct[] = [
   {
     id: 'inventory-management-system',
     name: 'Inventory Management System',
-    image: '/inventory-management-system.jpg',
     categoryId: 'business-management',
     description:
       'Track stock levels, locations, and movements in one system — built for small warehouses and retail operations.',
@@ -66,14 +65,12 @@ export const marketplaceProducts: MarketplaceProduct[] = [
       'Hosting and server costs (quoted separately)',
       'Optional ongoing maintenance and support',
     ],
-    visual: 'dashboard',
     relatedServiceId: 'custom-web-applications',
     isPlaceholder: false,
   },
   {
     id: 'hr-employee-management-system',
     name: 'HR & Employee Management System',
-    image: '/hr-employee-management-system.jpg',
     categoryId: 'business-management',
     description:
       'Manage employee records, leave, and basic HR workflows in a secure internal system.',
@@ -102,14 +99,12 @@ export const marketplaceProducts: MarketplaceProduct[] = [
       { name: 'Employee self-service portal', price: 'Starting at $249' },
     ],
     recurringCosts: ['Hosting (quoted separately)', 'Optional maintenance'],
-    visual: 'portal',
     relatedServiceId: 'custom-web-applications',
     isPlaceholder: false,
   },
   {
     id: 'crm-software',
     name: 'CRM Software',
-    image: '/crm-software.jpg',
     categoryId: 'business-management',
     description:
       'A customer relationship system for contacts, deals, and follow-ups — shaped around your sales process.',
@@ -138,14 +133,12 @@ export const marketplaceProducts: MarketplaceProduct[] = [
       { name: 'Lead capture forms', price: 'Starting at $149' },
     ],
     recurringCosts: ['Hosting (quoted separately)', 'Optional support retainer'],
-    visual: 'dashboard',
     relatedServiceId: 'custom-web-applications',
     isPlaceholder: false,
   },
   {
     id: 'invoicing-billing-system',
     name: 'Invoicing & Billing System',
-    image: '/invoicing-billing-system.jpg',
     categoryId: 'business-management',
     description:
       'Create invoices, track payments, and manage billing records without juggling spreadsheets.',
@@ -174,7 +167,6 @@ export const marketplaceProducts: MarketplaceProduct[] = [
       { name: 'Accounting software export', price: 'Starting at $99' },
     ],
     recurringCosts: ['Hosting (quoted separately)', 'Optional maintenance'],
-    visual: 'portal',
     relatedServiceId: 'business-automation',
     isPlaceholder: false,
   },
@@ -183,7 +175,6 @@ export const marketplaceProducts: MarketplaceProduct[] = [
   {
     id: 'starter-ecommerce-website',
     name: 'Starter E-commerce Website',
-    image: '/starter-ecommerce-website.jpg',
     categoryId: 'ecommerce-online-business',
     description:
       'A clean, conversion-focused online store for small catalogs — designed to launch quickly.',
@@ -216,14 +207,12 @@ export const marketplaceProducts: MarketplaceProduct[] = [
       'Payment provider transaction fees',
       'Optional maintenance',
     ],
-    visual: 'storefront',
     relatedServiceId: 'ecommerce-development',
     isPlaceholder: false,
   },
   {
     id: 'professional-ecommerce-store',
     name: 'Professional E-commerce Store',
-    image: '/professional-ecommerce-store.jpg',
     categoryId: 'ecommerce-online-business',
     description:
       'A fully customized online store with merchandising tools, promotions, and operational dashboards.',
@@ -256,14 +245,12 @@ export const marketplaceProducts: MarketplaceProduct[] = [
       'Payment provider fees',
       'Optional support and improvement retainers',
     ],
-    visual: 'storefront',
     relatedServiceId: 'ecommerce-development',
     isPlaceholder: false,
   },
   {
     id: 'custom-business-website',
     name: 'Custom Business Website',
-    image: '/custom-business-website.jpg',
     categoryId: 'ecommerce-online-business',
     description:
       'A professional marketing website designed around your brand, services, and customer journey.',
@@ -292,14 +279,12 @@ export const marketplaceProducts: MarketplaceProduct[] = [
       { name: 'CMS editor training session', price: 'Starting at $99' },
     ],
     recurringCosts: ['Hosting (your account or ours)', 'Optional content updates'],
-    visual: 'mobile',
     relatedServiceId: 'custom-web-applications',
     isPlaceholder: false,
   },
   {
     id: 'booking-appointment-platform',
     name: 'Booking & Appointment Platform',
-    image: '/booking-appointment-platform.jpg',
     categoryId: 'ecommerce-online-business',
     description:
       'Let customers book appointments online with availability, reminders, and a staff calendar.',
@@ -328,7 +313,6 @@ export const marketplaceProducts: MarketplaceProduct[] = [
       { name: 'Online payment at booking', price: 'Starting at $149' },
     ],
     recurringCosts: ['Hosting (quoted separately)', 'SMS fees (if enabled)', 'Optional support'],
-    visual: 'portal',
     relatedServiceId: 'custom-web-applications',
     isPlaceholder: false,
   },
@@ -337,7 +321,6 @@ export const marketplaceProducts: MarketplaceProduct[] = [
   {
     id: 'business-kpi-dashboard',
     name: 'Business KPI Dashboard',
-    image: '/business-kpi-dashboard.jpg',
     categoryId: 'data-business-intelligence',
     description:
       'A single screen with the numbers that matter — revenue, customers, operations, and goals at a glance.',
@@ -366,14 +349,12 @@ export const marketplaceProducts: MarketplaceProduct[] = [
       { name: 'Scheduled email delivery of dashboards', price: 'Starting at $99' },
     ],
     recurringCosts: ['Hosting (quoted separately)', 'Optional updates as metrics evolve'],
-    visual: 'analytics',
     relatedServiceId: 'business-intelligence-analytics',
     isPlaceholder: false,
   },
   {
     id: 'sales-analytics-dashboard',
     name: 'Sales Analytics Dashboard',
-    image: '/sales-analytics-dashboard.jpg',
     categoryId: 'data-business-intelligence',
     description:
       'Track pipeline, revenue, and sales-team performance with reports built for sales leaders.',
@@ -402,14 +383,12 @@ export const marketplaceProducts: MarketplaceProduct[] = [
       { name: 'Custom forecast model', price: 'Starting at $399' },
     ],
     recurringCosts: ['Hosting (quoted separately)', 'Optional ongoing analytics support'],
-    visual: 'analytics',
     relatedServiceId: 'business-intelligence-analytics',
     isPlaceholder: false,
   },
   {
     id: 'custom-bi-solution',
     name: 'Custom Business Intelligence Solution',
-    image: '/custom-bi-solution.jpg',
     categoryId: 'data-business-intelligence',
     description:
       'A tailored analytics system for complex data: multiple sources, custom metrics, and department-specific reporting.',
@@ -442,7 +421,6 @@ export const marketplaceProducts: MarketplaceProduct[] = [
       'Third-party data tool licenses (if used)',
       'Optional maintenance and evolution retainer',
     ],
-    visual: 'dashboard',
     relatedServiceId: 'business-intelligence-analytics',
     isPlaceholder: false,
   },
@@ -451,7 +429,6 @@ export const marketplaceProducts: MarketplaceProduct[] = [
   {
     id: 'business-workflow-automation',
     name: 'Business Workflow Automation',
-    image: '/business-workflow-automation.jpg',
     categoryId: 'automation-integrations',
     description:
       'Automate a defined business process end-to-end — approvals, notifications, and handoffs included.',
@@ -480,14 +457,12 @@ export const marketplaceProducts: MarketplaceProduct[] = [
       { name: 'Advanced approval chains', price: 'Starting at $149' },
     ],
     recurringCosts: ['Hosting or automation-platform fees', 'Optional monitoring support'],
-    visual: 'automation',
     relatedServiceId: 'business-automation',
     isPlaceholder: false,
   },
   {
     id: 'api-integration-package',
     name: 'API Integration Package',
-    image: '/api-integration-package.jpg',
     categoryId: 'automation-integrations',
     description:
       'Connect two specific systems — CRM, accounting, marketing, or custom APIs — with reliable, monitored sync.',
@@ -520,14 +495,12 @@ export const marketplaceProducts: MarketplaceProduct[] = [
       'Hosting for the integration layer',
       'Optional support',
     ],
-    visual: 'automation',
     relatedServiceId: 'api-system-integrations',
     isPlaceholder: false,
   },
   {
     id: 'custom-reporting-automation',
     name: 'Custom Reporting Automation',
-    image: '/custom-reporting-automation.jpg',
     categoryId: 'automation-integrations',
     description:
       'Scheduled reports built once and delivered automatically — replacing manual spreadsheet assembly.',
@@ -560,14 +533,12 @@ export const marketplaceProducts: MarketplaceProduct[] = [
       'Third-party data fees (if any)',
       'Optional maintenance',
     ],
-    visual: 'analytics',
     relatedServiceId: 'business-intelligence-analytics',
     isPlaceholder: false,
   },
   {
     id: 'email-journey-automation',
     name: 'Email & Customer Journey Automation',
-    image: '/email-journey-automation.jpg',
     categoryId: 'automation-integrations',
     description:
       'Automated customer journeys — welcome series, follow-ups, and lifecycle emails triggered by real behavior, not manual lists.',
@@ -599,7 +570,6 @@ export const marketplaceProducts: MarketplaceProduct[] = [
       'Email platform fees (per subscriber/volume)',
       'Optional journey optimization support',
     ],
-    visual: 'automation',
     relatedServiceId: 'business-automation',
     isPlaceholder: false,
   },

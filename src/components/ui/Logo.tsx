@@ -1,48 +1,37 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { useI18n } from '@/i18n'
 import { cn } from '@/lib/utils'
-import kavelisLogo from '@/assets/kavelis-logo.jpeg'
+
+/** The Kavelis mark: two loose points stepping up into two squares. */
+export function LogoMark({ className, onDark = false }: { className?: string; onDark?: boolean }) {
+  return (
+    <svg viewBox="0 0 290 230" aria-hidden="true" className={className}>
+      <circle cx="30" cy="200" r="30" fill="#8D95A2" />
+      <circle cx="100" cy="140" r="30" fill={onDark ? '#B4BAC5' : '#5B6473'} />
+      <rect x="150" y="70" width="60" height="60" fill="#C58D3E" />
+      <rect x="230" y="0" width="60" height="60" fill={onDark ? '#FFFFFF' : '#111629'} />
+    </svg>
+  )
+}
 
 interface LogoProps {
   className?: string
-  /** Inverts colors for dark surfaces (footer, dark sections). */
+  /** Light lettering for navy surfaces. */
   onDark?: boolean
-  linked?: boolean
 }
 
-export function Logo({ className, onDark = false, linked = true }: LogoProps) {
+export function Logo({ className, onDark = false }: LogoProps) {
   const { t } = useI18n()
-  const content = onDark ? (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <img
-        src="/favicon.svg"
-        alt=""
-        aria-hidden="true"
-        width={36}
-        height={36}
-        className="h-9 w-9 shrink-0 rounded-[10px] ring-1 ring-white/15"
-      />
-      <span className="text-lg font-semibold tracking-tight text-white">Kavelis</span>
-    </span>
-  ) : (
-    <span className={cn('inline-flex items-center', className)}>
-      <img
-        src={kavelisLogo}
-        alt="Kavelis"
-        width={125}
-        height={36}
-        className="h-9 w-auto shrink-0"
-      />
-    </span>
-  )
-
-  if (!linked) {
-    return content
-  }
-
   return (
-    <Link to="/" className="rounded-md" aria-label={t.nav.homeLabel}>
-      {content}
+    <Link
+      to="/"
+      dir="ltr"
+      aria-label={t.nav.homeLabel}
+      className={cn('inline-flex shrink-0 items-center gap-3', onDark ? 'text-white' : 'text-navy-950', className)}
+    >
+      <LogoMark onDark={onDark} className="h-8 w-auto" />
+      <span aria-hidden="true" className="wordmark block h-[18px]" style={{ '--wm-ratio': '381 / 78' } as CSSProperties} />
     </Link>
   )
 }

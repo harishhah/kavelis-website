@@ -14,8 +14,6 @@
  */
 export type PortfolioClassification = 'client-work' | 'internal-product' | 'design-study'
 
-export type StudyVisual = 'accessories' | 'snacks' | 'grocery' | 'apparel'
-
 export interface DesignObservation {
   title: string
   description: string
@@ -31,10 +29,14 @@ export interface PortfolioEntry {
   brandUrl: string
   /** Product category. */
   category: string
+  /** Verified from the public source of the live store. */
+  technologies: string[]
   classification: PortfolioClassification
   /** Short line used on cards and filters. */
   classificationLabel: string
   summary: string
+  /** The shopping problem the store has to solve. */
+  challenge: string
   /** Longer description of the brand and shopping experience. */
   overview: string
   /** Design and UX highlights of the delivered storefront. */
@@ -47,8 +49,6 @@ export interface PortfolioEntry {
   image?: string
   /** Alt text for the screenshot. */
   imageAlt?: string
-  /** Fallback concept visual, used only when no screenshot exists. */
-  visual: StudyVisual
   /** External link label. */
   linkLabel: string
 }
@@ -60,10 +60,13 @@ export const portfolioEntries: PortfolioEntry[] = [
     brand: 'Show Tote',
     brandUrl: 'https://showtote.com/',
     category: 'Premium accessories & e-commerce',
+    technologies: ['Shopify'],
     classification: 'client-work',
     classificationLabel: 'Client work',
     summary:
       'A premium leather and clear-bag retailer whose store is organised around venue bag policies — including a venue search that tells shoppers which bags are allowed.',
+    challenge:
+      'Many venues publish strict bag policies, so shoppers need to know whether a bag will be allowed in before they buy it. A normal product catalogue does not answer that.',
     overview:
       'Show Tote sells premium leather bags, clear bags, and finishing accessories such as straps and charms. The storefront is built around a real shopping problem: many venues publish strict bag policies, so the site pairs a normal product catalogue with a venue search that matches bags to events. Kavelis delivered the storefront, keeping the policy-driven tool from overwhelming the fashion-led shopping experience.',
     designObservations: [
@@ -100,7 +103,6 @@ export const portfolioEntries: PortfolioEntry[] = [
     image: '/show-tote.png',
     imageAlt:
       'Show Tote storefront homepage — newest collection of leather and clear bags',
-    visual: 'accessories',
     linkLabel: 'Visit showtote.com',
   },
   {
@@ -109,10 +111,13 @@ export const portfolioEntries: PortfolioEntry[] = [
     brand: 'SkinnyDipped',
     brandUrl: 'https://skinnydipped.com/',
     category: 'Consumer packaged goods & food e-commerce',
+    technologies: ['Shopify'],
     classification: 'client-work',
     classificationLabel: 'Client work',
     summary:
       'A better-for-you snack brand storefront that combines bold packaging-led merchandising, ingredient transparency, and retail availability typical of CPG e-commerce.',
+    challenge:
+      'The store has two audiences: people ordering directly, and people who will buy the product from a shop shelf. Both want to check the ingredients first.',
     overview:
       'SkinnyDipped sells chocolate-dipped nuts, cups, and bites, with a brand voice built on plain-spoken ingredient messaging. The store does two jobs at once: convert direct-to-consumer orders and support shoppers who ultimately buy the product in retail. Kavelis delivered the storefront work, keeping packaging, ingredient information, and retail availability working together in one shopping experience.',
     designObservations: [
@@ -149,7 +154,6 @@ export const portfolioEntries: PortfolioEntry[] = [
     image: '/skinnydipped.png',
     imageAlt:
       'SkinnyDipped storefront homepage — product categories for wafers, bites, and cups',
-    visual: 'snacks',
     linkLabel: 'Visit skinnydipped.com',
   },
   {
@@ -158,10 +162,13 @@ export const portfolioEntries: PortfolioEntry[] = [
     brand: 'Halal World Depot',
     brandUrl: 'https://www.halalworlddepot.com/',
     category: 'Online halal grocery & meat retail',
+    technologies: ['Shopify'],
     classification: 'client-work',
     classificationLabel: 'Client work',
     summary:
       'A cold-chain grocery store that sells halal meat nationwide — built on curated bundles, subscription reordering, tiered shipping, and visible sourcing information.',
+    challenge:
+      'Meat is heavy, perishable, and bought on trust. Shoppers need to understand sourcing and freight costs before they reach the cart.',
     overview:
       'Halal World Depot sells halal meat and grocery products online, delivered nationwide in cold packaging. The store communicates sourcing standards clearly, makes freight costs predictable, and turns a high-consideration purchase into a repeatable weekly or monthly order. Kavelis delivered the storefront, building trust and steadiness into a normal shopping flow.',
     designObservations: [
@@ -198,7 +205,6 @@ export const portfolioEntries: PortfolioEntry[] = [
     image: '/halal-world-depot.png',
     imageAlt:
       'Halal World Depot storefront homepage — the halal butcher, delivered, with featured collections',
-    visual: 'grocery',
     linkLabel: 'Visit halalworlddepot.com',
   },
   {
@@ -207,10 +213,13 @@ export const portfolioEntries: PortfolioEntry[] = [
     brand: 'Inkline Apparel',
     brandUrl: 'https://www.inklineapparel.com/',
     category: 'Premium ski & snowboard apparel e-commerce',
+    technologies: ['Shopify'],
     classification: 'client-work',
     classificationLabel: 'Client work',
     summary:
       'A technical outerwear brand that sells coordinated three-piece ski kits — using product education and kit merchandising to support a premium price point.',
+    challenge:
+      'Technical outerwear is expensive and easy to get wrong. Shoppers need to understand layers, fit, and specifications before they commit.',
     overview:
       'Inkline Apparel sells ski and snowboard outerwear designed as coordinated kits: shell jackets, bibs, and mid-layers that are sold together or separately. Technical apparel carries a high price and a high return risk, so the store has to educate as much as it sells. Kavelis delivered the storefront, supporting a considered purchase with specification detail and kit-based merchandising.',
     designObservations: [
@@ -247,7 +256,6 @@ export const portfolioEntries: PortfolioEntry[] = [
     image: '/inkline-apparel.png',
     imageAlt:
       'Inkline Apparel storefront homepage — matching ski kits worn on a snowy mountain',
-    visual: 'apparel',
     linkLabel: 'Visit inklineapparel.com',
   },
 ]
@@ -256,11 +264,3 @@ export const portfolioEntries: PortfolioEntry[] = [
  * Explains the classification labels used on the portfolio page.
  * Kept next to the data so labels and explanation cannot drift apart.
  */
-export const classificationExplanations: Record<PortfolioClassification, string> = {
-  'client-work':
-    'Client work — projects designed and developed by Kavelis for a business, with the live public store linked from the entry.',
-  'internal-product':
-    'Internal product — software designed, built, and owned by Kavelis.',
-  'design-study':
-    'Design study — an independent analysis of a public website. It demonstrates how Kavelis reads a brand and plans an e-commerce experience; it does not claim that Kavelis built the referenced site.',
-}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
+import { ArrowRight, ChevronDown } from 'lucide-react'
 import { pillars, solutionLinks } from '@/data/home'
 import { useI18n } from '@/i18n'
 import { siteConfig } from '@/lib/site'
@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils'
 import { Logo } from '@/components/ui/Logo'
 import { Button } from '@/components/ui/Button'
 import { LanguageSwitch } from '@/components/navigation/LanguageSwitch'
+import { MenuIcon, MobileMenu } from '@/components/navigation/MobileMenu'
 
 type MenuId = 'services' | 'solutions'
 
@@ -15,14 +16,14 @@ const menuMatches: Record<MenuId, string[]> = {
   services: ['/services'],
   solutions: ['/solutions', '/products', '/pricing'],
 }
-const workMatches = ['/portfolio', '/work']
+const workMatches = ['/work', '/portfolio']
 
 const startsWithAny = (pathname: string, prefixes: string[]) => prefixes.some((prefix) => pathname.startsWith(prefix))
 
 const topLinkClass = (active: boolean) =>
   cn(
     'relative inline-flex items-center gap-1 py-2 text-sm font-medium transition-colors',
-    'after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-center after:bg-gold-500 after:transition-transform after:duration-300',
+    'after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-center after:bg-gold-500 after:transition-transform after:duration-300',
     active
       ? 'text-navy-950 after:scale-x-100'
       : 'text-charcoal-600 after:scale-x-0 hover:text-navy-950 hover:after:scale-x-100',
@@ -104,7 +105,9 @@ export function Navbar() {
 
   const trapDrawerFocus = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'Tab') return
-    const focusable = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('a, button:not([disabled])'))
+    const focusable = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('a, button:not([disabled])')).filter(
+      (element) => element.offsetParent !== null,
+    )
     const first = focusable[0]
     const last = focusable[focusable.length - 1]
     if (event.shiftKey && document.activeElement === first) {
@@ -159,7 +162,6 @@ export function Navbar() {
   )
 
   const isActive = {
-    home: pathname === '/',
     work: startsWithAny(pathname, workMatches),
     about: pathname.startsWith('/about'),
     contact: pathname.startsWith('/contact'),
@@ -171,8 +173,8 @@ export function Navbar() {
         ref={headerRef}
         onMouseLeave={closeOnLeave}
         className={cn(
-          'sticky top-0 z-nav border-b backdrop-blur-md transition-[background-color,box-shadow,border-color] duration-400',
-          scrolled || openMenu ? 'border-navy-100 bg-canvas/95 shadow-nav' : 'border-transparent bg-canvas/80',
+          'sticky top-0 z-nav border-b bg-canvas transition-[box-shadow,border-color] duration-400',
+          scrolled || openMenu ? 'border-navy-200' : 'border-transparent',
         )}
       >
         <div
@@ -184,9 +186,6 @@ export function Navbar() {
           <Logo />
 
           <nav aria-label={t.nav.primary} className="hidden items-center gap-7 lg:flex">
-            <Link to="/" className={topLinkClass(isActive.home)} aria-current={isActive.home ? 'page' : undefined}>
-              {t.nav.home}
-            </Link>
             {menuTrigger('services', t.nav.services)}
             {menuTrigger('solutions', t.nav.solutions)}
             <NavLink to="/portfolio" className={() => topLinkClass(isActive.work)} onMouseEnter={closeOnLeave}>
@@ -212,17 +211,16 @@ export function Navbar() {
             <button
               ref={menuButtonRef}
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-navy-200 text-navy-900 lg:hidden"
+              className={cn(
+                'inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors duration-300 lg:hidden',
+                mobileOpen ? 'bg-gold-500' : 'bg-navy-950',
+              )}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
               aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
               onClick={() => setMobileOpen((open) => !open)}
             >
-              {mobileOpen ? (
-                <X aria-hidden="true" className="h-5 w-5" />
-              ) : (
-                <Menu aria-hidden="true" className="h-5 w-5" />
-              )}
+              <MenuIcon open={mobileOpen} />
             </button>
           </div>
         </div>
@@ -241,7 +239,7 @@ export function Navbar() {
                 <>
                   <div className="col-span-3">
                     <p className="eyebrow">{t.nav.services}</p>
-                    <p className="mt-4 font-display text-2xl leading-snug text-navy-950">{t.nav.servicesIntro}</p>
+                    <p className="mt-4 font-display text-xl font-semibold leading-snug text-navy-950">{t.nav.servicesIntro}</p>
                     <Link
                       to="/services"
                       className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-700 hover:text-gold-800"
@@ -250,18 +248,17 @@ export function Navbar() {
                       <ArrowRight aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
                     </Link>
                   </div>
-                  <div className="col-span-9 grid grid-cols-4 gap-6">
-                    {pillars.map((pillar, index) => (
-                      <div key={pillar.id} className="border-s border-navy-100 ps-5">
-                        <p className="text-xs font-semibold text-gold-700">0{index + 1}</p>
+                  <div className="col-span-9 grid grid-cols-4 gap-x-6 gap-y-8">
+                    {pillars.map((pillar) => (
+                      <div key={pillar.id} className="border-s border-navy-200 ps-4">
                         <Link
-                          to={pillar.to}
-                          className="mt-2 block text-sm font-bold leading-snug text-navy-950 hover:text-gold-700"
+                          to={`/services/${pillar.main}`}
+                          className="block text-sm font-bold leading-snug text-navy-950 hover:text-gold-700"
                         >
                           {t.home.whatWeDo.pillars[pillar.id].title}
                         </Link>
                         <ul className="mt-3 space-y-2">
-                          {pillar.serviceIds.map((serviceId) => (
+                          {pillar.also.map((serviceId) => (
                             <li key={serviceId}>
                               <Link
                                 to={`/services/${serviceId}`}
@@ -280,7 +277,7 @@ export function Navbar() {
                 <>
                   <div className="col-span-3">
                     <p className="eyebrow">{t.nav.solutions}</p>
-                    <p className="mt-4 font-display text-2xl leading-snug text-navy-950">{t.nav.solutionsIntro}</p>
+                    <p className="mt-4 font-display text-xl font-semibold leading-snug text-navy-950">{t.nav.solutionsIntro}</p>
                   </div>
                   <div className="col-span-6 grid grid-cols-2 gap-2">
                     {solutionLinks.map((link) => (
@@ -333,67 +330,9 @@ export function Navbar() {
         ref={drawerRef}
         hidden={!mobileOpen}
         onKeyDown={trapDrawerFocus}
-        className="fixed inset-x-0 bottom-0 top-16 z-menu overflow-y-auto border-t border-navy-100 bg-canvas lg:hidden"
+        className="fixed inset-x-0 bottom-0 top-16 z-menu overflow-y-auto menu-panel bg-navy-950 lg:hidden"
       >
-        <nav aria-label={t.nav.mobile} className="container-page flex flex-col gap-1 py-5">
-          <Link to="/" className="rounded-lg px-3 py-3 text-base font-semibold text-navy-950 hover:bg-gold-50">
-            {t.nav.home}
-          </Link>
-
-          <p className="mt-3 px-3 text-xs font-semibold uppercase tracking-[0.16em] text-gold-700">{t.nav.services}</p>
-          {pillars.map((pillar) => (
-            <Link
-              key={pillar.id}
-              to={pillar.to}
-              className="rounded-lg px-3 py-2.5 text-[15px] text-charcoal-700 hover:bg-gold-50"
-            >
-              {t.home.whatWeDo.pillars[pillar.id].title}
-            </Link>
-          ))}
-          <Link
-            to="/services"
-            className="rounded-lg px-3 py-2.5 text-[15px] font-semibold text-gold-700 hover:bg-gold-50"
-          >
-            {t.nav.allServices}
-          </Link>
-
-          <p className="mt-3 px-3 text-xs font-semibold uppercase tracking-[0.16em] text-gold-700">{t.nav.solutions}</p>
-          {solutionLinks.map((link) => (
-            <Link
-              key={link.id}
-              to={link.to}
-              className="rounded-lg px-3 py-2.5 text-[15px] text-charcoal-700 hover:bg-gold-50"
-            >
-              {t.nav.solutionLinks[link.id].title}
-            </Link>
-          ))}
-          <Link to="/products" className="rounded-lg px-3 py-2.5 text-[15px] text-charcoal-700 hover:bg-gold-50">
-            {t.nav.solutionsFooter.catalog}
-          </Link>
-
-          <div className="mt-3 border-t border-navy-100 pt-3">
-            {[
-              { to: '/portfolio', label: t.nav.work },
-              { to: '/about', label: t.nav.about },
-              { to: '/contact', label: t.nav.contact },
-            ].map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className="block rounded-lg px-3 py-3 text-base font-semibold text-navy-950 hover:bg-gold-50"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="mt-4 flex gap-3">
-            <LanguageSwitch />
-            <Button to={siteConfig.startPath} className="flex-1">
-              {t.common.startProject}
-            </Button>
-          </div>
-        </nav>
+        {mobileOpen ? <MobileMenu /> : null}
       </div>
     </>
   )

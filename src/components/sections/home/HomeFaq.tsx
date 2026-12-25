@@ -1,26 +1,26 @@
 import { useI18n } from '@/i18n'
+import { homeCopy } from '@/i18n/pages/home'
+import { usePageCopy } from '@/i18n/localize'
 import { Accordion } from '@/components/ui/Accordion'
+import { ArrowLink } from '@/components/ui/ArrowLink'
 import { Container, Section } from '@/components/ui/Section'
-import { Reveal } from '@/components/ui/Reveal'
 
-/** Section 13 — FAQ accordion. Answers reflect published company policy. */
+/** Questions shown on the homepage; the contact page carries the full list. */
+const homeQuestions = [1, 2, 4, 5, 6, 9]
+
 export function HomeFaq() {
   const { t } = useI18n()
-  const copy = t.home.faq
-  const items = copy.items.map((item, index) => ({ id: `faq-${index}`, ...item }))
+  const home = usePageCopy(homeCopy)
+  const items = t.home.faq.items.map((item, index) => ({ id: `faq-${index}`, ...item })).filter((_, index) => homeQuestions.includes(index))
 
   return (
     <Section>
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-          <Reveal className="lg:sticky lg:top-32 lg:self-start">
-            <p className="eyebrow">{copy.eyebrow}</p>
-            <h2 className="section-heading mt-4">{copy.title}</h2>
-          </Reveal>
-          <Reveal delayMs={80}>
-            <Accordion items={items} />
-          </Reveal>
+      <Container className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-4">
+          <h2 className="section-heading">{t.home.faq.title}</h2>
+          <ArrowLink to="/contact#faq" className="mt-6">{home.faqAll}</ArrowLink>
         </div>
+        <Accordion items={items} className="lg:col-span-8" />
       </Container>
     </Section>
   )

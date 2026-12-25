@@ -29,7 +29,7 @@ export function PricingComparison({ className }: { className?: string }) {
                 {plan.name}
               </h3>
               {plan.featured ? (
-                <span className="rounded-full bg-gold-500 px-3 py-1 text-xs font-semibold text-navy-950">{copy.mostChosen}</span>
+                <span className="rounded-full bg-gold-500 px-3 py-1 text-xs font-semibold text-navy-950">{copy.recommended}</span>
               ) : null}
             </div>
             <p className="mt-1 text-sm text-charcoal-500">{plan.audience}</p>
@@ -42,7 +42,7 @@ export function PricingComparison({ className }: { className?: string }) {
               </span>
               <span className="text-sm font-medium text-charcoal-500">{copy.perMonth}</span>
             </p>
-            <p className="mt-1.5 text-xs text-charcoal-400">{copy.billed}</p>
+            <p className="mt-1.5 text-xs text-charcoal-500">{copy.billed}</p>
           </div>
 
           <ul className="mb-8 flex-1 space-y-3">

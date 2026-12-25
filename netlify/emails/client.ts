@@ -7,6 +7,8 @@ export interface ContactSubmission {
   service: string
   budget: string
   timeline: string
+  contactMethod: string
+  phone: string
   message: string
   /** Product or plan the visitor came from, if any. */
   reference: string
@@ -33,14 +35,14 @@ const copy = {
     eyebrow: 'Project enquiry',
     heading: (name: string) => `Thank you, ${name}.`,
     intro:
-      'Your enquiry has reached the Kavelis team. We read every brief carefully and will reply with clarifying questions, realistic options, and a clear recommended next step — usually within two business days.',
+      'Your enquiry has reached the Kavelis team. We read every brief carefully and will reply with clarifying questions and a recommended next step.',
     summary: 'A copy of what you sent',
-    labels: { service: 'Service', company: 'Company', budget: 'Budget', timeline: 'Timeline', reference: 'Selection', message: 'Project description' },
+    labels: { service: 'Project type', contactMethod: 'Contact by', phone: 'Phone', company: 'Company', budget: 'Budget', timeline: 'Timeline', reference: 'Selection', message: 'Project description' },
     nextTitle: 'What happens next',
     steps: [
-      ['Review', 'we read your brief and identify the key questions.'],
-      ['Conversation', 'a short call or written thread to align on goals, constraints, and fit.'],
-      ['Proposal', 'a clear scope, approach, timeline range, and investment level.'],
+      ['Discuss requirements', 'we go through goals, scope, priorities, and technical constraints with you.'],
+      ['Receive a proposal', 'a written scope, our approach, a timeline range, and an estimate.'],
+      ['Start development', 'once agreed, we plan the milestones, then build, test, and deploy.'],
     ] as Array<[string, string]>,
     replyHint: 'Want to add files or more context? Simply reply to this email.',
     cta: 'See our work',
@@ -53,14 +55,14 @@ const copy = {
     eyebrow: 'استفسار مشروع',
     heading: (name: string) => `شكرًا لك، ${name}.`,
     intro:
-      'وصل استفسارك إلى فريق Kavelis. نقرأ كل ملخص بعناية، وسنردّ بأسئلة توضيحية وخيارات واقعية وخطوة تالية واضحة نوصي بها — عادةً خلال يومي عمل.',
+      'وصل استفسارك إلى فريق Kavelis. نقرأ كل ملخص بعناية، وسنردّ بأسئلة توضيحية وخطوة تالية نوصي بها.',
     summary: 'نسخة مما أرسلته',
-    labels: { service: 'الخدمة', company: 'الشركة', budget: 'الميزانية', timeline: 'الإطار الزمني', reference: 'اختيارك', message: 'وصف المشروع' },
+    labels: { service: 'نوع المشروع', contactMethod: 'التواصل عبر', phone: 'الهاتف', company: 'الشركة', budget: 'الميزانية', timeline: 'الإطار الزمني', reference: 'اختيارك', message: 'وصف المشروع' },
     nextTitle: 'ماذا يحدث بعد ذلك',
     steps: [
-      ['المراجعة', 'نقرأ ملخصك ونحدّد الأسئلة الأساسية.'],
-      ['المحادثة', 'مكالمة قصيرة أو مراسلة مكتوبة للاتفاق على الأهداف والقيود ومدى الملاءمة.'],
-      ['العرض', 'نطاق واضح، ومنهجية، ونطاق زمني، ومستوى الاستثمار.'],
+      ['نناقش المتطلبات', 'نراجع معك الأهداف والنطاق والأولويات والقيود التقنية.'],
+      ['تستلم العرض', 'نطاق مكتوب، ومنهجيتنا، ونطاق زمني، وتقدير للتكلفة.'],
+      ['نبدأ التطوير', 'بعد الاتفاق نخطّط المراحل، ثم نبني ونختبر وننشر.'],
     ] as Array<[string, string]>,
     replyHint: 'تريد إضافة ملفات أو مزيد من التفاصيل؟ ما عليك سوى الرد على هذه الرسالة.',
     cta: 'شاهد أعمالنا',
@@ -77,6 +79,8 @@ function summaryFields(data: ContactSubmission, labels: (typeof copy)['en']['lab
     [labels.company, data.company],
     [labels.budget, data.budget],
     [labels.timeline, data.timeline],
+    [labels.contactMethod, data.contactMethod],
+    [labels.phone, data.phone],
   ]
   return [...fields.filter(([, value]) => value), [labels.message, data.message]]
 }
@@ -170,6 +174,8 @@ export function clientNotification(data: ContactSubmission, ctx: TemplateContext
       data.company ? `Company: ${data.company}` : null,
       data.budget ? `Budget: ${data.budget}` : null,
       data.timeline ? `Timeline: ${data.timeline}` : null,
+      data.contactMethod ? `Contact by: ${data.contactMethod}` : null,
+      data.phone ? `Phone: ${data.phone}` : null,
       `Site language: ${data.lang === 'ar' ? 'Arabic' : 'English'}`,
       '',
       'Project description:',

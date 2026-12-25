@@ -1,194 +1,168 @@
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, AlertTriangle } from 'lucide-react'
-import { useWork } from '@/i18n/data/work'
+import { ArrowLeft } from 'lucide-react'
+import { imageSizes } from '@/data/images'
+import { useProjects } from '@/i18n/data/work'
 import { usePageCopy } from '@/i18n/localize'
 import { workCopy } from '@/i18n/pages/work'
 import { useSeo } from '@/hooks/useSeo'
-import { Container, Section } from '@/components/ui/Section'
-import { Reveal } from '@/components/ui/Reveal'
+import { ArrowLink } from '@/components/ui/ArrowLink'
 import { CtaBand } from '@/components/ui/CtaBand'
 import { Picture } from '@/components/ui/Picture'
+import { ProjectCard } from '@/components/ui/ProjectCard'
+import { Container, Section } from '@/components/ui/Section'
 import NotFound from '@/pages/NotFound'
 
-const arrow = 'h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5'
-
-function DotList({ items }: { items: string[] }) {
-  return (
-    <ul className="mt-5 space-y-3">
-      {items.map((item) => (
-        <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-charcoal-600">
-          <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500" />
-          {item}
-        </li>
-      ))}
-    </ul>
-  )
-}
+const h2 = 'text-2xl font-semibold leading-tight tracking-[-0.015em] text-navy-950 sm:text-3xl'
 
 export default function CaseStudy() {
   const { caseStudyId } = useParams<{ caseStudyId: string }>()
   const copy = usePageCopy(workCopy)
-  const { studies } = useWork()
-  const study = studies.find((item) => item.id === caseStudyId)
+  const projects = useProjects()
+  const project = projects.find((item) => item.id === caseStudyId)
 
   useSeo({
-    title: study ? study.title : copy.studyNotFound,
-    description: study?.summary,
+    title: project ? project.title : copy.notFound,
+    description: project?.summary,
     path: `/work/${caseStudyId ?? ''}`,
-    noindex: !study || study.isPlaceholder,
+    image: project?.image,
+    type: 'article',
+    noindex: !project,
   })
 
-  if (!study) return <NotFound />
+  if (!project) return <NotFound />
 
-  const related = studies.filter((item) => item.id !== study.id).slice(0, 2)
+  // Same kind of work first, then the rest.
+  const related = projects
+    .filter((item) => item.id !== project.id)
+    .sort((a, b) => Number(b.group === project.group) - Number(a.group === project.group))
+    .slice(0, 2)
 
   return (
     <>
-      <section className="border-b border-navy-100 bg-gold-50">
-        <Container className="section-tight">
-          <Reveal>
-            <Link
-              to="/work"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal-500 transition-colors hover:text-gold-700"
-            >
-              <ArrowLeft aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
-              {copy.allWork}
-            </Link>
-            <p className="eyebrow mt-6">{study.category}</p>
-            <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-navy-950 sm:text-5xl">{study.title}</h1>
-            <p className="lead mt-5 max-w-3xl">{study.overview}</p>
-            <p className="mt-6 text-sm font-medium text-charcoal-500">{study.clientLabel}</p>
-          </Reveal>
+      <section className="border-b border-navy-200 bg-ivory">
+        <Container className="pb-12 pt-10 md:pb-16 md:pt-14">
+          <Link to="/portfolio" className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal-600 hover:text-gold-700">
+            <ArrowLeft aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
+            {copy.all}
+          </Link>
+          <div className="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <h1 className="text-4xl font-semibold leading-[1.06] tracking-[-0.025em] text-navy-950 sm:text-5xl lg:text-6xl">{project.title}</h1>
+              <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-charcoal-700">{project.overview}</p>
+            </div>
+            <dl className="lg:col-span-4">
+              <div className="border-t border-navy-300 py-3.5">
+                <dt className="text-sm text-charcoal-600">{copy.type}</dt>
+                <dd className="font-semibold text-navy-950">{project.category}</dd>
+                <dd className="text-sm text-charcoal-600">{project.label}</dd>
+              </div>
+              {project.technologies.length > 0 ? (
+                <div className="border-t border-navy-300 py-3.5">
+                  <dt className="text-sm text-charcoal-600">{copy.technologies}</dt>
+                  <dd className="font-semibold text-navy-950">{project.technologies.join(', ')}</dd>
+                </div>
+              ) : null}
+              {project.liveUrl && project.liveLabel ? (
+                <div className="border-t border-navy-300 py-3.5">
+                  <dt className="text-sm text-charcoal-600">{copy.live}</dt>
+                  <dd className="mt-1"><ArrowLink href={project.liveUrl}>{project.liveLabel}</ArrowLink></dd>
+                </div>
+              ) : null}
+            </dl>
+          </div>
         </Container>
       </section>
 
-      {study.image ? (
-        <section className="border-b border-navy-100 bg-white">
-          <Container className="section-tight">
-            <Reveal>
-              <figure className="overflow-hidden rounded-2xl shadow-card">
-                <Picture
-                  src={study.image}
-                  alt={copy.dashboardPreview(study.title)}
-                  loading="eager"
-                  sizes="(min-width: 1280px) 1200px, 100vw"
-                  className="aspect-[16/9] w-full object-cover object-top"
-                />
-                <figcaption className="border-t border-navy-100 bg-canvas px-5 py-3 text-xs text-charcoal-500">
-                  {copy.figureCaption}
-                </figcaption>
-              </figure>
-            </Reveal>
+      {project.image ? (
+        <section className="bg-white pt-12 md:pt-16">
+          <Container>
+            {/* Never wider than the capture itself, so the interface stays sharp. */}
+            <figure style={{ maxWidth: imageSizes[project.image]?.width }}>
+              <Picture
+                src={project.image}
+                alt={project.imageAlt ?? copy.screenshotAlt(project.title)}
+                loading="eager"
+                sizes="(min-width: 1280px) 1200px, 100vw"
+                className="h-auto w-full border border-navy-200"
+              />
+              <figcaption className="mt-3 text-sm text-charcoal-600">
+                {project.liveUrl ? copy.screenshotCaption(project.title) : copy.figureCaption}
+              </figcaption>
+            </figure>
           </Container>
         </section>
       ) : null}
 
-      {study.isPlaceholder ? (
-        <div className="border-b border-warning/25 bg-warning/10">
-          <Container className="py-3.5">
-            <p className="flex items-start gap-2.5 text-sm text-warning">
-              <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>
-                <strong className="font-semibold">{copy.placeholderTitle}</strong> {copy.placeholderBody}
-              </span>
-            </p>
+      <Section className="bg-white">
+        <Container className="grid gap-x-14 gap-y-12 lg:grid-cols-2">
+          <div>
+            <h2 className={h2}>{copy.problem}</h2>
+            <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-charcoal-700">{project.challenge}</p>
+          </div>
+          <div>
+            <h2 className={h2}>{copy.built}</h2>
+            <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-charcoal-700">{project.solution}</p>
+            {!project.image ? <p className="mt-4 text-sm text-charcoal-600">{copy.noScreens}</p> : null}
+          </div>
+        </Container>
+      </Section>
+
+      <section className="bg-navy-950 py-16 text-white md:py-20">
+        <Container className="grid gap-x-14 gap-y-8 lg:grid-cols-12">
+          <h2 className="text-2xl font-semibold leading-tight tracking-[-0.015em] sm:text-3xl lg:col-span-4">{copy.functionality}</h2>
+          <ul className="lg:col-span-8">
+            {project.features.map((feature) => (
+              <li key={feature} className="border-t border-navy-700 py-4 text-[17px] leading-relaxed first:border-t-0 first:pt-0">{feature}</li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {project.highlights.length > 0 ? (
+        <Section>
+          <Container>
+            <h2 className={h2}>{copy.highlights}</h2>
+            <dl className="mt-10 grid gap-x-14 gap-y-9 md:grid-cols-2">
+              {project.highlights.map((item) => (
+                <div key={item.title} className="border-t border-navy-300 pt-5">
+                  <dt className="font-display text-xl font-semibold text-navy-950">{item.title}</dt>
+                  <dd className="mt-2 max-w-[60ch] text-base leading-relaxed text-charcoal-700">{item.description}</dd>
+                </div>
+              ))}
+            </dl>
           </Container>
-        </div>
+        </Section>
       ) : null}
 
-      <Section>
-        <Container>
-          <div className="grid gap-8 lg:grid-cols-2">
-            <Reveal>
-              <div className="card h-full p-7 sm:p-8">
-                <p className="eyebrow">{copy.challenge}</p>
-                <p className="mt-4 text-base leading-relaxed text-charcoal-600">{study.challenge}</p>
-              </div>
-            </Reveal>
-            <Reveal delayMs={80}>
-              <div className="card h-full border-gold-100 bg-gold-50/60 p-7 sm:p-8">
-                <p className="eyebrow">{copy.solution}</p>
-                <p className="mt-4 text-base leading-relaxed text-charcoal-600">{study.solution}</p>
-              </div>
-            </Reveal>
-          </div>
-        </Container>
-      </Section>
-
-      <Section className="border-y border-navy-100 bg-white">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-2">
-            <Reveal>
-              <h2 className="font-sans text-xl font-bold text-navy-950">{copy.keyFeatures}</h2>
-              <DotList items={study.features} />
-            </Reveal>
-            <Reveal delayMs={80}>
-              <h2 className="font-sans text-xl font-bold text-navy-950">{copy.approach}</h2>
-              <ol className="mt-5 space-y-4">
-                {study.approach.map((step, index) => (
-                  <li key={step} className="flex items-start gap-4">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gold-50 text-xs font-semibold text-gold-700">
-                      {index + 1}
-                    </span>
-                    <span className="text-sm leading-relaxed text-charcoal-600">{step}</span>
-                  </li>
-                ))}
+      {project.approach.length > 0 ? (
+        <Section>
+          <Container className="grid gap-x-14 gap-y-12 lg:grid-cols-2">
+            <div>
+              <h2 className={h2}>{copy.approach}</h2>
+              <ol className="mt-6 list-decimal space-y-3 ps-5 text-base leading-relaxed text-charcoal-700 marker:font-semibold marker:text-gold-700">
+                {project.approach.map((step) => <li key={step} className="ps-2">{step}</li>)}
               </ol>
-            </Reveal>
-          </div>
-
-          <div className="mt-10 rounded-2xl border border-navy-100 bg-canvas p-7 sm:p-8">
-            <h2 className="font-sans text-lg font-bold text-navy-950">{copy.technologies}</h2>
-            <div className="mt-4 flex flex-wrap gap-2" dir="ltr">
-              {study.technologies.map((tech) => (
-                <span key={tech} className="rounded-lg border border-navy-100 bg-white px-3 py-1.5 text-sm font-medium text-navy-800">
-                  {tech}
-                </span>
-              ))}
             </div>
-          </div>
-        </Container>
-      </Section>
+            <div>
+              <h2 className={h2}>{copy.deliverables}</h2>
+              <ul className="mt-6 list-[square] space-y-3 ps-5 text-base leading-relaxed text-charcoal-700 marker:text-gold-600">
+                {project.deliverables.map((item) => <li key={item} className="ps-2">{item}</li>)}
+              </ul>
+            </div>
+          </Container>
+        </Section>
+      ) : null}
 
-      <Section>
+      <Section className="border-t border-navy-200">
         <Container>
-          <div className="max-w-3xl rounded-2xl border border-gold-100 bg-gold-50/70 p-7 sm:p-8">
-            <h2 className="font-sans text-xl font-bold text-navy-950">{copy.outcomes}</h2>
-            {study.outcomes.length > 0 ? (
-              <DotList items={study.outcomes} />
-            ) : (
-              <p className="mt-4 text-sm leading-relaxed text-charcoal-600">{copy.outcomesEmpty}</p>
-            )}
+          <h2 className={h2}>{copy.more}</h2>
+          <div className="mt-8 grid gap-x-10 gap-y-14 md:grid-cols-2">
+            {related.map((item) => <ProjectCard key={item.id} project={item} />)}
           </div>
-
-          {related.length > 0 ? (
-            <div className="mt-12">
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <h2 className="text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">{copy.moreWork}</h2>
-                <Link to="/work" className="group inline-flex items-center gap-1 text-sm font-semibold text-gold-700 hover:text-gold-800">
-                  {copy.allCaseStudies}
-                  <ArrowRight aria-hidden="true" className={arrow} />
-                </Link>
-              </div>
-              <div className="mt-6 grid gap-5 md:grid-cols-2">
-                {related.map((item) => (
-                  <Link key={item.id} to={`/work/${item.id}`} className="card card-hover group flex h-full flex-col p-6">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-gold-600">{item.category}</p>
-                    <h3 className="mt-3 text-lg font-semibold text-navy-950">{item.title}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-charcoal-500">{item.summary}</p>
-                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-gold-700">
-                      {copy.readCase}
-                      <ArrowRight aria-hidden="true" className={arrow} />
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ) : null}
         </Container>
       </Section>
 
-      <CtaBand title={copy.studyCtaTitle} description={copy.studyCtaDescription} />
+      <CtaBand title={copy.ctaTitle} description={copy.ctaDescription} secondaryLabel={copy.ctaSecondary} secondaryTo="/services" />
     </>
   )
 }

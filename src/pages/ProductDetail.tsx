@@ -11,7 +11,6 @@ import { Button } from '@/components/ui/Button'
 import { Container, Section } from '@/components/ui/Section'
 import { Reveal } from '@/components/ui/Reveal'
 import { CtaBand } from '@/components/ui/CtaBand'
-import { Picture } from '@/components/ui/Picture'
 import NotFound from '@/pages/NotFound'
 
 function CheckList({ items }: { items: string[] }) {
@@ -68,17 +67,17 @@ export default function ProductDetail() {
               <ArrowLeft aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
               {copy.allProducts}
             </Link>
-            <div className="mt-6 grid items-start gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
-              <div>
+            <div className="mt-6">
+              <div className="max-w-3xl">
                 <p className="eyebrow">{category?.title}</p>
                 <h1 className="mt-3 text-4xl font-bold tracking-tight text-navy-950 sm:text-5xl">{product.name}</h1>
                 <p className="lead mt-5">{product.description}</p>
 
                 <div className="mt-7 rounded-2xl border border-gold-200 bg-white p-5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-charcoal-400">{copy.startingAt}</p>
+                  <p className="text-sm font-semibold text-charcoal-500">{copy.startingAt}</p>
                   <p className="mt-1 text-3xl font-bold tracking-tight text-navy-950">
                     <span dir="ltr">{formatPrice(product.startingPrice)}</span>
-                    <span className="ms-2 text-sm font-medium text-charcoal-400">{copy.oneTime}</span>
+                    <span className="ms-2 text-sm font-medium text-charcoal-500">{copy.oneTime}</span>
                   </p>
                   <p className="mt-1.5 text-xs text-charcoal-500">{copy.baseScope}</p>
                 </div>
@@ -98,18 +97,6 @@ export default function ProductDetail() {
                   ) : null}
                 </div>
               </div>
-
-              {product.image ? (
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-navy-950 lg:mt-2">
-                  <Picture
-                    src={product.image}
-                    alt={copy.previewAlt(product.name)}
-                    loading="eager"
-                    sizes="(min-width: 1024px) 480px, 100vw"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              ) : null}
             </div>
           </Reveal>
         </Container>
@@ -159,7 +146,7 @@ export default function ProductDetail() {
                 </ul>
               </div>
               <IconCard icon={<RefreshCw aria-hidden="true" className="h-5 w-5" />} title={copy.recurring}>
-                <p className="mt-1 text-xs text-charcoal-400">{copy.recurringNote}</p>
+                <p className="mt-1 text-xs text-charcoal-500">{copy.recurringNote}</p>
                 <CheckList items={product.recurringCosts} />
               </IconCard>
             </div>

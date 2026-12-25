@@ -59,18 +59,21 @@ export default {
           950: '#1A1E27',
         },
         // Warm white page canvas
-        canvas: '#F7F7F7',
+        canvas: '#FAF8F3',
+        // Deeper ivory for alternating bands and page headers
+        ivory: '#F1EDE3',
         // Semantic status colors
         success: '#21865B',
         warning: '#B7791F',
         error: '#C43D43',
       },
       fontFamily: {
-        sans: ['Inter', '"IBM Plex Sans Arabic"', 'system-ui', '-apple-system', 'Segoe UI', 'Arial', 'sans-serif'],
-        // Editorial display face — used for large headings only, never body copy.
-        display: ['"Instrument Serif"', 'Iowan Old Style', 'Georgia', 'serif'],
+        // Shares its Latin design with IBM Plex Sans Arabic, so both languages match.
+        sans: ['"IBM Plex Sans"', '"IBM Plex Sans Arabic"', 'system-ui', 'Segoe UI', 'Arial', 'sans-serif'],
+        // Headings. Set slightly expanded in index.css to echo the Kavelis wordmark.
+        display: ['Archivo', '"IBM Plex Sans Arabic"', 'Arial', 'sans-serif'],
         // Arabic UI and display face — applied automatically under :lang(ar).
-        arabic: ['"IBM Plex Sans Arabic"', 'Inter', 'system-ui', 'sans-serif'],
+        arabic: ['"IBM Plex Sans Arabic"', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
       },
       // Motion tokens — keep durations short; reduced motion disables them globally.
       transitionTimingFunction: {
@@ -88,9 +91,15 @@ export default {
         menu: '60',
         skip: '70',
       },
+      // The logo is built from squares; surfaces stay close to square too.
+      borderRadius: {
+        lg: '3px',
+        xl: '4px',
+        '2xl': '4px',
+      },
       boxShadow: {
-        card: '0 1px 2px rgba(17, 22, 41, 0.04), 0 8px 24px -12px rgba(17, 22, 41, 0.10)',
-        lift: '0 24px 48px -24px rgba(17, 22, 41, 0.18)',
+        card: 'none',
+        lift: '0 24px 48px -24px rgba(17, 22, 41, 0.28)',
         nav: '0 1px 0 rgba(17, 22, 41, 0.05), 0 8px 24px -16px rgba(17, 22, 41, 0.14)',
       },
       maxWidth: {

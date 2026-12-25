@@ -1,27 +1,29 @@
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
-import { processOrder } from '@/data/home'
 import { useI18n } from '@/i18n'
 import { useServices } from '@/i18n/data/services'
+import { pillars, serviceProjects, type ServiceId } from '@/data/home'
+import { useProjects } from '@/i18n/data/work'
+import { homeCopy } from '@/i18n/pages/home'
 import { usePageCopy } from '@/i18n/localize'
 import { miscCopy } from '@/i18n/pages/misc'
 import { useSeo } from '@/hooks/useSeo'
 import { Button } from '@/components/ui/Button'
 import { Container, Section } from '@/components/ui/Section'
 import { Reveal } from '@/components/ui/Reveal'
+import { ProcessSteps } from '@/components/ui/ProcessSteps'
 import { CtaBand } from '@/components/ui/CtaBand'
-import { BiDashboard } from '@/components/ui/BiDashboard'
-import { Picture } from '@/components/ui/Picture'
+import { ProjectCard } from '@/components/ui/ProjectCard'
 import NotFound from '@/pages/NotFound'
 
 const arrow = 'h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5'
 
-function CheckList({ items, large = false }: { items: string[]; large?: boolean }) {
+function CheckList({ items }: { items: string[] }) {
   return (
     <ul className="mt-5 space-y-3">
       {items.map((item) => (
-        <li key={item} className={`flex items-start gap-3 leading-relaxed text-charcoal-600 ${large ? 'text-sm sm:text-base' : 'text-sm'}`}>
-          <Check aria-hidden="true" className={`mt-0.5 shrink-0 text-gold-600 ${large ? 'h-5 w-5' : 'h-4 w-4'}`} />
+        <li key={item} className="flex items-start gap-3 text-base leading-relaxed text-charcoal-700">
+          <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-gold-600" />
           {item}
         </li>
       ))}
@@ -33,6 +35,8 @@ export default function ServiceDetail() {
   const { serviceId } = useParams<{ serviceId: string }>()
   const { t } = useI18n()
   const copy = usePageCopy(miscCopy).service
+  const home = usePageCopy(homeCopy).practices
+  const allProjects = useProjects()
   const services = useServices()
   const service = services.find((item) => item.id === serviceId)
 
@@ -55,12 +59,15 @@ export default function ServiceDetail() {
 
   if (!service) return <NotFound />
 
-  const Icon = service.icon
+  const category = pillars.find((pillar) => pillar.main === service.id)
+  const problem = category ? t.home.whatWeDo.pillars[category.id] : undefined
+  const projects = (serviceProjects[service.id as ServiceId] ?? []).flatMap((id) => allProjects.find((project) => project.id === id) ?? [])
+
   const related = services.filter((item) => item.id !== service.id).slice(0, 3)
 
   return (
     <>
-      <section className="border-b border-navy-100 bg-gold-50">
+      <section className="border-b border-navy-200 bg-ivory">
         <Container className="section-tight">
           <Reveal>
             <Link
@@ -71,12 +78,9 @@ export default function ServiceDetail() {
               {copy.all}
             </Link>
             <div className="mt-6 flex items-start gap-5">
-              <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-gold-700 shadow-card sm:flex">
-                <Icon aria-hidden="true" className="h-6 w-6" />
-              </span>
               <div className="max-w-3xl">
                 <p className="eyebrow">{copy.eyebrow}</p>
-                <h1 className="mt-3 text-4xl font-bold tracking-tight text-navy-950 sm:text-5xl">{service.title}</h1>
+                <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-[-0.025em] text-navy-950 sm:text-5xl">{service.title}</h1>
                 <p className="lead mt-5">{service.description}</p>
               </div>
             </div>
@@ -84,10 +88,17 @@ export default function ServiceDetail() {
               {t.common.startProject}
               <ArrowRight aria-hidden="true" className={arrow} />
             </Button>
-            {service.image ? (
-              <div className="mt-8 aspect-[21/9] overflow-hidden rounded-2xl">
-                <Picture src={service.image} alt="" sizes="(min-width: 1280px) 1200px, 100vw" className="h-full w-full object-cover" />
-              </div>
+            {problem ? (
+              <dl className="mt-10 grid gap-x-12 gap-y-6 border-t border-navy-300 pt-6 text-[17px] leading-relaxed sm:grid-cols-2">
+                <div>
+                  <dt className="font-semibold text-navy-950">{home.solves}</dt>
+                  <dd className="mt-1 max-w-[48ch] text-charcoal-700">{problem.solves}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-navy-950">{copy.who}</dt>
+                  <dd className="mt-1 max-w-[48ch] text-charcoal-700">{problem.who}</dd>
+                </div>
+              </dl>
             ) : null}
           </Reveal>
         </Container>
@@ -95,67 +106,69 @@ export default function ServiceDetail() {
 
       <Section>
         <Container>
-          <div className="grid gap-8 lg:grid-cols-3">
-            <Reveal className="lg:col-span-2">
-              <div className="rounded-2xl border border-gold-100 bg-gold-50/70 p-7 sm:p-8">
-                <h2 className="font-sans text-xl font-bold text-navy-950">{copy.outcomes}</h2>
-                <CheckList items={service.outcomes} large />
-              </div>
-            </Reveal>
-            <Reveal delayMs={80}>
-              <div className="card h-full p-7">
-                <h2 className="font-sans text-xl font-bold text-navy-950">{copy.engagement}</h2>
-                <ul className="mt-5 space-y-3">
-                  {service.engagementOptions.map((option) => (
-                    <li key={option} className="rounded-xl border border-navy-100 bg-canvas px-4 py-3 text-sm font-medium text-navy-800">
-                      {option}
-                    </li>
-                  ))}
-                </ul>
-                <Button to="/pricing" variant="secondary" className="mt-6 w-full">
-                  {copy.pricing}
-                </Button>
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="mt-8 grid gap-8 md:grid-cols-2">
-            <Reveal>
-              <div className="card h-full p-7">
-                <h2 className="font-sans text-lg font-bold text-navy-950">{copy.deliverables}</h2>
-                <CheckList items={service.deliverables} />
-              </div>
-            </Reveal>
-            <Reveal delayMs={80}>
-              <div className="card h-full p-7">
-                <h2 className="font-sans text-lg font-bold text-navy-950">{copy.useCases}</h2>
-                <CheckList items={service.useCases} />
-              </div>
-            </Reveal>
+          <div className="grid gap-x-14 gap-y-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <h2 className="section-heading">{copy.outcomes}</h2>
+              <ul className="mt-8">
+                {service.outcomes.map((outcome) => (
+                  <li key={outcome} className="flex gap-4 border-t border-navy-300 py-5 font-display text-xl font-semibold leading-snug text-navy-950 last:border-b">
+                    <span aria-hidden="true" className="mt-1.5 h-3 w-3 shrink-0 bg-gold-500" />
+                    {outcome}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="bg-ivory p-7 sm:p-8 lg:col-span-5 lg:self-start">
+              <h2 className="text-xl font-semibold text-navy-950">{copy.engagement}</h2>
+              <ul className="mt-4">
+                {service.engagementOptions.map((option) => (
+                  <li key={option} className="border-t border-navy-200 py-3.5 text-base text-charcoal-700">
+                    {option}
+                  </li>
+                ))}
+              </ul>
+              <Button to="/pricing" variant="secondary" className="mt-4">
+                {copy.pricing}
+              </Button>
+            </div>
+            <div className="lg:col-span-6">
+              <h2 className="text-2xl font-semibold tracking-[-0.01em] text-navy-950">{copy.deliverables}</h2>
+              <CheckList items={service.deliverables} />
+            </div>
+            <div className="lg:col-span-6">
+              <h2 className="text-2xl font-semibold tracking-[-0.01em] text-navy-950">{copy.useCases}</h2>
+              <CheckList items={service.useCases} />
+            </div>
           </div>
         </Container>
       </Section>
 
+      {projects.length > 0 ? (
+        <Section className="border-t border-navy-200 bg-white">
+          <Container>
+            <h2 className="section-heading">{copy.examples}</h2>
+            <div className="mt-10 grid gap-x-10 gap-y-14 md:grid-cols-2">
+              {projects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+          </Container>
+        </Section>
+      ) : null}
+
       {service.offerings ? (
         <Section dark>
           <Container>
-            <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
-              <Reveal>
-                <p className="eyebrow text-gold-300">{copy.includedEyebrow}</p>
-                <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">{copy.includedTitle}</h2>
-                <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                  {service.offerings.map((offering) => (
-                    <li key={offering.title} className="rounded-xl border border-navy-800 bg-navy-900 p-4">
-                      <h3 className="text-sm font-semibold text-white">{offering.title}</h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-navy-300">{offering.description}</p>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-              <Reveal delayMs={100}>
-                <BiDashboard />
-              </Reveal>
-            </div>
+            <p className="eyebrow text-gold-300">{copy.includedEyebrow}</p>
+            <h2 className="section-heading mt-3 !text-white">{copy.includedTitle}</h2>
+            <ul className="mt-10 grid gap-x-12 sm:grid-cols-2">
+              {service.offerings.map((offering) => (
+                <li key={offering.title} className="border-t border-navy-700 py-6">
+                  <h3 className="font-display text-lg font-semibold text-white">{offering.title}</h3>
+                  <p className="mt-2 max-w-[54ch] text-[15px] leading-relaxed text-navy-200">{offering.description}</p>
+                </li>
+              ))}
+            </ul>
           </Container>
         </Section>
       ) : null}
@@ -165,28 +178,21 @@ export default function ServiceDetail() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">{copy.processEyebrow}</p>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">{copy.processTitle}</h2>
+              <h2 className="mt-3 text-3xl font-semibold leading-[1.1] tracking-[-0.02em] text-navy-950">{copy.processTitle}</h2>
             </div>
             <Link to="/about#process" className="group inline-flex items-center gap-1 text-sm font-semibold text-gold-700 hover:text-gold-800">
               {copy.processLink}
               <ArrowRight aria-hidden="true" className={arrow} />
             </Link>
           </div>
-          <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {processOrder.map((stepId, index) => (
-              <li key={stepId} className="rounded-xl border border-navy-100 bg-canvas p-4 text-center">
-                <p className="text-xs font-semibold text-gold-600">0{index + 1}</p>
-                <p className="mt-1.5 text-sm font-semibold leading-snug text-navy-900">{t.home.process.steps[stepId].title}</p>
-              </li>
-            ))}
-          </ol>
+          <ProcessSteps compact className="mt-10" />
         </Container>
       </Section>
 
       <Section>
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">{copy.related}</h2>
+            <h2 className="text-3xl font-semibold leading-[1.1] tracking-[-0.02em] text-navy-950">{copy.related}</h2>
             <Link to="/services" className="group inline-flex items-center gap-1 text-sm font-semibold text-gold-700 hover:text-gold-800">
               {copy.viewAll}
               <ArrowRight aria-hidden="true" className={arrow} />
@@ -217,7 +223,7 @@ export default function ServiceDetail() {
         title={copy.ctaTitle(service.title)}
         description={copy.ctaDescription}
         secondaryLabel={copy.ctaSecondary}
-        secondaryTo="/work"
+        secondaryTo="/portfolio"
       />
     </>
   )

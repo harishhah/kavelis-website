@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Mail, Phone } from 'lucide-react'
+import { Mail, Phone } from 'lucide-react'
 import { pillars, solutionLinks } from '@/data/home'
 import { useI18n } from '@/i18n'
 import { siteConfig } from '@/lib/site'
@@ -9,7 +9,7 @@ import { LanguageSwitch } from '@/components/navigation/LanguageSwitch'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 
 const linkClass = 'link-underline text-sm text-navy-300 transition-colors hover:text-white'
-const headingClass = 'font-sans text-xs font-semibold uppercase tracking-[0.18em] text-gold-300'
+const headingClass = 'font-sans text-sm font-semibold text-gold-300'
 
 export function Footer() {
   const { t } = useI18n()
@@ -20,7 +20,6 @@ export function Footer() {
     { to: '/about#founder', label: t.footer.founder },
     { to: '/about#process', label: t.footer.process },
     { to: '/portfolio', label: t.footer.portfolio },
-    { to: '/work', label: t.footer.caseStudies },
     { to: '/careers', label: t.footer.careers },
     { to: '/contact', label: t.nav.contact },
   ]
@@ -32,33 +31,13 @@ export function Footer() {
   ]
 
   return (
-    <footer className="relative overflow-hidden bg-navy-950 text-navy-200">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-48 end-[-12rem] h-[30rem] w-[30rem] rounded-full bg-gold-500/10 blur-3xl"
-      />
-
-      <div className="container-page relative pt-16 sm:pt-20">
-        {/* Closing statement */}
-        <div className="flex flex-col gap-8 border-b border-white/10 pb-12 lg:flex-row lg:items-end lg:justify-between">
-          <p className="max-w-3xl font-display text-4xl leading-[1.05] text-white sm:text-5xl lg:text-6xl">
-            {t.common.slogan}
-          </p>
-          <Link
-            to={siteConfig.startPath}
-            className="group inline-flex shrink-0 items-center gap-3 self-start rounded-full border border-gold-500/50 py-2 pe-2 ps-6 text-sm font-semibold text-white transition-colors hover:bg-gold-500 hover:text-navy-950 lg:self-auto"
-          >
-            {t.common.startProject}
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold-500 text-navy-950 transition-transform duration-400 group-hover:rotate-45 rtl:group-hover:-rotate-45">
-              <ArrowUpRight aria-hidden="true" className="h-5 w-5 rtl:-scale-x-100" />
-            </span>
-          </Link>
-        </div>
-
+    <footer className="border-t border-white/10 bg-navy-950 text-navy-200">
+      <div className="container-page">
         <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo onDark />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-navy-300">{t.footer.positioning}</p>
+            <p className="mt-6 max-w-xs font-display text-lg font-semibold leading-snug text-white">{t.common.slogan}</p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-navy-300">{t.footer.positioning}</p>
             <div className="mt-6">
               <p className={headingClass}>{t.footer.language}</p>
               <LanguageSwitch onDark className="mt-3" />
@@ -70,7 +49,7 @@ export function Footer() {
             <ul className="mt-5 space-y-3">
               {pillars.map((pillar) => (
                 <li key={pillar.id}>
-                  <Link to={pillar.to} className={linkClass}>
+                  <Link to={`/services/${pillar.main}`} className={linkClass}>
                     {t.home.whatWeDo.pillars[pillar.id].title}
                   </Link>
                 </li>
@@ -126,7 +105,7 @@ export function Footer() {
                       <span dir="ltr" className="block font-medium text-white group-hover:text-gold-300">
                         {phone.display}
                       </span>
-                      <span className="block text-xs text-navy-400">{phoneLabels[phone.id]}</span>
+                      <span className="block text-xs text-navy-300">{phoneLabels[phone.id]}</span>
                     </span>
                   </a>
                 </li>
@@ -146,12 +125,12 @@ export function Footer() {
                       <span dir="ltr" className="block font-medium text-white group-hover:text-gold-300">
                         {wa.display}
                       </span>
-                      <span className="block text-xs text-navy-400">{t.footer[wa.labelKey]}</span>
+                      <span className="block text-xs text-navy-300">{t.footer[wa.labelKey]}</span>
                     </span>
                   </a>
                 </li>
               ))}
-              <li className="text-navy-400">
+              <li className="text-navy-300">
                 {t.footer.hiring}:{' '}
                 <a href={`mailto:${siteConfig.careersEmail}`} className="text-white hover:text-gold-300">
                   {siteConfig.careersEmail}
@@ -161,7 +140,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-white/10 py-7 text-sm text-navy-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-white/10 py-7 text-sm text-navy-300 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {formatYear()} Kavelis Solutions. {t.footer.rights}
           </p>

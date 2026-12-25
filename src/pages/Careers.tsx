@@ -57,14 +57,14 @@ function JobCard({ job, copy, onApply }: { job: JobListing; copy: Copy; onApply:
     { label: copy.workArrangement, value: job.workArrangement },
     { label: copy.experience, value: job.experience },
   ]
-  const heading = 'font-sans text-sm font-bold uppercase tracking-[0.14em] text-navy-950'
+  const heading = 'font-sans text-sm font-bold text-navy-950'
 
   return (
     <article className="card overflow-hidden">
       <div className="border-b border-navy-100 bg-gold-50/70 p-7 sm:p-8">
         <div className="flex flex-wrap items-center gap-3">
           <Badge>{copy.openPosition}</Badge>
-          <p className="text-xs font-semibold uppercase tracking-wider text-charcoal-400">
+          <p className="text-sm font-semibold text-charcoal-500">
             {job.employmentType} · {job.workArrangement}
           </p>
         </div>
@@ -73,7 +73,7 @@ function JobCard({ job, copy, onApply }: { job: JobListing; copy: Copy; onApply:
         <dl className="mt-6 grid gap-4 sm:grid-cols-3">
           {meta.map((item) => (
             <div key={item.label} className="border-s-2 border-gold-500 ps-4">
-              <dt className="text-xs font-semibold uppercase tracking-wide text-charcoal-400">{item.label}</dt>
+              <dt className="text-sm font-semibold text-charcoal-500">{item.label}</dt>
               <dd className="mt-1 text-sm font-semibold text-navy-950">{item.value}</dd>
             </div>
           ))}
@@ -241,7 +241,7 @@ export default function Careers() {
                   {generalNote} {copy.noRoleBody}
                 </p>
                 <div className="mt-5 border-t border-navy-100 pt-5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-charcoal-400">{copy.recruitmentEmail}</p>
+                  <p className="text-sm font-semibold text-charcoal-500">{copy.recruitmentEmail}</p>
                   <a
                     href={applyLink(applyRole)}
                     className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-gold-700 hover:text-gold-800"

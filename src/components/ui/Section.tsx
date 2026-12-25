@@ -60,7 +60,7 @@ export function SectionHeader({
       {eyebrow ? <p className={cn('eyebrow', onDark && 'text-gold-300')}>{eyebrow}</p> : null}
       <h2
         className={cn(
-          'mt-3 text-3xl font-bold tracking-tight sm:text-4xl',
+          'mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[2.6rem]',
           onDark ? 'text-white' : 'text-navy-950',
         )}
       >

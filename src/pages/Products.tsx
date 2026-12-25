@@ -10,7 +10,6 @@ import { PageHero } from '@/components/ui/PageHero'
 import { Container, Section } from '@/components/ui/Section'
 import { Reveal } from '@/components/ui/Reveal'
 import { CtaBand } from '@/components/ui/CtaBand'
-import { Picture } from '@/components/ui/Picture'
 import { cn } from '@/lib/utils'
 
 const ALL = 'all'
@@ -54,10 +53,10 @@ export default function Products() {
               <Reveal key={product.id} delayMs={index * 70} className="h-full">
                 <article className="card flex h-full flex-col p-6">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="rounded-full bg-warning/10 px-3 py-1 text-xs font-semibold text-warning ring-1 ring-inset ring-warning/30">
+                    <span className="rounded-full bg-warning/10 px-3 py-1 text-xs font-semibold text-gold-800 ring-1 ring-inset ring-warning/30">
                       {product.statusLabel}
                     </span>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-charcoal-400">{product.category}</p>
+                    <p className="text-sm font-semibold text-charcoal-500">{product.category}</p>
                   </div>
                   <h3 dir="ltr" className="mt-3 self-start text-xl font-bold tracking-tight text-navy-950">
                     {product.name}
@@ -83,7 +82,7 @@ export default function Products() {
               <div key={category.id} className="border-s-2 border-gold-500 ps-4">
                 <h2 className="font-sans text-sm font-bold text-navy-950">{category.title}</h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-charcoal-500">{category.description}</p>
-                <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-charcoal-400">
+                <p className="mt-2 text-sm font-semibold text-charcoal-500">
                   {copy.productCount(countFor(category.id))}
                 </p>
               </div>
@@ -111,7 +110,7 @@ export default function Products() {
                   )}
                 >
                   {button.label}
-                  <span className={cn('ms-1.5 text-xs', activeCategory === button.id ? 'text-gold-400' : 'text-charcoal-400')}>
+                  <span className={cn('ms-1.5 text-xs', activeCategory === button.id ? 'text-gold-400' : 'text-charcoal-500')}>
                     {button.count}
                   </span>
                 </button>
@@ -127,16 +126,6 @@ export default function Products() {
             {filtered.map((product, index) => (
               <Reveal key={product.id} delayMs={(index % 3) * 60} className="h-full">
                 <article className="card card-hover group flex h-full flex-col overflow-hidden p-0">
-                  {product.image ? (
-                    <div className="h-44 overflow-hidden bg-navy-950">
-                      <Picture
-                        src={product.image}
-                        alt={copy.previewAlt(product.name)}
-                        sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                  ) : null}
                   <div className="flex flex-1 flex-col p-6">
                     <h3 className="text-base font-bold leading-snug tracking-tight text-navy-950">{product.name}</h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-charcoal-500">{product.description}</p>
@@ -149,10 +138,10 @@ export default function Products() {
                       ))}
                     </ul>
                     <div className="mt-5 border-t border-navy-100 pt-4">
-                      <p className="text-[11px] font-semibold uppercase tracking-wide text-charcoal-400">{copy.startingAt}</p>
+                      <p className="text-[11px] font-semibold text-charcoal-500">{copy.startingAt}</p>
                       <p className="text-lg font-bold text-navy-950">
                         <span dir="ltr">{formatPrice(product.startingPrice)}</span>
-                        <span className="ms-1 text-xs font-medium text-charcoal-400">{copy.oneTime}</span>
+                        <span className="ms-1 text-xs font-medium text-charcoal-500">{copy.oneTime}</span>
                       </p>
                     </div>
                     <div className="mt-4 flex gap-2">
@@ -179,9 +168,6 @@ export default function Products() {
               <p className="eyebrow">{copy.howEyebrow}</p>
               <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy-950 sm:text-4xl">{copy.howTitle}</h2>
               <p className="mt-4 text-base leading-relaxed text-charcoal-600">{copy.howDescription}</p>
-              <div className="mt-8 aspect-[2/1] overflow-hidden rounded-2xl">
-                <Picture src="/digital-products.jpg" alt="" sizes="(min-width: 1024px) 480px, 100vw" className="h-full w-full object-cover" />
-              </div>
             </Reveal>
             <ol className="space-y-4">
               {copy.steps.map((step, index) => (

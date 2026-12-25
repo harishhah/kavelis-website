@@ -14,7 +14,7 @@
  * The React app applies the same values at runtime through useSeo(), so the
  * client and the static HTML never disagree.
  */
-import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -31,6 +31,34 @@ if (!existsSync(templatePath)) {
 const template = readFileSync(templatePath, 'utf8')
 const seo = JSON.parse(readFileSync(seoPath, 'utf8'))
 const siteUrl = (process.env.VITE_SITE_URL ?? 'https://kavelis.llc').replace(/\/$/, '')
+
+const manifestPath = join(dist, 'route-manifest.json')
+const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {}
+
+/** Page component behind a route, by first path segment. */
+const pageFor = (route) => {
+  const [section, child] = route.split('/').filter(Boolean)
+  if (!section) return 'Home'
+  if (child) return { services: 'ServiceDetail', products: 'ProductDetail', work: 'CaseStudy' }[section]
+  return section[0].toUpperCase() + section.slice(1)
+}
+
+/** Preload the route's chunk and its imports, so the browser does not discover them one by one. */
+function addPreloads(html, route) {
+  const files = new Set()
+  const visit = (key) => {
+    const chunk = manifest[key]
+    if (!chunk || chunk.isEntry || files.has(chunk.file)) return
+    files.add(chunk.file)
+    chunk.imports?.forEach(visit)
+  }
+  visit(`src/pages/${pageFor(route)}.tsx`)
+  const tags = [...files]
+    .filter((file) => !html.includes(file))
+    .map((file) => `    <link rel="modulepreload" crossorigin href="/${file}" />\n`)
+    .join('')
+  return html.replace('</head>', () => `${tags}  </head>`)
+}
 
 const escapeHtml = (value) =>
   String(value)
@@ -84,6 +112,7 @@ function buildPage(route, meta) {
   html = setTag(html, 'meta', { name: 'twitter:description', content: description }, true)
   html = setTag(html, 'meta', { name: 'twitter:image', content: image }, true)
   html = setJsonLd(html, meta.jsonLd)
+  html = addPreloads(html, route)
 
   const outFile = route === '/' ? join(dist, 'index.html') : join(dist, route.slice(1), 'index.html')
   mkdirSync(dirname(outFile), { recursive: true })
@@ -93,4 +122,5 @@ function buildPage(route, meta) {
 
 const routes = Object.keys(seo)
 routes.forEach((route) => buildPage(route, seo[route]))
+rmSync(manifestPath, { force: true })
 console.log(`[prerender] wrote metadata for ${routes.length} routes.`)

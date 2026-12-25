@@ -13,7 +13,7 @@ function CheckList({ items }: { items: string[] }) {
   return (
     <ul className="mt-3 space-y-2.5">
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-2 text-sm leading-relaxed text-charcoal-700">
+        <li key={item} className="flex items-start gap-2 text-[15px] leading-relaxed text-charcoal-700">
           <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
           {item}
         </li>
@@ -45,20 +45,20 @@ export default function Solutions() {
           <Reveal className="mb-12 max-w-3xl">
             <p className="text-sm leading-relaxed text-charcoal-500">{copy.note}</p>
           </Reveal>
-          <div className="space-y-6">
+          <div className="space-y-14">
             {industries.map((industry, index) => (
               <Reveal key={industry.id} delayMs={index * 60}>
-                <article id={industry.id} className="card grid gap-8 p-7 sm:p-9 lg:grid-cols-3 lg:gap-10">
+                <article id={industry.id} className="grid scroll-mt-28 gap-8 border-t border-navy-300 pt-9 lg:grid-cols-[1.2fr_1fr_1fr] lg:gap-12">
                   <div>
-                    <h2 className="font-sans text-xl font-bold tracking-tight text-navy-950">{industry.title}</h2>
-                    <p className="mt-3 text-sm leading-relaxed text-charcoal-600">{industry.description}</p>
+                    <h2 className="text-2xl font-semibold leading-tight text-navy-950">{industry.title}</h2>
+                    <p className="mt-3 text-base leading-relaxed text-charcoal-700">{industry.description}</p>
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold uppercase tracking-wider text-charcoal-500">{copy.needs}</h3>
+                    <h3 className="text-base font-semibold text-navy-950">{copy.needs}</h3>
                     <CheckList items={industry.needs} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold uppercase tracking-wider text-charcoal-500">{copy.engage}</h3>
+                    <h3 className="text-base font-semibold text-navy-950">{copy.engage}</h3>
                     <CheckList items={industry.approaches} />
                   </div>
                 </article>

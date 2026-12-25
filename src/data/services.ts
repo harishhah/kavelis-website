@@ -1,6 +1,7 @@
 import {
   BarChart3,
   Blocks,
+  Building2,
   Bot,
   Headphones,
   ShoppingCart,
@@ -12,8 +13,38 @@ import type { Service } from '@/types'
 
 export const services: Service[] = [
   {
+    id: 'custom-software-development',
+    title: 'Custom Software Development',
+    shortDescription: 'ERP and CRM systems, internal tools, and business applications built around your process.',
+    description:
+      'Some businesses outgrow spreadsheets. Others never fitted an off-the-shelf package. We build the system in between: one place for the records, approvals, and reports your teams depend on, shaped by how the work really moves.',
+    icon: Building2,
+    outcomes: [
+      'One system of record instead of several spreadsheets',
+      'Approvals and handovers that can be followed from start to finish',
+      'Software that can grow one module at a time',
+    ],
+    deliverables: [
+      'Process review and written scope',
+      'Data model and system design',
+      'Application development with role-based access',
+      'Import of existing records where needed',
+      'Testing, deployment, and documentation',
+    ],
+    useCases: [
+      'ERP systems covering sales, finance, projects, stock, and staff',
+      'CRM systems for contacts, quotes, and follow-ups',
+      'Internal tools that replace shared spreadsheets',
+    ],
+    engagementOptions: [
+      'Discovery-to-delivery project',
+      'Phased build, one module at a time',
+      'Improving or extending an existing system',
+    ],
+  },
+  {
     id: 'saas-product-development',
-    title: 'SaaS Product Development',
+    title: 'SaaS & Product Development',
     shortDescription: 'Design, build, and launch subscription software from concept to release.',
     description:
       'We help founders and product teams turn SaaS concepts into production-ready applications. From multi-tenant architecture and billing foundations to dashboards, onboarding flows, and admin tooling, we build products that are ready to sell, support, and scale.',
@@ -43,7 +74,7 @@ export const services: Service[] = [
   },
   {
     id: 'business-automation',
-    title: 'Business Automation',
+    title: 'Workflow Automation',
     shortDescription: 'Remove repetitive work with reliable, observable workflows.',
     description:
       'We map the manual processes that slow your team down and automate them with well-designed workflows, internal tools, and integrations. The result is fewer errors, faster cycle times, and staff freed to focus on higher-value work.',
@@ -103,10 +134,10 @@ export const services: Service[] = [
   },
   {
     id: 'custom-web-applications',
-    title: 'Custom Web Applications',
-    shortDescription: 'Purpose-built platforms for operations, customers, and internal teams.',
+    title: 'Web Application Development',
+    shortDescription: 'Business portals, web applications, and professional websites.',
     description:
-      'When off-the-shelf tools do not fit, we build custom web applications tailored to your processes — customer portals, operations platforms, booking systems, dashboards, and more. Designed around how your business actually works.',
+      'Customer portals, booking systems, partner platforms, and company websites that run in the browser and work on any screen. We design them around the people who will use them, then build them so they can be extended later.',
     icon: Code2,
     outcomes: [
       'Software shaped to your processes instead of forcing process around software',
@@ -122,7 +153,7 @@ export const services: Service[] = [
     ],
     useCases: [
       'Customer or partner self-service portals',
-      'Internal operations and resource-planning tools',
+      'Professional company websites',
       'Industry-specific scheduling, booking, or case-management apps',
     ],
     engagementOptions: [
@@ -133,7 +164,7 @@ export const services: Service[] = [
   },
   {
     id: 'api-system-integrations',
-    title: 'API & System Integrations',
+    title: 'System Integration & APIs',
     shortDescription: 'Connect the tools your business depends on.',
     description:
       'We design and build APIs and integrations that keep your systems in sync — payments, CRMs, ERPs, accounting, communications, and third-party services. Clean contracts, proper error handling, and monitoring included.',
@@ -163,7 +194,7 @@ export const services: Service[] = [
   },
   {
     id: 'ai-enabled-solutions',
-    title: 'AI-Enabled Business Solutions',
+    title: 'AI Solutions',
     shortDescription: 'Practical AI features embedded in real workflows.',
     description:
       'We apply AI where it creates measurable leverage — document processing, content assistance, intelligent search, summarization, and workflow triage. Every feature is scoped for reliability, reviewability, and cost control, not novelty.',
@@ -193,7 +224,7 @@ export const services: Service[] = [
   },
   {
     id: 'business-intelligence-analytics',
-    title: 'Business Intelligence & Data Analytics',
+    title: 'Business Dashboards & Analytics',
     shortDescription: 'Dashboards, reporting, and analytics that make business data usable.',
     description:
       'Your business already generates data — in CRMs, spreadsheets, stores, and operations tools. We turn that data into dashboards, reports, and analytics your team can act on. From KPI scoreboards and sales analytics to custom reporting pipelines, every build starts with the decisions you need to make, not the tools we want to sell.',
@@ -220,7 +251,6 @@ export const services: Service[] = [
       'Dashboard build engagement',
       'Ongoing reporting and analytics support',
     ],
-    image: '/business-intelligence.jpg',
     offerings: [
       {
         title: 'Business dashboards',

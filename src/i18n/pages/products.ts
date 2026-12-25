@@ -8,7 +8,7 @@ export const productsCopy = definePageCopy(
     eyebrow: 'Digital products',
     title: 'Ready-made software with listed starting prices',
     description:
-      'When a custom build is more than you need, start from a proven product. Each product has a defined base scope, a one-time starting price, and clear customization options — no subscription required to own it.',
+      'When a custom build is more than you need, start from a defined product. Each one has a defined base scope, a one-time starting price, and clear customization options — no subscription required to own it.',
     compare: 'Compare with subscriptions',
     pipelineEyebrow: 'Kavelis products in development',
     pipelineTitle: 'Built for ourselves, coming soon',
@@ -20,7 +20,6 @@ export const productsCopy = definePageCopy(
     all: 'All products',
     startingAt: 'Starting at',
     oneTime: 'one-time',
-    previewAlt: (name: string) => `${name} preview`,
     viewDetails: 'View details',
     getProduct: 'Get This Product',
     howEyebrow: 'How it works',
@@ -59,7 +58,7 @@ export const productsCopy = definePageCopy(
     eyebrow: 'المنتجات الرقمية',
     title: 'برمجيات جاهزة بأسعار بداية معلنة',
     description:
-      'عندما يكون البناء المخصّص أكثر مما تحتاج، ابدأ من منتج مجرّب. لكل منتج نطاق أساسي محدّد، وسعر بداية لمرة واحدة، وخيارات تخصيص واضحة — دون حاجة إلى اشتراك لامتلاكه.',
+      'عندما يكون البناء المخصّص أكثر مما تحتاج، ابدأ من منتج محدّد النطاق. لكل منتج نطاق أساسي محدّد، وسعر بداية لمرة واحدة، وخيارات تخصيص واضحة — دون حاجة إلى اشتراك لامتلاكه.',
     compare: 'قارن مع الاشتراكات',
     pipelineEyebrow: 'منتجات Kavelis قيد التطوير',
     pipelineTitle: 'نبنيها لأنفسنا، وتصدر قريبًا',
@@ -71,7 +70,6 @@ export const productsCopy = definePageCopy(
     all: 'جميع المنتجات',
     startingAt: 'يبدأ من',
     oneTime: 'لمرة واحدة',
-    previewAlt: (name: string) => `معاينة ${name}`,
     viewDetails: 'عرض التفاصيل',
     getProduct: 'احصل على هذا المنتج',
     howEyebrow: 'كيف يعمل',

@@ -21,6 +21,8 @@ export default async function handler(request: Request, context: { ip?: string }
     service: cleanText(body.service, 120),
     budget: cleanText(body.budget, 60),
     timeline: cleanText(body.timeline, 60),
+    contactMethod: cleanText(body.contactMethod, 40),
+    phone: cleanText(body.phone, 40),
     message: cleanText(body.message, 5000, true),
     reference: cleanText(body.reference, 300),
     lang: toLang(body.lang),

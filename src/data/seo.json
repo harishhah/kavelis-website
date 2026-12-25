@@ -1,18 +1,22 @@
 {
   "/": {
-    "title": "Custom Software, Automation & Business Dashboards",
-    "description": "Kavelis Solutions builds custom software, automates business operations, and turns scattered data into intelligent business systems and dashboards."
+    "title": "Custom Software Development, Dashboards & Automation",
+    "description": "Kavelis builds custom business software, ERP systems, dashboards, and automation that help companies simplify operations and connect their systems."
   },
   "/services": {
-    "title": "Services",
-    "description": "SaaS product development, custom web applications, business automation, e-commerce, API integrations, AI-enabled solutions, business intelligence, and technical support."
+    "title": "Software Development Services",
+    "description": "Custom software and ERP development, web applications, business dashboards, workflow automation, SaaS products, API integrations, and practical AI."
+  },
+  "/services/custom-software-development": {
+    "title": "Custom Software Development",
+    "description": "ERP and CRM systems, internal tools, and business applications built around your process, with one system of record for the whole team."
   },
   "/services/saas-product-development": {
-    "title": "SaaS Product Development",
+    "title": "SaaS & Product Development",
     "description": "Design, build, and launch subscription software — architecture, billing foundations, dashboards, onboarding, and admin tooling."
   },
   "/services/business-automation": {
-    "title": "Business Automation",
+    "title": "Workflow Automation",
     "description": "Remove repetitive work with reliable, observable workflows, internal tools, and integrations across the systems you already use."
   },
   "/services/ecommerce-development": {
@@ -20,19 +24,19 @@
     "description": "Online stores and commerce platforms built for conversion and operations — storefronts, catalogs, checkout, promotions, and back-office tooling."
   },
   "/services/custom-web-applications": {
-    "title": "Custom Web Applications",
+    "title": "Web Application Development",
     "description": "Purpose-built platforms for operations, customers, and internal teams — portals, operations platforms, booking systems, and dashboards."
   },
   "/services/api-system-integrations": {
-    "title": "API & System Integrations",
+    "title": "System Integration & APIs",
     "description": "Connect payment providers, CRMs, ERPs, accounting, and custom APIs with proper error handling, retries, and monitoring."
   },
   "/services/ai-enabled-solutions": {
-    "title": "AI-Enabled Business Solutions",
+    "title": "AI Solutions",
     "description": "Practical AI applied to real workflows — document processing, assisted decisions, and automation with human oversight."
   },
   "/services/business-intelligence-analytics": {
-    "title": "Business Intelligence & Data Analytics",
+    "title": "Business Dashboards & Analytics",
     "description": "KPI dashboards, sales analytics, operational reporting, ETL, and data preparation designed around the decisions you need to make."
   },
   "/services/maintenance-support": {
@@ -104,12 +108,28 @@
     "description": "Triggered email journeys for onboarding, follow-up, and retention, connected to your customer data."
   },
   "/portfolio": {
-    "title": "E-commerce Portfolio",
-    "description": "E-commerce projects by Kavelis - premium accessories, consumer brands, online grocery, and technical apparel storefronts, each linked to its live public site."
+    "title": "Portfolio: ERP, Web & Dashboard Projects",
+    "description": "HydroSeal ERP, four live online stores, and two Power BI reports. Real projects with screenshots, technologies, and links."
   },
-  "/work": {
-    "title": "Analytics Work Samples",
-    "description": "Power BI reports by Kavelis covering fleet operations and sales analytics — dashboard design, data modelling, and reporting capability."
+  "/work/hydroseal-erp": {
+    "title": "HydroSeal ERP",
+    "description": "A business management platform that brings dashboards, sales, finance, projects, inventory, procurement, and employee management into one system."
+  },
+  "/work/show-tote": {
+    "title": "Show Tote: Shopify Store",
+    "description": "A leather and clear-bag store organised around venue bag policies, with a venue search that shows which bags are allowed."
+  },
+  "/work/skinnydipped": {
+    "title": "SkinnyDipped: Shopify Store",
+    "description": "A snack brand store that combines packaging-led merchandising, ingredient information, and a retail store locator."
+  },
+  "/work/halal-world-depot": {
+    "title": "Halal World Depot: Shopify Store",
+    "description": "An online halal grocery with curated bundles, subscriptions, and freight costs shown up front."
+  },
+  "/work/inkline-apparel": {
+    "title": "Inkline Apparel: Shopify Store",
+    "description": "A technical snow apparel store that sells coordinated kits, supported by a layering guide and clear specifications."
   },
   "/work/fleet-cost-maintenance-dashboard": {
     "title": "Fleet Cost & Maintenance Executive Dashboard",
@@ -118,10 +138,6 @@
   "/work/regional-sales-dashboard": {
     "title": "Regional Sales Overview Dashboard",
     "description": "A one-page Power BI sales overview comparing current year against previous year across four US regions."
-  },
-  "/work/sales-growth-forecast-dashboard": {
-    "title": "Sales Growth & Forecast Dashboard",
-    "description": "A Power BI dashboard tracking product and category sales growth against budget, with a multi-year trend and forecast."
   },
   "/pricing": {
     "title": "Pricing",
@@ -132,7 +148,7 @@
     "description": "How Kavelis works with startups, e-commerce businesses, growing enterprises, and operations-heavy organisations."
   },
   "/about": {
-    "title": "About",
+    "title": "About Our Software Company",
     "description": "Kavelis Solutions is a focused software studio building custom software, automation, dashboards, and e-commerce — led by founder and CEO Asad Ullah Khan."
   },
   "/careers": {
@@ -158,7 +174,7 @@
     }
   },
   "/contact": {
-    "title": "Contact",
+    "title": "Discuss a Software Project",
     "description": "Discuss custom software, automation, dashboards, or e-commerce with Kavelis Solutions. Email info@kavelisllc.com, call our UAE and Saudi Arabia numbers, or message us on WhatsApp."
   },
   "/privacy": {

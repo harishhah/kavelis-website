@@ -1,7 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Section'
-import { Reveal } from '@/components/ui/Reveal'
 import { useI18n } from '@/i18n'
 
 interface CtaBandProps {
@@ -30,36 +29,36 @@ export function CtaBand({
   primaryLabel ??= t.common.startProject
   secondaryLabel ??= t.nav.allServices
   return (
-    <section className="section-tight bg-navy-900">
+    <section className="bg-gold-500 py-12 md:py-16">
       <Container>
-        <Reveal className="flex flex-col items-start justify-between gap-8 rounded-2xl bg-navy-950 p-8 sm:p-10 lg:flex-row lg:items-center">
+        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">{title}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-navy-300 sm:text-base">{description}</p>
+            <h2 className="text-3xl font-semibold leading-[1.1] tracking-[-0.02em] text-navy-950 sm:text-4xl">{title}</h2>
+            <p className="mt-3 text-base leading-relaxed text-navy-950">{description}</p>
           </div>
           <div className="flex flex-wrap gap-3">
             {primaryHref ? (
-              <Button href={primaryHref} className="group">
+              <Button href={primaryHref} variant="ink" className="group">
                 {primaryLabel}
                 <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
               </Button>
             ) : (
-              <Button to={primaryTo} className="group">
+              <Button to={primaryTo} variant="ink" className="group">
                 {primaryLabel}
                 <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
               </Button>
             )}
             {secondaryHref ? (
-              <Button href={secondaryHref} variant="ghost-light">
+              <Button href={secondaryHref} variant="ghost-light" className="border border-navy-950 !text-navy-950 hover:!bg-gold-400">
                 {secondaryLabel}
               </Button>
             ) : (
-              <Button to={secondaryTo} variant="ghost-light">
+              <Button to={secondaryTo} variant="ghost-light" className="border border-navy-950 !text-navy-950 hover:!bg-gold-400">
                 {secondaryLabel}
               </Button>
             )}
           </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   )

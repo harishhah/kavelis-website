@@ -8,13 +8,13 @@ Built with **React 18**, **TypeScript (strict)**, **Vite**, **Tailwind CSS**, **
 
 | Route | Purpose |
 |-------|---------|
-| `/` | Home — hero, intro, services list, featured digital products, BI showcase, selected work, 7-step process, subscription pricing comparison, trust principles, FAQs, CTA |
+| `/` | Home: hero with a live project, selected work, seven service categories, business problems, capabilities, six-step process, what to expect, FAQ, enquiry form |
 | `/services` | Service overview (8 services) linking to detail pages |
 | `/services/:serviceId` | Service detail — outcomes, deliverables, use cases, engagement options, related services (BI service also shows its 8 offerings and a sample dashboard; unknown IDs show 404) |
 | `/products` | Digital product marketplace — 15 products in 4 categories with one-time starting prices, category filters (editable placeholders until commercial terms are confirmed) |
 | `/products/:productId` | Product detail — features, customization, implementation, add-ons, recurring costs, “Get This Product” CTA (unknown IDs show 404) |
-| `/work` | Varied portfolio layout with CSS visuals (structural templates until verified projects are added) |
-| `/work/:caseStudyId` | Case-study detail — challenge, solution, features, approach, technologies (placeholders flagged in-page) |
+| `/portfolio` | All published projects with category filters (`/work` redirects here) |
+| `/work/:caseStudyId` | Case study for any published project: problem, what was built, functionality, technologies, live link |
 | `/pricing` | Monthly subscription plans ($950 / $1,500 / $3,000), how the request system works, products vs subscriptions vs custom, pricing FAQ |
 | `/solutions` | Industry / business-type engagement patterns |
 | `/about` | Mission, principles, delivery process, engineering quality |

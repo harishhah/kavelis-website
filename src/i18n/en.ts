@@ -10,7 +10,7 @@ export const en = {
   common: {
     skipToContent: 'Skip to content',
     loading: 'Loading page',
-    startProject: 'Start a Project',
+    startProject: 'Discuss Your Project',
     exploreWork: 'Explore Our Work',
     letsWorkTogether: 'Let’s Work Together',
     previous: 'Previous',
@@ -28,14 +28,14 @@ export const en = {
     home: 'Home',
     services: 'Services',
     solutions: 'Solutions',
-    work: 'Our Work',
-    about: 'About Us',
+    work: 'Portfolio',
+    about: 'About',
     contact: 'Contact',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     homeLabel: 'Kavelis home',
     allServices: 'View all services',
-    servicesIntro: 'Four practices, one engineering team — from first scope to long-term support.',
+    servicesIntro: 'From a single integration to a full business system.',
     solutionsIntro: 'Ready-made systems and reusable platforms, deployed and configured for you.',
     solutionLinks: {
       hr: { title: 'HR Management', description: 'Employee records, leave approvals, onboarding.' },
@@ -52,8 +52,14 @@ export const en = {
 
   /** Localized names for the existing service pages (URLs unchanged). */
   services: {
+    'custom-software-development': {
+      title: 'Custom Software Development',
+      short: 'ERP and CRM systems, internal tools, and business applications built around your process.',
+      outcomes: ['One system of record instead of several spreadsheets', 'Approvals and handovers that can be followed from start to finish'],
+      engagement: ['Discovery-to-delivery project', 'Phased build, one module at a time'],
+    },
     'saas-product-development': {
-      title: 'SaaS Product Development',
+      title: 'SaaS & Product Development',
       short: 'Design, build, and launch subscription software from concept to release.',
       outcomes: [
         'A shippable SaaS product with clear release milestones',
@@ -62,7 +68,7 @@ export const en = {
       engagement: ['Fixed-scope MVP build', 'Dedicated product team (monthly)'],
     },
     'business-automation': {
-      title: 'Business Automation',
+      title: 'Workflow Automation',
       short: 'Remove repetitive work with reliable, observable workflows.',
       outcomes: [
         'Fewer manual handoffs and copy-paste steps between systems',
@@ -80,7 +86,7 @@ export const en = {
       engagement: ['New store build', 'Replatform and migration'],
     },
     'custom-web-applications': {
-      title: 'Custom Web Applications',
+      title: 'Web Application Development',
       short: 'Purpose-built platforms for operations, customers, and internal teams.',
       outcomes: [
         'Software shaped to your processes instead of forcing process around software',
@@ -89,7 +95,7 @@ export const en = {
       engagement: ['Discovery-to-delivery project', 'Embedded engineering team'],
     },
     'api-system-integrations': {
-      title: 'API & System Integrations',
+      title: 'System Integration & APIs',
       short: 'Connect the tools your business depends on.',
       outcomes: [
         'Data flows reliably between systems without manual reconciliation',
@@ -98,7 +104,7 @@ export const en = {
       engagement: ['Focused integration project', 'API platform build'],
     },
     'ai-enabled-solutions': {
-      title: 'AI-Enabled Business Solutions',
+      title: 'AI Solutions',
       short: 'Practical AI features embedded in real workflows.',
       outcomes: [
         'Reduced time spent on repetitive reading, routing, and data entry',
@@ -107,7 +113,7 @@ export const en = {
       engagement: ['AI discovery workshop', 'Pilot feature build'],
     },
     'business-intelligence-analytics': {
-      title: 'Business Intelligence & Data Analytics',
+      title: 'Business Dashboards & Analytics',
       short: 'Dashboards, reporting, and analytics that make business data usable.',
       outcomes: [
         'Faster access to the numbers that drive daily and monthly decisions',
@@ -136,7 +142,6 @@ export const en = {
     legal: 'Legal',
     language: 'Language',
     portfolio: 'Portfolio',
-    caseStudies: 'Analytics case studies',
     products: 'Products',
     pricing: 'Pricing',
     careers: 'Careers',
@@ -153,311 +158,63 @@ export const en = {
   },
 
   home: {
-    seoTitle: 'Custom Software, Automation & Business Dashboards',
+    seoTitle: 'Custom Software Development, Dashboards & Automation',
     seoDescription:
-      'Kavelis Solutions builds custom software, automates business operations, and turns scattered data into intelligent business systems and dashboards.',
-    hero: {
-      label: 'Featured highlights',
-      pause: 'Pause slideshow',
-      play: 'Play slideshow',
-      scroll: 'Scroll to explore',
-      slides: {
-        overview: {
-          tab: 'Digital solutions',
-          eyebrow: 'Software studio · Kavelis Solutions',
-          lines: ['Turn complex business', 'challenges into smarter', 'digital solutions.'],
-          lead: 'Kavelis Solutions builds custom software, automates business operations, and transforms scattered data into intelligent business systems.',
-          cta: 'Explore Our Work',
-          imageAlt: 'Business KPI dashboard shown on a laptop',
-        },
-        software: {
-          tab: 'Custom software',
-          eyebrow: 'Custom software development',
-          lines: ['Software shaped', 'around how your', 'business works.'],
-          lead: 'Web applications, SaaS platforms, portals, and internal tools — designed around your processes instead of forcing your processes around software.',
-          cta: 'Explore the service',
-          imageAlt: 'Custom business web application shown on a laptop and phone',
-        },
-        automation: {
-          tab: 'Automation',
-          eyebrow: 'Business automation',
-          lines: ['Automate the work', 'that slows your', 'team down.'],
-          lead: 'Workflow automation, system integrations, and API connections that remove the copy-paste steps between the tools you already use.',
-          cta: 'Explore the service',
-          imageAlt: 'Workflow automation builder shown on a laptop',
-        },
-        ecommerce: {
-          tab: 'E-commerce',
-          eyebrow: 'Client work · Show Tote',
-          lines: ['Storefronts built', 'for conversion', 'and operations.'],
-          lead: 'Kavelis designed and built live e-commerce stores for brands such as Show Tote — from catalogue structure to checkout.',
-          cta: 'View the case study',
-          imageAlt: 'Show Tote storefront homepage, designed and built by Kavelis',
-        },
-      },
-    },
-    spotlight: {
-      eyebrow: 'Live work sample',
-      title: 'Real dashboards, built in Power BI',
-      description:
-        'A regional sales overview designed by Kavelis — current-year against previous-year sales, profit, and quantity, with a state map and monthly trends. One of three Power BI work samples published with full write-ups.',
-      link: 'See the analytics case studies',
-      visualCaption: 'Regional sales overview — a Power BI report designed by Kavelis.',
-      visualAlt:
-        'Regional sales overview dashboard built in Power BI by Kavelis — year-over-year sales, profit, and quantity by region',
-      chipLabel: 'Live work sample',
-      chipValue: 'Power BI · DAX',
-    },
-    capabilities: [
-      'Custom Software',
-      'Business Automation',
-      'SaaS Platforms',
-      'Business Dashboards',
-      'API Integrations',
-      'E-commerce',
-      'Digital Transformation',
-    ],
-    capabilitiesLabel: 'What Kavelis builds',
+      'Kavelis builds custom business software, ERP systems, dashboards, and automation that help companies simplify operations and connect their systems.',
     whatWeDo: {
-      eyebrow: 'What we do',
-      title: 'Four practices. One accountable team.',
-      description:
-        'Every engagement draws on the same engineering discipline — whether the job is a new platform, an automated workflow, or a dashboard leadership can trust.',
-      explore: 'Explore service',
-      related: 'Related services',
       pillars: {
         software: {
           title: 'Custom Software Development',
-          description:
-            'Custom web applications, SaaS platforms, ERP systems, business portals, and tailored digital products.',
-          capabilities: ['Web applications', 'SaaS platforms', 'ERP & business portals', 'Tailored digital products'],
-          imageAlt: 'Custom business web application shown on a laptop',
+          description: 'ERP and CRM systems, internal tools, and business applications built around the way your team already works.',
+          who: 'Teams whose process no longer fits an off-the-shelf tool, or never did.',
+          solves: 'Work held together by workarounds, side files, and one person who knows how it all fits.',
         },
-        automation: {
-          title: 'Business Automation',
-          description:
-            'Workflow automation, system integrations, API connections, and operational process optimization.',
-          capabilities: ['Workflow automation', 'System integrations', 'API connections', 'Process optimization'],
-          imageAlt: 'Business workflow automation console shown on a laptop',
+        web: {
+          title: 'Web Application Development',
+          description: 'Business portals, web applications, online stores, and professional websites that work on any screen.',
+          who: 'Companies whose customers, partners, or staff need to get things done online.',
+          solves: 'Requests handled by phone and email that people could complete themselves.',
         },
         data: {
-          title: 'Data Analytics & Dashboards',
-          description:
-            'Business intelligence, KPI dashboards, reporting systems, data visualization, and operational insights.',
-          capabilities: ['Business intelligence', 'KPI dashboards', 'Reporting systems', 'Data visualization'],
-          imageAlt: 'Regional sales overview dashboard built in Power BI by Kavelis',
+          title: 'Business Dashboards & Analytics',
+          description: 'Your business data brought into one model, then into reports people can read without help.',
+          who: 'Owners and managers who wait for someone else to prepare the numbers.',
+          solves: 'Reports that take days to assemble and are out of date when they arrive.',
         },
-        management: {
-          title: 'Business Management Solutions',
-          description:
-            'HR management systems, inventory platforms, e-commerce solutions, and business operations software.',
-          capabilities: ['HR management', 'Inventory platforms', 'E-commerce', 'Operations software'],
-          imageAlt: 'Inventory management system dashboard shown on a laptop',
+        automation: {
+          title: 'Workflow Automation',
+          description: 'Repeated steps handed to software, with approvals and exceptions left to the people who own them.',
+          who: 'Operations, finance, and admin teams repeating the same steps every week.',
+          solves: 'Copying, chasing, and re-typing between tools.',
         },
-      },
-    },
-    work: {
-      eyebrow: 'Featured work',
-      title: 'Selected work, live and public',
-      description:
-        'Client storefronts in production and Power BI work samples — each described factually, with links to the live sites.',
-      viewCase: 'View case study',
-      visitSite: 'Visit live site',
-      allWork: 'Full portfolio',
-      carouselLabel: 'Featured projects',
-      focusLabel: 'Focus',
-      items: {
-        'show-tote': {
-          title: 'Show Tote',
-          category: 'Premium accessories e-commerce',
-          summary:
-            'A premium leather and clear-bag store organised around venue bag policies, with a venue search that tells shoppers which bags are allowed.',
-          tags: ['Storefront design', 'E-commerce build', 'Venue search'],
+        saas: {
+          title: 'SaaS & Product Development',
+          description: 'First versions, subscription platforms, and digital products built for release.',
+          who: 'Founders with a product idea, and companies turning internal know-how into a product.',
+          solves: 'An idea that needs a working first version before it needs a long feature list.',
         },
-        skinnydipped: {
-          title: 'SkinnyDipped',
-          category: 'Consumer brand e-commerce',
-          summary:
-            'A snack brand storefront where packaging, ingredient transparency, and retail availability work together as a second funnel.',
-          tags: ['Brand storefront', 'Product pages', 'Repeat purchase'],
+        integration: {
+          title: 'System Integration & APIs',
+          description: 'Business systems, third-party services, and databases connected so records move between them.',
+          who: 'Companies running several systems that do not talk to each other.',
+          solves: 'The same record maintained in more than one place.',
         },
-        'halal-world-depot': {
-          title: 'Halal World Depot',
-          category: 'Online grocery e-commerce',
-          summary:
-            'An online grocery store with bundles that reduce decision load, legible freight costs, and subscriptions for perishables.',
-          tags: ['Grocery catalogue', 'Bundles', 'Subscriptions'],
-        },
-        'inkline-apparel': {
-          title: 'Inkline Apparel',
-          category: 'Performance apparel e-commerce',
-          summary:
-            'A technical apparel store where kit-first merchandising and specification-led copy help shoppers buy the right size first time.',
-          tags: ['Apparel catalogue', 'Kit merchandising', 'Size guidance'],
-        },
-        'fleet-cost-maintenance-dashboard': {
-          title: 'Fleet Cost & Maintenance Dashboard',
-          category: 'Power BI work sample',
-          summary:
-            'A four-page executive report covering fleet operating cost, vehicle performance, maintenance spend, and downtime health.',
-          tags: ['Power BI', 'DAX', 'Data modeling'],
-        },
-        'regional-sales-dashboard': {
-          title: 'Regional Sales Overview',
-          category: 'Power BI work sample',
-          summary:
-            'A one-page sales overview comparing current and previous-year revenue, profit, and quantity across four regions.',
-          tags: ['Power BI', 'DAX', 'Data modeling'],
-        },
-        'sales-growth-forecast-dashboard': {
-          title: 'Sales Growth & Forecast',
-          category: 'Power BI work sample',
-          summary:
-            'Product and category sales growth tracked against budget, with a multi-year trend and forecast in one view.',
-          tags: ['Power BI', 'DAX', 'Forecasting'],
+        ai: {
+          title: 'AI Solutions',
+          description: 'AI applied to a specific step in a real process, with a person still reviewing what matters.',
+          who: 'Teams that read, sort, or summarise a lot of documents and messages.',
+          solves: 'Hours spent moving information out of documents by hand.',
         },
       },
-    },
-    tech: {
-      eyebrow: 'Technology',
-      title: 'Mainstream, well-supported tools — no lock-in',
-      note: 'Technologies our team works with day to day. Listed for transparency — not as partnerships or certifications.',
     },
     process: {
-      eyebrow: 'Our development process',
-      title: 'Four stages. No black box.',
-      description:
-        'Every engagement follows the same structure, so you always know what is happening, what comes next, and what you will receive.',
-      stepLabel: 'Step',
       steps: {
-        discover: {
-          title: 'Discover',
-          description:
-            'Understand your business, objectives, current processes, and challenges — and define what is genuinely worth building.',
-          preview: ['Goals & success criteria', 'Current workflow map', 'Constraints & systems', 'Scope recommendation'],
-          previewTitle: 'Discovery brief',
-        },
-        design: {
-          title: 'Design',
-          description:
-            'Create the solution architecture, user experience, technical direction, and a project roadmap you can review before heavy build.',
-          preview: ['Architecture & data model', 'User flows', 'Interface design', 'Milestone roadmap'],
-          previewTitle: 'Solution blueprint',
-        },
-        build: {
-          title: 'Build',
-          description:
-            'Develop, integrate, test, and refine in short cycles — with working software to review at every milestone.',
-          preview: ['Iterative development', 'Integrations wired in', 'Testing & accessibility', 'Milestone demos'],
-          previewTitle: 'Build cycle',
-        },
-        launch: {
-          title: 'Launch & Support',
-          description:
-            'Deploy, hand over documentation and credentials, monitor the system, and keep improving it after release.',
-          preview: ['Deployment & monitoring', 'Documentation & handover', 'Security updates', 'Improvement backlog'],
-          previewTitle: 'Launch checklist',
-        },
-      },
-    },
-    products: {
-      eyebrow: 'Products & solutions',
-      title: 'Ready-made business software, configured for you',
-      description:
-        'Defined base scopes with listed starting prices — a faster route than a full custom build when the base fits your workflow.',
-      problem: 'The problem',
-      solves: 'What it does',
-      modules: 'Main modules',
-      users: 'Built for',
-      cta: 'View product details',
-      ask: 'Ask for a walkthrough',
-      previewNote: 'Illustrative product preview.',
-      tabsLabel: 'Products',
-      pipelineTitle: 'In development',
-      pipelineNote:
-        'Kavelis’s own products in the pipeline. Features and screenshots are published only once they are ready.',
-      register: 'Register interest',
-      items: {
-        'hr-employee-management-system': {
-          name: 'HR Management',
-          problem:
-            'Employee information is scattered across files and inboxes, making leave tracking and record-keeping slow and error-prone.',
-          solves: 'Manages employee records, leave, and routine HR workflows in one secure internal system.',
-          modules: [
-            'Employee profiles and document storage',
-            'Leave requests and approval workflow',
-            'Organizational structure and roles',
-            'Onboarding checklists',
-          ],
-          users: 'HR teams and growing businesses',
-        },
-        'inventory-management-system': {
-          name: 'Inventory Management',
-          problem:
-            'Stock lives in spreadsheets or paper, leading to overselling, dead inventory, and time-consuming stock counts.',
-          solves: 'Tracks stock levels, locations, and movements in one system for warehouses and retail operations.',
-          modules: [
-            'Product and SKU catalog',
-            'Stock-in, stock-out, and transfer tracking',
-            'Low-stock alerts and reorder lists',
-            'Role-based access for staff',
-          ],
-          users: 'Small warehouses and retail operations',
-        },
-        'business-kpi-dashboard': {
-          name: 'Business KPI Dashboard',
-          problem:
-            'Leadership decisions wait on reports that take days to assemble, and by then the numbers are stale.',
-          solves: 'Puts revenue, customers, operations, and goals on a single screen, connected to your data.',
-          modules: [
-            'KPI scorecards defined with you',
-            'Trend charts with period filters',
-            'Target vs. actual tracking',
-            'Export to CSV and PDF',
-          ],
-          users: 'Owners, leadership, and operations managers',
-        },
-        'business-workflow-automation': {
-          name: 'Workflow Automation',
-          problem:
-            'The same data gets copied between tools by hand every week, wasting hours and introducing errors.',
-          solves: 'Automates one defined business process end-to-end — approvals, notifications, and handoffs included.',
-          modules: [
-            'Triggers, conditions, and approval steps',
-            'Email or Slack notifications',
-            'Run history and failure alerts',
-            'Admin console for exceptions',
-          ],
-          users: 'Operations, finance, and admin teams',
-        },
-      },
-      pipeline: {
-        'fleetflow-tms': { category: 'Transport & logistics', summary: 'A transport management system for fleet operators.' },
-        'peoplenexus-hrms': { category: 'Human resources', summary: 'A human resource management system for growing teams.' },
-      },
-    },
-    why: {
-      eyebrow: 'Why Kavelis',
-      title: 'How we earn long-term trust',
-      items: [
-        { title: 'Business-focused software', description: 'We start from the business outcome and challenge scope that will not move it.' },
-        { title: 'Clear, transparent delivery', description: 'Visible milestones, written decisions, and early warning if a timeline needs to change.' },
-        { title: 'Built on your real workflows', description: 'Solutions are designed around how your team actually works — not a generic template.' },
-        { title: 'You own everything from day one', description: 'Source code, documentation, and credentials belong to you. Handover is planned, not negotiated.' },
-        { title: 'Structured development & testing', description: 'Short build cycles, functional testing, and accessibility checks before anything reaches users.' },
-        { title: 'Maintenance, monitoring & handover', description: 'Monitoring, security updates, and documentation are part of the definition of done.' },
-        { title: 'Long-term partnership', description: 'Most of a product’s life happens after launch. We stay to keep it working and improving.' },
-      ],
-    },
-    impact: {
-      eyebrow: 'In numbers',
-      title: 'Facts you can check on this website',
-      note: 'Every figure below is counted from work published on this site — no estimates, no rounded-up claims.',
-      stats: {
-        storefronts: 'Live client storefronts in the portfolio',
-        dashboards: 'Power BI work samples with full write-ups',
-        products: 'Ready-made products in the catalogue',
-        services: 'Service lines, each with its own detail page',
+        understand: { title: 'Understand the business', description: 'We start with how work moves today: who does what, in which tool, and where it stalls.' },
+        identify: { title: 'Identify the real problem', description: 'The request and the cause are often different. We find the cause before anyone writes code.' },
+        define: { title: 'Define a practical solution', description: 'A written scope with priorities, trade-offs, and a sensible first release.' },
+        build: { title: 'Design and build', description: 'Short cycles, with working software for you to try at each milestone.' },
+        deploy: { title: 'Test and deploy', description: 'Checked against real scenarios, then released with a plan for the switch-over.' },
+        support: { title: 'Document and support', description: 'Documentation, credentials, and source code handed over. We stay available after launch.' },
       },
     },
     faq: {
@@ -465,48 +222,61 @@ export const en = {
       title: 'Questions businesses ask before they start',
       items: [
         {
-          question: 'What services does Kavelis provide?',
+          question: 'What types of software does Kavelis build?',
           answer:
-            'Custom software and web applications, SaaS product development, business automation, API and system integrations, business intelligence and dashboards, e-commerce, AI-enabled solutions, and ongoing maintenance and support. We also offer ready-made business software with listed starting prices.',
+            'Custom business software such as ERP and CRM systems, web applications and portals, dashboards and reports, workflow automation, SaaS products, integrations between systems, and online stores. The portfolio shows the projects we have published.',
         },
         {
-          question: 'What types of businesses do you work with?',
+          question: 'Can you develop custom ERP or CRM systems?',
           answer:
-            'Startups and SaaS companies, e-commerce businesses, small and growing enterprises, and operations-heavy businesses that have outgrown spreadsheets and manual processes. If your situation is different, describe it and we will tell you honestly whether we are a good fit.',
+            'Yes. HydroSeal ERP, in our portfolio, brings sales, finance, projects, inventory, procurement, and employee management into one system. We usually suggest starting with the module that solves the most urgent problem.',
         },
         {
-          question: 'How does your software development process work?',
+          question: 'Can you improve or extend existing software?',
           answer:
-            'Four stages: Discover, Design, Build, and Launch & Support. Discovery defines scope before any commitment to build, design settles architecture and user experience, development runs in short cycles with regular demos, and launch includes documentation, handover, and monitoring.',
+            'Yes. We first review the code, the data, and how the system is hosted. Then we tell you whether extending it makes sense or whether a rebuild would cost less over time.',
         },
         {
-          question: 'Can you build custom business software?',
+          question: 'Can you integrate with existing business applications?',
           answer:
-            'Yes. Customer portals, operations platforms, booking systems, ERP-style tools, and dashboards are built around how your business actually works when off-the-shelf tools do not fit.',
+            'Usually. It depends on whether the application offers an API, an export, or database access. We check that before proposing an integration.',
         },
         {
-          question: 'Who owns the source code?',
+          question: 'How does project pricing work?',
           answer:
-            'You do. Source code, documentation, and infrastructure credentials belong to you, with handover planned from the start of the engagement.',
+            'Custom projects are quoted after we agree the scope. Monthly subscriptions and ready-made products have published prices on the pricing page. Hosting, licences, and other third-party costs are listed separately.',
         },
         {
-          question: 'Do you provide maintenance and support?',
+          question: 'How do you estimate project timelines?',
           answer:
-            'Yes. Maintenance and support retainers cover monitoring, bug fixes, dependency and security updates, and planned improvements after launch.',
+            'We break the agreed scope into milestones and estimate each one. You receive a range rather than a single date, along with what could change it, such as access to data or outside approvals.',
         },
         {
-          question: 'How can a business request a consultation?',
+          question: 'Will I own the source code?',
           answer:
-            'Send an enquiry through the form below or the contact page, email info@kavelisllc.com, call our UAE or Saudi Arabia numbers, or message us on WhatsApp. We reply with clarifying questions and a recommended next step.',
+            'Yes. Source code, documentation, and infrastructure credentials belong to you, and handover is planned from the start.',
+        },
+        {
+          question: 'Do you provide deployment and documentation?',
+          answer:
+            'Yes. We test against real scenarios, deploy with a plan for the switch-over, and hand over documentation and credentials.',
+        },
+        {
+          question: 'Is maintenance available after launch?',
+          answer:
+            'Yes. Support can cover monitoring, bug fixes, dependency and security updates, and planned improvements. It is optional and agreed separately.',
+        },
+        {
+          question: 'Can I start with a smaller MVP?',
+          answer:
+            'Yes, and we often recommend it. A first release that solves one real problem shows what the next version should include.',
+        },
+        {
+          question: 'How do I discuss a project with Kavelis?',
+          answer:
+            'Use the project form, email info@kavelisllc.com, call our UAE or Saudi Arabia numbers, or message us on WhatsApp. A rough description is enough to start.',
         },
       ],
-    },
-    contact: {
-      eyebrow: 'Start a project',
-      title: 'Let’s Build Something That Moves Your Business Forward.',
-      description:
-        'Tell us what you want to build or fix. We respond with honest scoping questions, realistic options, and a clear next step.',
-      direct: 'Prefer to talk directly?',
     },
   },
 
@@ -515,13 +285,17 @@ export const en = {
     email: 'Business email',
     company: 'Company name',
     optional: 'optional',
-    service: 'Service required',
+    service: 'Project type',
+    contactMethod: 'Preferred contact method',
+    contactMethods: { email: 'Email', phone: 'Phone call', whatsapp: 'WhatsApp' },
+    phone: 'Phone number',
+    phoneHint: 'Include the country code.',
     budget: 'Estimated budget',
     timeline: 'Timeline',
     message: 'Project description',
     messagePlaceholder:
       'What are you trying to build or improve? Who is it for? Are there deadlines or systems it needs to work with?',
-    selectService: 'Select a service',
+    selectService: 'Select a project type',
     notSure: 'Not sure yet',
     selectBudget: 'Select a range (optional)',
     budgetUnder: 'Under $1,000',
@@ -533,22 +307,22 @@ export const en = {
       long: '6+ months',
       exploring: 'Exploring options',
     },
-    submit: 'Send project enquiry',
+    submit: 'Send Project Details',
     submitting: 'Sending…',
-    replyNote: 'We reply to every serious enquiry — usually within two business days.',
     privacyNote: 'Your details are used only to respond to this enquiry.',
     errors: {
       name: 'Please enter your name.',
       email: 'Please enter your business email.',
       emailInvalid: 'Please enter a valid email address.',
-      service: 'Please select a service.',
+      service: 'Please select a project type.',
+      phone: 'Please enter a phone number so we can reach you.',
       message: 'Please describe your project.',
       messageShort: 'Please add a little more detail (at least 20 characters).',
     },
     status: {
       success: {
         title: 'Enquiry received',
-        body: 'Thank you — your project details have been submitted. We will review them and respond as soon as possible.',
+        body: 'Thank you — your project details have been submitted. We will review them and contact you to discuss the requirements.',
       },
       error: {
         title: 'Something went wrong',
@@ -568,26 +342,22 @@ export const en = {
   },
 
   contactPage: {
-    seoTitle: 'Contact',
+    seoTitle: 'Discuss a Software Project',
     seoDescription:
       'Discuss custom software, automation, dashboards, or e-commerce with Kavelis Solutions. Email info@kavelisllc.com, call our UAE and Saudi Arabia numbers, or message us on WhatsApp.',
     eyebrow: 'Contact',
-    title: 'Tell us what you want to build',
+    title: 'Let’s build something your business actually needs.',
     description:
-      'Share a few details about your project. We will respond with clarifying questions, realistic options, and a clear recommended next step.',
+      'Have a workflow that needs improvement, a product idea to bring to life, or software that needs a better approach? Let’s talk about it.',
     nextTitle: 'What happens next',
     next: [
-      { title: 'Review', body: 'We read your brief and identify the key questions.' },
-      { title: 'Conversation', body: 'A short call or written thread to align on goals, constraints, and fit.' },
-      { title: 'Proposal', body: 'A clear scope, approach, timeline range, and investment level.' },
+      { title: 'Tell us about your project', body: 'Describe what you need in the form. A rough outline is enough.' },
+      { title: 'Discuss requirements', body: 'We go through goals, scope, priorities, and technical constraints with you.' },
+      { title: 'Receive a proposal', body: 'A written scope, our approach, a timeline range, and an estimate.' },
+      { title: 'Start development', body: 'Once agreed, we plan the milestones, then build, test, and deploy.' },
     ],
-    emailTitle: 'Direct email',
-    emailBody: 'Prefer to write? Email works just as well as the form — include as much context as you can.',
-    phoneTitle: 'Call us',
-    phoneBody: 'Speak to the team directly during business hours.',
-    whatsappTitle: 'WhatsApp',
-    whatsappLink: 'Message the Kavelis team',
-    whatsappBody: 'For quick questions before you commit to a full brief.',
+    emailTitle: 'Reach us directly',
+    emailBody: 'Email, call, or send a WhatsApp message. Whichever you use, include as much context as you can.',
     includeTitle: 'Good to include',
     include: [
       'The business problem, not just the feature list',
@@ -615,18 +385,25 @@ export const en = {
   },
 
   about: {
-    seoTitle: 'About',
+    seoTitle: 'About Our Software Company',
     seoDescription:
       'Kavelis Solutions is a focused software studio building custom software, automation, dashboards, and e-commerce — led by founder and CEO Asad Ullah Khan.',
     eyebrow: 'About',
-    title: 'A software studio for companies that take software seriously',
+    title: 'A small software company that starts with the business problem',
     description:
-      'Kavelis exists to help businesses launch products, automate operations, improve customer experiences, and scale — with software that stays maintainable long after launch.',
+      'Kavelis builds custom software, dashboards, and automation for companies whose work has outgrown spreadsheets, inboxes, and disconnected tools.',
     missionEyebrow: 'Mission',
     missionTitle: 'Engineering that serves the business',
     mission: [
       'Too much software is built to impress rather than to work. Kavelis takes the opposite approach: understand the business problem first, design the smallest system that genuinely solves it, then build it with the quality needed to operate it for years.',
       'We work with founders, product teams, and operators — as a focused engineering partner rather than a body shop. That means caring about architecture, delivery discipline, and the day-to-day experience of the people who will use what we ship.',
+    ],
+    waysTitle: 'Three ways to work together',
+    waysLink: 'Compare pricing',
+    ways: [
+      { title: 'A custom project', body: 'We agree a written scope, then build it in milestones. Best when you know the problem that needs solving.' },
+      { title: 'Monthly development', body: 'A steady queue of improvements, features, and integrations. Best when the work is ongoing.' },
+      { title: 'A listed product', body: 'A system with a defined base scope and a published starting price, configured for your business.' },
     ],
     workWithUs: 'Work with us',
     teamEyebrow: 'The team',
@@ -653,21 +430,21 @@ export const en = {
     ctaTitle: 'Let’s build something that lasts',
     ctaDescription:
       'Whether you are launching a new product or fixing a system that has outgrown its foundations, we would like to hear about it.',
-    ctaSecondary: 'See our portfolio',
+    ctaSecondary: 'See our work',
   },
 
   servicesPage: {
-    seoTitle: 'Services',
+    seoTitle: 'Software Development Services',
     seoDescription:
-      'Custom software, SaaS development, business automation, API integrations, business intelligence dashboards, e-commerce, AI-enabled solutions, and ongoing technical support.',
+      'Custom software and ERP development, web applications, business dashboards, workflow automation, SaaS products, API integrations, and practical AI.',
     eyebrow: 'Services',
-    title: 'Product engineering across the full lifecycle',
+    title: 'What we build, and when you need it',
     description:
-      'Kavelis partners with businesses to design, build, integrate, and maintain the software their operations depend on. Each service can stand alone or combine into a longer engagement.',
+      'Seven areas of work. Take one on its own, or combine them in a single project.',
     viewPricing: 'View pricing',
     viewService: 'View service',
     processEyebrow: 'How we work',
-    processTitle: 'One disciplined process, from first call to launch',
+    processTitle: 'The same six steps on every project',
     processLink: 'Full process details',
     ctaTitle: 'Not sure which service fits?',
     ctaDescription:

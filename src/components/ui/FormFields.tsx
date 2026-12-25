@@ -33,7 +33,7 @@ export function FieldWrapper({
             *
           </span>
         ) : (
-          <span className="ms-1.5 text-xs font-normal text-charcoal-400">({optionalLabel})</span>
+          <span className="ms-1.5 text-xs font-normal text-charcoal-500">({optionalLabel})</span>
         )}
       </label>
       {children}

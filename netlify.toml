@@ -13,6 +13,18 @@
   node_bundler = "esbuild"
   included_files = ["public/email/*.png"]
 
+# Withdrawn case study.
+[[redirects]]
+  from = "/work/sales-growth-forecast-dashboard"
+  to = "/portfolio"
+  status = 301
+
+# The project index moved to the portfolio; case studies stay at /work/<id>.
+[[redirects]]
+  from = "/work"
+  to = "/portfolio"
+  status = 301
+
 # SPA fallback so deep links resolve to the client router.
 [[redirects]]
   from = "/*"

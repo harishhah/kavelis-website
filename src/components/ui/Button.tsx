@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { cn } from '@/lib/utils'
 
-type ButtonVariant = 'primary' | 'secondary' | 'dark' | 'ghost-light'
+type ButtonVariant = 'primary' | 'secondary' | 'ink' | 'dark' | 'ghost-light'
 
 interface CommonProps {
   variant?: ButtonVariant
@@ -31,6 +31,7 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink | ButtonAsAnchor
 const variantClass: Record<ButtonVariant, string> = {
   primary: 'btn-primary',
   secondary: 'btn-secondary',
+  ink: 'btn-ink',
   dark: 'btn-dark',
   'ghost-light': 'btn-ghost-light',
 }
@@ -48,7 +49,7 @@ export function Button(props: ButtonProps) {
   }
 
   if (props.href !== undefined) {
-    const { href, ...anchorProps } = props
+    const { href, className: _className, children: _children, variant: _variant, ...anchorProps } = props
     return (
       <a href={href} className={classes} {...anchorProps}>
         {children}
@@ -61,6 +62,7 @@ export function Button(props: ButtonProps) {
     href: _href,
     className: _className,
     children: _children,
+    variant: _variant,
     ...buttonProps
   } = props as ButtonAsButton & {
     to?: undefined

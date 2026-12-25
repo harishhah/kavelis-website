@@ -35,7 +35,7 @@ export function Accordion({ items, className }: AccordionProps) {
                 <ChevronDown
                   aria-hidden="true"
                   className={cn(
-                    'h-5 w-5 shrink-0 text-charcoal-400 transition-transform duration-200',
+                    'h-5 w-5 shrink-0 text-charcoal-500 transition-transform duration-200',
                     open && 'rotate-180',
                   )}
                 />

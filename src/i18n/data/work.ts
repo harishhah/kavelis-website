@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { caseStudies } from '@/data/caseStudies'
-import { classificationExplanations, portfolioEntries, type PortfolioClassification, type PortfolioEntry } from '@/data/portfolio'
+import { portfolioEntries, type DesignObservation, type PortfolioEntry } from '@/data/portfolio'
 import { useI18n } from '@/i18n'
 import { localizeItems, type Overlay } from '@/i18n/localize'
 import type { CaseStudy } from '@/types'
@@ -10,6 +10,7 @@ type EntryText =
   | 'category'
   | 'classificationLabel'
   | 'summary'
+  | 'challenge'
   | 'overview'
   | 'designObservations'
   | 'commercePatterns'
@@ -25,6 +26,8 @@ const portfolioAr: Overlay<PortfolioEntry, EntryText> = {
     classificationLabel: 'أعمال عملاء',
     summary:
       'متجر لحقائب الجلد الفاخرة والحقائب الشفافة مبني حول سياسات الحقائب في أماكن الفعاليات — مع بحث يوضح للمتسوّق الحقائب المسموح بها.',
+    challenge:
+      'تنشر أماكن فعاليات كثيرة سياسات صارمة للحقائب، فيحتاج المتسوّق إلى معرفة ما إذا كانت الحقيبة مسموحًا بها قبل شرائها. والكتالوج العادي لا يجيب عن ذلك.',
     overview:
       'تبيع Show Tote حقائب جلدية فاخرة وحقائب شفافة وإكسسوارات مكمّلة مثل الأحزمة والتعليقات. صُمّم المتجر حول مشكلة تسوّق حقيقية: كثير من أماكن الفعاليات تنشر سياسات صارمة للحقائب، لذا يجمع الموقع بين كتالوج منتجات عادي وبحث عن أماكن الفعاليات يطابق الحقائب مع المناسبات. سلّمت Kavelis واجهة المتجر، مع الحرص على ألّا تطغى أداة السياسات على تجربة تسوّق تقودها الموضة.',
     designObservations: [
@@ -51,6 +54,8 @@ const portfolioAr: Overlay<PortfolioEntry, EntryText> = {
     classificationLabel: 'أعمال عملاء',
     summary:
       'متجر لعلامة وجبات خفيفة صحية يجمع بين عرض تجاري تقوده التعبئة الجريئة، وشفافية المكوّنات، وتوفّر المنتج في متاجر التجزئة كما هو معتاد في تجارة السلع الاستهلاكية.',
+    challenge:
+      'للمتجر جمهوران: من يطلب مباشرةً، ومن سيشتري المنتج من رفوف المتاجر. وكلاهما يريد التحقق من المكوّنات أولًا.',
     overview:
       'تبيع SkinnyDipped مكسرات وكؤوسًا وقطعًا مغطّاة بالشوكولاتة، بصوت علامة مبني على رسائل واضحة حول المكوّنات. يؤدي المتجر مهمتين معًا: تحويل الطلبات المباشرة، ودعم المتسوّقين الذين يشترون المنتج في النهاية من متاجر التجزئة. نفّذت Kavelis أعمال المتجر، مع جعل التعبئة ومعلومات المكوّنات وتوفّر المنتج في المتاجر تعمل معًا في تجربة تسوّق واحدة.',
     designObservations: [
@@ -77,6 +82,8 @@ const portfolioAr: Overlay<PortfolioEntry, EntryText> = {
     classificationLabel: 'أعمال عملاء',
     summary:
       'متجر بقالة بسلسلة تبريد يبيع اللحوم الحلال على مستوى الدولة — مبني على باقات منتقاة، وإعادة طلب بالاشتراك، وشحن متدرّج، ومعلومات مصادر واضحة.',
+    challenge:
+      'اللحوم ثقيلة وسريعة التلف وتُشترى بناءً على الثقة. ويحتاج المتسوّق إلى فهم المصادر وتكاليف الشحن قبل الوصول إلى السلة.',
     overview:
       'يبيع Halal World Depot اللحوم والبقالة الحلال عبر الإنترنت مع توصيل مبرّد على مستوى الدولة. يوضح المتجر معايير المصادر، ويجعل تكاليف الشحن متوقعة، ويحوّل عملية شراء تحتاج إلى تفكير إلى طلب أسبوعي أو شهري متكرر. سلّمت Kavelis واجهة المتجر، مع بناء الثقة والاستقرار في مسار تسوّق طبيعي.',
     designObservations: [
@@ -103,6 +110,8 @@ const portfolioAr: Overlay<PortfolioEntry, EntryText> = {
     classificationLabel: 'أعمال عملاء',
     summary:
       'علامة ملابس خارجية تقنية تبيع أطقم تزلج متناسقة من ثلاث قطع — مستخدمةً التثقيف بالمنتج وعرض الأطقم لدعم سعر فاخر.',
+    challenge:
+      'الملابس التقنية مرتفعة السعر ويسهل الخطأ في اختيارها. ويحتاج المتسوّق إلى فهم الطبقات والمقاس والمواصفات قبل الشراء.',
     overview:
       'تبيع Inkline Apparel ملابس خارجية للتزلج على الثلج مصمّمة كأطقم متناسقة: سترات واقية، وسراويل بحمّالات، وطبقات وسطى تُباع معًا أو منفصلة. الملابس التقنية سعرها مرتفع وخطر إرجاعها مرتفع، لذا يجب أن يثقّف المتجر بقدر ما يبيع. سلّمت Kavelis واجهة المتجر، داعمةً قرار شراء مدروسًا بتفاصيل المواصفات وعرض قائم على الأطقم.',
     designObservations: [
@@ -125,17 +134,25 @@ const portfolioAr: Overlay<PortfolioEntry, EntryText> = {
   },
 }
 
-const classificationAr: Record<PortfolioClassification, string> = {
-  'client-work': 'أعمال عملاء — مشاريع صمّمتها Kavelis وطوّرتها لشركة ما، مع رابط إلى المتجر الفعلي من كل مشروع.',
-  'internal-product': 'منتج داخلي — برمجيات صمّمتها Kavelis وبنتها وتملكها.',
-  'design-study':
-    'دراسة تصميم — تحليل مستقل لموقع عام. توضح كيف تقرأ Kavelis العلامة وتخطط لتجربة تجارة إلكترونية؛ ولا تدّعي أن Kavelis بنت الموقع المشار إليه.',
-}
-
 type StudyText = 'title' | 'category' | 'summary' | 'clientLabel' | 'overview' | 'challenge' | 'solution' | 'features' | 'approach' | 'outcomes'
 
 /** Arabic Power BI case studies. Figures are dataset values, never business results. */
 const caseStudiesAr: Overlay<CaseStudy, StudyText> = {
+  'hydroseal-erp': {
+    title: 'HydroSeal ERP',
+    category: 'منصة لإدارة الأعمال',
+    summary: 'منصة لإدارة الأعمال تجمع لوحات المعلومات والمبيعات والمالية والمشاريع والمخزون والمشتريات وإدارة الموظفين في نظام واحد.',
+    clientLabel: 'نظام ERP مخصّص',
+    overview:
+      'يغطي HydroSeal ERP دورة عمل الشركة في مكان واحد: من البيع إلى المشاريع والمشتريات والمخزون والموظفين، مع لوحات معلومات وتقارير تشملها جميعًا.',
+    challenge:
+      'يمرّ المشروع بمعظم أقسام الشركة. وعندما تُتابَع المبيعات والمشتريات والمخزون والعمالة كلٌّ على حدة، تُدخَل التفاصيل نفسها في كل خطوة ولا يملك أحد الصورة الكاملة.',
+    solution:
+      'منصة واحدة بوحدة لكل مجال من مجالات العمل، تعمل كلها على بيانات مشتركة. وتقرأ لوحات المعلومات والتقارير من السجلات نفسها التي تستخدمها الفرق يوميًا.',
+    features: ['لوحات معلومات الأعمال', 'المبيعات والمالية', 'المشاريع والعمليات', 'المخزون والمشتريات', 'إدارة الموظفين', 'التقارير', 'إجراءات عمل تمتد عبر الوحدات'],
+    approach: [],
+    outcomes: [],
+  },
   'fleet-cost-maintenance-dashboard': {
     title: 'لوحة تنفيذية لتكاليف الأسطول وصيانته',
     category: 'ذكاء الأعمال',
@@ -200,48 +217,78 @@ const caseStudiesAr: Overlay<CaseStudy, StudyText> = {
       'رسوم شهرية مصغّرة لكل منطقة تُظهر اتجاه الأداء دون مغادرة الصفحة',
     ],
   },
-  'sales-growth-forecast-dashboard': {
-    title: 'لوحة نمو المبيعات والتوقعات',
-    category: 'تحليلات المبيعات',
-    summary: 'لوحة Power BI تتابع نمو مبيعات المنتجات والفئات مقارنةً بالميزانية، مع اتجاه مبيعات متعدد السنوات وتوقعات.',
-    clientLabel: 'نموذج عمل تحليلي من Kavelis',
-    overview:
-      'تقرير مبيعات يركّز على النمو لمجموعة بيانات تجزئة متعددة الفئات: كيف تنمو المبيعات حسب المنتج والفئة، وكيف يقارن الفعلي بالميزانية، وكيف يبدو الاتجاه مستقبلًا.',
-    challenge:
-      'نمو المبيعات وانحراف الميزانية وأداء الفئات يعيش عادةً في تقارير مختلفة. والإجابة عن سؤال «هل نحن متقدمون على الميزانية، ومن أين يأتي النمو؟» تعني تجميع الأرقام يدويًا كل فترة.',
-    solution:
-      'لوحة Power BI تجمع عرضًا لنمو المنتجات، واتجاه مبيعات متعدد السنوات مع توقعات، وتفصيلًا لمزيج الفئات، ومقارنة شهرية بين العام الحالي والسابق والميزانية مع جدول للانحراف.',
-    features: [
-      'نسبة نمو المبيعات مقابل المبيعات حسب المنتج، مع ترتيب المنتجات حسب النمو السنوي',
-      'اتجاه المبيعات مع خط توقعات يمتد بعد البيانات الفعلية',
-      'مبيعات العام الحالي حسب الفئة مع حصة كل فئة من الإجمالي',
-      'مقارنة شهرية بين مبيعات العام الحالي والسابق والمبيعات المخطّطة',
-      'جدول للفئات بمبيعات العامين ونسبة النمو والمبيعات المخطّطة ونسبة انحراف الميزانية',
-    ],
-    approach: [
-      'نمذجة المبيعات والميزانية وتسلسلات المنتجات والفئات في مجموعة بيانات واحدة',
-      'بناء مقاييس النمو والانحراف والتوقعات في DAX',
-      'تخطيط الصفحة حول أسئلة الإدارة الثلاثة: مصدر النمو، ووضع الميزانية، والاتجاه',
-      'مطابقة إجماليات الفئات والمنتجات مع مجموعة البيانات المصدر',
-    ],
-    outcomes: [
-      'لوحة واحدة تجيب عن أسئلة النمو والميزانية والاتجاه دون تجميع الجداول',
-      'رؤية النمو على مستوى المنتج والفئة في العرض نفسه',
-      'انحراف الميزانية معروض لكل فئة وللإجمالي',
-      'خط توقعات يمدّ اتجاه المبيعات بعد البيانات الفعلية لنقاشات التخطيط',
-    ],
-  },
 }
 
-/** Portfolio entries, case studies, and classification copy in the active language. */
-export function useWork() {
+export type ProjectGroup = 'erp' | 'web' | 'data'
+
+/** One shape for every published project, whichever data file it comes from. */
+export interface Project {
+  id: string
+  group: ProjectGroup
+  title: string
+  category: string
+  /** What kind of work this is: client work, work sample, and so on. */
+  label: string
+  summary: string
+  overview: string
+  challenge: string
+  solution: string
+  features: string[]
+  highlights: DesignObservation[]
+  approach: string[]
+  deliverables: string[]
+  technologies: string[]
+  image?: string
+  imageAlt?: string
+  liveUrl?: string
+  liveLabel?: string
+}
+
+const fromStudy = (study: CaseStudy): Project => ({
+  id: study.id,
+  group: study.image ? 'data' : 'erp',
+  title: study.title,
+  category: study.category,
+  label: study.clientLabel,
+  summary: study.summary,
+  overview: study.overview,
+  challenge: study.challenge,
+  solution: study.solution,
+  features: study.features,
+  highlights: [],
+  approach: study.approach,
+  deliverables: study.outcomes,
+  technologies: study.technologies,
+  image: study.image,
+})
+
+const fromStore = (entry: PortfolioEntry): Project => ({
+  id: entry.id,
+  group: 'web',
+  title: entry.brand,
+  category: entry.category,
+  label: entry.classificationLabel,
+  summary: entry.summary,
+  overview: entry.overview,
+  challenge: entry.challenge,
+  solution: entry.contribution,
+  features: entry.commercePatterns,
+  highlights: entry.designObservations,
+  approach: [],
+  deliverables: [],
+  technologies: entry.technologies,
+  image: entry.image,
+  imageAlt: entry.imageAlt,
+  liveUrl: entry.brandUrl,
+  liveLabel: entry.linkLabel,
+})
+
+/** Every published project in the active language, in portfolio order. */
+export function useProjects(): Project[] {
   const { lang } = useI18n()
-  return useMemo(
-    () => ({
-      entries: localizeItems(portfolioEntries, portfolioAr, lang),
-      studies: localizeItems(caseStudies, caseStudiesAr, lang),
-      classifications: lang === 'ar' ? classificationAr : classificationExplanations,
-    }),
-    [lang],
-  )
+  return useMemo(() => {
+    const studies = localizeItems(caseStudies, caseStudiesAr, lang).map(fromStudy)
+    const stores = localizeItems(portfolioEntries, portfolioAr, lang).map(fromStore)
+    return [...studies.filter((item) => item.group === 'erp'), ...stores, ...studies.filter((item) => item.group === 'data')]
+  }, [lang])
 }

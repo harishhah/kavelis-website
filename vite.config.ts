@@ -11,6 +11,8 @@ export default defineConfig({
   },
   build: {
     sourcemap: false,
+    // Read by scripts/prerender.mjs to preload each route's own code.
+    manifest: 'route-manifest.json',
     rollupOptions: {
       output: {
         manualChunks: {

@@ -12,7 +12,7 @@ export function LanguageSwitch({ className, onDark = false }: { className?: stri
       type="button"
       onClick={() => setLang(target)}
       lang={target}
-      aria-label={t.common.switchLabel}
+      aria-label={`${t.common.switchTo} — ${t.common.switchLabel}`}
       className={cn(
         'inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-sm font-semibold transition-colors',
         onDark

@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Navbar } from '@/components/navigation/Navbar'
 import { Footer } from '@/components/navigation/Footer'
 import { useScrollManager } from '@/hooks/useScrollManager'
@@ -10,7 +10,6 @@ const Services = lazy(() => import('@/pages/Services'))
 const ServiceDetail = lazy(() => import('@/pages/ServiceDetail'))
 const Products = lazy(() => import('@/pages/Products'))
 const ProductDetail = lazy(() => import('@/pages/ProductDetail'))
-const Work = lazy(() => import('@/pages/Work'))
 const CaseStudy = lazy(() => import('@/pages/CaseStudy'))
 const Portfolio = lazy(() => import('@/pages/Portfolio'))
 const Pricing = lazy(() => import('@/pages/Pricing'))
@@ -24,8 +23,9 @@ const NotFound = lazy(() => import('@/pages/NotFound'))
 
 function RouteFallback() {
   const { t } = useI18n()
+  // Full height keeps the footer off screen, so nothing jumps when the page arrives.
   return (
-    <div className="flex min-h-[50vh] items-center justify-center" role="status" aria-label={t.common.loading}>
+    <div className="flex min-h-screen items-center justify-center" role="status" aria-label={t.common.loading}>
       <div className="h-8 w-8 animate-spin rounded-full border-2 border-navy-200 border-t-gold-600" />
     </div>
   )
@@ -54,7 +54,10 @@ export default function App() {
               <Route path="/services/:serviceId" element={<ServiceDetail />} />
               <Route path="/products" element={<Products />} />
               <Route path="/products/:productId" element={<ProductDetail />} />
-              <Route path="/work" element={<Work />} />
+              {/* The project index lives at /portfolio; case studies keep their /work/<id> addresses. */}
+              <Route path="/work" element={<Navigate to="/portfolio" replace />} />
+              {/* Withdrawn case study: keep old links working. */}
+              <Route path="/work/sales-growth-forecast-dashboard" element={<Navigate to="/portfolio" replace />} />
               <Route path="/work/:caseStudyId" element={<CaseStudy />} />
               <Route path="/portfolio" element={<Portfolio />} />
               <Route path="/pricing" element={<Pricing />} />

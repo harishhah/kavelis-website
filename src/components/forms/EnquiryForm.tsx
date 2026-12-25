@@ -16,10 +16,15 @@ const emptyForm: ContactFormData = {
   service: '',
   budget: '',
   timeline: '',
+  contactMethod: 'Email',
+  phone: '',
   message: '',
 }
 
 const budgets = ['Under $1,000', '$1,000 – $5,000', '$5,000 – $10,000', '$10,000 – $25,000', '$25,000+']
+
+/** A call or WhatsApp reply needs a number; an email reply does not. */
+const needsPhone = (data: ContactFormData) => data.contactMethod !== 'Email'
 
 function validate(data: ContactFormData, errors: Dictionary['form']['errors']): ContactFormErrors {
   const result: ContactFormErrors = {}
@@ -27,13 +32,14 @@ function validate(data: ContactFormData, errors: Dictionary['form']['errors']): 
   if (!data.email.trim()) result.email = errors.email
   else if (!isEmail(data.email)) result.email = errors.emailInvalid
   if (!data.service) result.service = errors.service
+  if (needsPhone(data) && data.phone.replace(/\D/g, '').length < 7) result.phone = errors.phone
   if (!data.message.trim()) result.message = errors.message
   else if (data.message.trim().length < 20) result.message = errors.messageShort
   return result
 }
 
 interface EnquiryFormProps {
-  /** `full` adds budget and timeline (contact page). */
+  /** `full` adds budget, timeline, and contact preference (contact page). */
   variant?: 'compact' | 'full'
   /** Plan or product the visitor arrived from, shown as a removable chip. */
   reference?: { label: string; detail: string; /** English text sent to the inbox. */ inbox: string } | null
@@ -77,6 +83,12 @@ export function EnquiryForm({ variant = 'compact', reference, onClearReference, 
     { value: 'Exploring options', label: f.timelines.exploring },
   ]
 
+  const contactOptions = [
+    { value: 'Email', label: f.contactMethods.email },
+    { value: 'Phone call', label: f.contactMethods.phone },
+    { value: 'WhatsApp', label: f.contactMethods.whatsapp },
+  ]
+
   const updateField = (field: keyof ContactFormData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
     setErrors((prev) => {
@@ -102,7 +114,7 @@ export function EnquiryForm({ variant = 'compact', reference, onClearReference, 
     }
     setStatus('submitting')
     try {
-      await submitContactForm(formData, reference?.inbox, gotchaRef.current?.value, lang)
+      await submitContactForm(needsPhone(formData) ? formData : { ...formData, phone: '' }, reference?.inbox, gotchaRef.current?.value, lang)
       setStatus('success')
       setFormData(emptyForm)
       setErrors({})
@@ -144,7 +156,7 @@ export function EnquiryForm({ variant = 'compact', reference, onClearReference, 
           <div className="flex items-start gap-3">
             <Tag aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold-700" />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-gold-700">{f.selection}</p>
+              <p className="text-sm font-semibold text-gold-700">{f.selection}</p>
               <p className="mt-0.5 text-sm font-semibold text-navy-950">{reference.label}</p>
               <p className="text-sm text-charcoal-600">{reference.detail}</p>
             </div>
@@ -154,7 +166,7 @@ export function EnquiryForm({ variant = 'compact', reference, onClearReference, 
               type="button"
               onClick={onClearReference}
               aria-label={f.clearSelection}
-              className="rounded-lg p-1.5 text-charcoal-400 transition-colors hover:bg-white hover:text-navy-900"
+              className="rounded-lg p-1.5 text-charcoal-500 transition-colors hover:bg-white hover:text-navy-900"
             >
               <X aria-hidden="true" className="h-4 w-4" />
             </button>
@@ -227,6 +239,32 @@ export function EnquiryForm({ variant = 'compact', reference, onClearReference, 
           </div>
         ) : null}
 
+        {variant === 'full' ? (
+          <div className="grid gap-5 sm:grid-cols-2">
+            <SelectField
+              id="contactMethod"
+              label={f.contactMethod}
+              options={contactOptions}
+              value={formData.contactMethod}
+              onChange={(event) => updateField('contactMethod', event.target.value)}
+            />
+            {needsPhone(formData) ? (
+              <TextField
+                id="phone"
+                label={f.phone}
+                hint={f.phoneHint}
+                type="tel"
+                dir="ltr"
+                autoComplete="tel"
+                required
+                value={formData.phone}
+                error={errors.phone}
+                onChange={(event) => updateField('phone', event.target.value)}
+              />
+            ) : null}
+          </div>
+        ) : null}
+
         <TextareaField
           id="message"
           label={f.message}
@@ -256,7 +294,7 @@ export function EnquiryForm({ variant = 'compact', reference, onClearReference, 
             )}
           </Button>
           <p className="text-xs leading-relaxed text-charcoal-500">
-            {f.replyNote} {f.privacyNote}
+            {f.privacyNote}
           </p>
         </div>
       </form>

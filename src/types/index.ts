@@ -17,8 +17,6 @@ export interface Service {
   engagementOptions: string[]
   /** Optional detailed offering breakdown (e.g. Business Intelligence). */
   offerings?: ServiceOffering[]
-  /** Optional supporting photo served from /public. */
-  image?: string
 }
 
 export interface CaseStudy {
@@ -58,14 +56,6 @@ export interface MarketplaceCategory {
   description: string
 }
 
-export type ProductVisual =
-  | 'dashboard'
-  | 'storefront'
-  | 'portal'
-  | 'automation'
-  | 'analytics'
-  | 'mobile'
-
 export interface ProductAddon {
   name: string
   price: string
@@ -84,9 +74,6 @@ export interface MarketplaceProduct {
   startingPrice: number
   addons: ProductAddon[]
   recurringCosts: string[]
-  visual: ProductVisual
-  /** Optional product screenshot served from /public. */
-  image?: string
   /** Related Kavelis service for cross-linking. */
   relatedServiceId: string
   /** Proposed pricing example — confirm before launch. */
@@ -116,6 +103,10 @@ export interface ContactFormData {
   service: string
   budget: string
   timeline: string
+  /** How the visitor wants to be contacted. */
+  contactMethod: string
+  /** Asked for only when the method is phone or WhatsApp. */
+  phone: string
   message: string
 }
 

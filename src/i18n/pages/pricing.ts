@@ -15,7 +15,7 @@ export const pricingCopy = definePageCopy(
     plansTitle: 'Ongoing development, one price per month',
     plansDescription:
       'For teams that need continuous website, feature, and integration work without scoping every task as a separate project. Prices in USD, billed monthly.',
-    mostChosen: 'Most chosen',
+    recommended: 'Recommended',
     perMonth: '/month',
     billed: 'USD · billed monthly',
     plansNote:
@@ -70,7 +70,7 @@ export const pricingCopy = definePageCopy(
     plansTitle: 'تطوير مستمر بسعر شهري واحد',
     plansDescription:
       'للفرق التي تحتاج إلى أعمال مستمرة على المواقع والميزات والتكاملات دون تحديد نطاق كل مهمة كمشروع منفصل. الأسعار بالدولار الأمريكي وتُدفع شهريًا.',
-    mostChosen: 'الأكثر اختيارًا',
+    recommended: 'نوصي بها',
     perMonth: '/شهريًا',
     billed: 'بالدولار الأمريكي · يُدفع شهريًا',
     plansNote:
