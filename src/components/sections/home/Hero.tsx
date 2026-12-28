@@ -29,22 +29,18 @@ export function Hero() {
           <p className="mt-9 max-w-[50ch] text-[15px] leading-relaxed text-navy-300">{copy.audience}</p>
         </div>
         {project?.image ? (
-          <figure className="lg:col-span-6 lg:w-[calc(50vw+4rem)]">
-            {/* Stepped squares from the logo, holding the corner of the screenshot. */}
-            <div className="relative ps-5 pt-5">
-              <span aria-hidden="true" className="absolute start-0 top-0 h-24 w-24 bg-gold-500" />
-              <Link to={`/work/${project.id}`} className="relative block">
-                <Picture
-                  src={project.image}
-                  alt={project.imageAlt ?? project.title}
-                  loading="eager"
-                  fetchPriority="high"
-                  sizes="(min-width: 1024px) 55vw, 100vw"
-                  className="h-auto w-full lg:h-[26rem] lg:object-cover lg:object-left rtl:lg:object-right"
-                />
-              </Link>
-            </div>
-            <figcaption className="mt-4 max-w-[60ch] ps-5 text-[15px] text-navy-200">
+          <figure className="lg:col-span-6">
+            <Link to={`/work/${project.id}`} className="block">
+              <Picture
+                src={project.image}
+                alt={project.imageAlt ?? project.title}
+                loading="eager"
+                fetchPriority="high"
+                sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, 100vw"
+                className="h-auto w-full"
+              />
+            </Link>
+            <figcaption className="mt-4 max-w-[60ch] text-[15px] text-navy-200">
               <span className="font-semibold text-white">{project.title}</span>. {copy.caption}
             </figcaption>
           </figure>
