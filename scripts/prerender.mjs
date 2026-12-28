@@ -1,50 +1,31 @@
 /**
- * Build-time prerender of per-route HTML metadata.
+ * Renders every public page to static HTML after `vite build`.
  *
- * The site is a client-rendered React SPA, so crawlers and social scrapers that
- * do not execute JavaScript would otherwise only ever see the default tags in
- * index.html. This script runs after `vite build` and writes a small HTML file
- * per route (dist/<route>/index.html) with that route's title, description,
- * canonical URL, Open Graph tags, Twitter/X tags, and structured data baked in.
+ * Crawlers and visitors receive the finished page: text, links, metadata,
+ * language alternates, and structured data. React then hydrates it. Routes and
+ * metadata come from the app itself (src/app/entry-server.tsx and useSeo), so
+ * there is no second list to keep in sync.
  *
- * Netlify serves these files ahead of the SPA redirect, so:
- *   - /portfolio  → dist/portfolio/index.html (real metadata)
- *   - /unknown    → /* redirect → dist/index.html (client router renders 404)
- *
- * The React app applies the same values at runtime through useSeo(), so the
- * client and the static HTML never disagree.
+ * Pages are written as `services.html`, not `services/index.html`: Netlify then
+ * serves /services directly instead of redirecting to /services/, which keeps
+ * canonical URLs, internal links, and the sitemap on one address.
  */
-import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
-const templatePath = join(dist, 'index.html')
-const seoPath = join(root, 'src', 'data', 'seo.json')
-
-if (!existsSync(templatePath)) {
-  console.error('[prerender] dist/index.html not found — run `vite build` first.')
-  process.exit(1)
-}
-
-const template = readFileSync(templatePath, 'utf8')
-const seo = JSON.parse(readFileSync(seoPath, 'utf8'))
-const siteUrl = (process.env.VITE_SITE_URL ?? 'https://kavelis.llc').replace(/\/$/, '')
-
+const template = readFileSync(join(dist, 'index.html'), 'utf8')
 const manifestPath = join(dist, 'route-manifest.json')
-const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {}
+const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
+const server = await import(pathToFileURL(join(root, 'node_modules', '.kavelis-ssr', 'entry-server.js')).href)
 
-/** Page component behind a route, by first path segment. */
-const pageFor = (route) => {
-  const [section, child] = route.split('/').filter(Boolean)
-  if (!section) return 'Home'
-  if (child) return { services: 'ServiceDetail', products: 'ProductDetail', work: 'CaseStudy' }[section]
-  return section[0].toUpperCase() + section.slice(1)
-}
+const escapeHtml = (value) =>
+  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-/** Preload the route's chunk and its imports, so the browser does not discover them one by one. */
-function addPreloads(html, route) {
+/** Preloads for the page's own chunk and its imports, so the browser does not discover them one by one. */
+function preloads(page) {
   const files = new Set()
   const visit = (key) => {
     const chunk = manifest[key]
@@ -52,75 +33,80 @@ function addPreloads(html, route) {
     files.add(chunk.file)
     chunk.imports?.forEach(visit)
   }
-  visit(`src/pages/${pageFor(route)}.tsx`)
-  const tags = [...files]
-    .filter((file) => !html.includes(file))
-    .map((file) => `    <link rel="modulepreload" crossorigin href="/${file}" />\n`)
-    .join('')
-  return html.replace('</head>', () => `${tags}  </head>`)
+  visit(`src/pages/${page}.tsx`)
+  return [...files]
+    .filter((file) => !template.includes(file))
+    .map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`)
 }
 
-const escapeHtml = (value) =>
-  String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-
-const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-
-function setTag(html, tagName, attributes, selfClose = false) {
-  const attrPairs = Object.entries(attributes)
-  const key = attrPairs[0]
-  const matcher = new RegExp(
-    `<${tagName}\\s+[^>]*${key[0]}="${escapeRegExp(key[1])}"[^>]*${selfClose ? '\\s*/?' : ''}>`,
-  )
-  const rendered = `<${tagName} ${attrPairs
-    .map(([name, value]) => `${name}="${escapeHtml(value)}"`)
-    .join(' ')}${selfClose ? ' /' : ''}>`
-  return matcher.test(html) ? html.replace(matcher, rendered) : html.replace('</head>', `  ${rendered}\n  </head>`)
+function headTags(head, page) {
+  const meta = (attr, key, content) => `<meta ${attr}="${key}" content="${escapeHtml(content)}" />`
+  return [
+    `<title>${escapeHtml(head.title)}</title>`,
+    meta('name', 'description', head.description),
+    meta('name', 'robots', head.robots),
+    ...(server.googleVerification ? [meta('name', 'google-site-verification', server.googleVerification)] : []),
+    `<link rel="canonical" href="${escapeHtml(head.canonical)}" />`,
+    ...head.alternates.map(({ hreflang, href }) => `<link rel="alternate" hreflang="${hreflang}" href="${escapeHtml(href)}" />`),
+    meta('property', 'og:type', head.type),
+    meta('property', 'og:locale', head.locale),
+    meta('property', 'og:url', head.canonical),
+    meta('property', 'og:title', head.title),
+    meta('property', 'og:description', head.description),
+    meta('property', 'og:image', head.image),
+    meta('name', 'twitter:title', head.title),
+    meta('name', 'twitter:description', head.description),
+    meta('name', 'twitter:image', head.image),
+    ...(head.jsonLd.length > 0
+      ? [`<script type="application/ld+json" id="route-jsonld">${JSON.stringify(head.jsonLd).replace(/</g, '\\u003c')}</script>`]
+      : []),
+    ...preloads(page),
+  ].join('\n    ')
 }
 
-function setJsonLd(html, data) {
-  if (!data) return html
-  const rendered = `<script type="application/ld+json" id="route-jsonld">${JSON.stringify(
-    data,
-  )}</script>`
-  if (html.includes('id="route-jsonld"')) {
-    return html.replace(/<script type="application\/ld\+json" id="route-jsonld">[\s\S]*?<\/script>/, rendered)
+async function writePage({ path, page }, lang, file) {
+  const { html, head } = await server.render(path, lang)
+  const output = template
+    .replace('<html lang="en">', `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`)
+    .replace(/<title>[\s\S]*?<\/title>/, () => headTags(head, page))
+    .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`)
+  const target = join(dist, file)
+  mkdirSync(dirname(target), { recursive: true })
+  writeFileSync(target, output)
+  return head
+}
+
+const fileFor = (path, lang) => {
+  if (path === '/') return lang === 'en' ? 'index.html' : 'ar.html'
+  return `${lang === 'en' ? '' : 'ar/'}${path.slice(1)}.html`
+}
+
+const sitemap = []
+let pages = 0
+// One at a time: the server render reports its metadata through shared state.
+for (const route of server.routes) {
+  for (const lang of route.languages) {
+    const head = await writePage(route, lang, fileFor(route.path, lang))
+    pages += 1
+    if (head.robots.startsWith('noindex')) continue
+    sitemap.push(
+      [
+        '  <url>',
+        `    <loc>${escapeHtml(head.canonical)}</loc>`,
+        ...head.alternates.map(({ hreflang, href }) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeHtml(href)}" />`),
+        '  </url>',
+      ].join('\n'),
+    )
   }
-  return html.replace('</head>', `    ${rendered}\n  </head>`)
 }
 
-function buildPage(route, meta) {
-  const fullTitle = meta.fullTitle ?? `${meta.title} | Kavelis`
-  const description = meta.description ?? ''
-  const canonical = `${siteUrl}${route === '/' ? '/' : route}`
-  const image = `${siteUrl}${meta.image ?? '/og-image.png'}`
+// Served by Netlify with a real 404 status for unknown addresses.
+await writePage({ path: '/404', page: 'NotFound' }, 'en', '404.html')
+await writePage({ path: '/404', page: 'NotFound' }, 'ar', 'ar/404.html')
 
-  let html = template
-
-  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(fullTitle)}</title>`)
-  html = setTag(html, 'link', { rel: 'canonical', href: canonical })
-  html = setTag(html, 'meta', { name: 'description', content: description }, true)
-  html = setTag(html, 'meta', { name: 'robots', content: meta.noindex ? 'noindex, nofollow' : 'index, follow' }, true)
-  html = setTag(html, 'meta', { property: 'og:url', content: canonical }, true)
-  html = setTag(html, 'meta', { property: 'og:title', content: fullTitle }, true)
-  html = setTag(html, 'meta', { property: 'og:description', content: description }, true)
-  html = setTag(html, 'meta', { property: 'og:image', content: image }, true)
-  html = setTag(html, 'meta', { name: 'twitter:title', content: fullTitle }, true)
-  html = setTag(html, 'meta', { name: 'twitter:description', content: description }, true)
-  html = setTag(html, 'meta', { name: 'twitter:image', content: image }, true)
-  html = setJsonLd(html, meta.jsonLd)
-  html = addPreloads(html, route)
-
-  const outFile = route === '/' ? join(dist, 'index.html') : join(dist, route.slice(1), 'index.html')
-  mkdirSync(dirname(outFile), { recursive: true })
-  writeFileSync(outFile, html)
-  return outFile
-}
-
-const routes = Object.keys(seo)
-routes.forEach((route) => buildPage(route, seo[route]))
+writeFileSync(
+  join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap.join('\n')}\n</urlset>\n`,
+)
 rmSync(manifestPath, { force: true })
-console.log(`[prerender] wrote metadata for ${routes.length} routes.`)
+console.log(`[prerender] ${pages} pages, ${sitemap.length} in the sitemap, plus 404 pages.`)

@@ -2,12 +2,14 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { useI18n } from '@/i18n'
 import { useServices } from '@/i18n/data/services'
-import { pillars, serviceProjects, type ServiceId } from '@/data/home'
+import { pillars, serviceGroups, serviceProjects, type ServiceId } from '@/data/home'
 import { useProjects } from '@/i18n/data/work'
 import { homeCopy } from '@/i18n/pages/home'
 import { usePageCopy } from '@/i18n/localize'
 import { miscCopy } from '@/i18n/pages/misc'
 import { useSeo } from '@/hooks/useSeo'
+import { ORGANIZATION, absoluteUrl } from '@/lib/site'
+import { Accordion } from '@/components/ui/Accordion'
 import { Button } from '@/components/ui/Button'
 import { Container, Section } from '@/components/ui/Section'
 import { Reveal } from '@/components/ui/Reveal'
@@ -33,37 +35,58 @@ function CheckList({ items }: { items: string[] }) {
 
 export default function ServiceDetail() {
   const { serviceId } = useParams<{ serviceId: string }>()
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const copy = usePageCopy(miscCopy).service
   const home = usePageCopy(homeCopy).practices
   const allProjects = useProjects()
   const services = useServices()
   const service = services.find((item) => item.id === serviceId)
 
+  const path = `/services/${serviceId ?? ''}`
+
   useSeo({
-    title: service ? service.title : copy.notFound,
-    description: service?.shortDescription,
-    path: `/services/${serviceId ?? ''}`,
+    title: service ? (service.seoTitle ?? service.title) : copy.notFound,
+    description: service?.seoDescription ?? service?.shortDescription,
+    path,
     noindex: !service,
+    breadcrumbs: service ? [{ name: t.nav.services, path: '/services' }, { name: service.title, path }] : undefined,
     jsonLd: service
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'Service',
-          name: service.title,
-          description: service.shortDescription,
-          url: `https://kavelis.llc/services/${service.id}`,
-          provider: { '@type': 'Organization', name: 'Kavelis Solutions', url: 'https://kavelis.llc/' },
-        }
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: service.title,
+            serviceType: service.title,
+            description: service.seoDescription ?? service.shortDescription,
+            url: absoluteUrl(`${lang === 'ar' ? '/ar' : ''}${path}`),
+            provider: ORGANIZATION,
+            areaServed: ['Saudi Arabia', 'United Arab Emirates', 'United Kingdom', 'United States'].map((name) => ({ '@type': 'Country', name })),
+          },
+          ...(service.faqs ? [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: service.faqs.map((item) => ({
+                '@type': 'Question',
+                name: item.question,
+                acceptedAnswer: { '@type': 'Answer', text: item.answer },
+              })),
+            },
+          ] : []),
+        ]
       : undefined,
   })
 
   if (!service) return <NotFound />
 
   const category = pillars.find((pillar) => pillar.main === service.id)
-  const problem = category ? t.home.whatWeDo.pillars[category.id] : undefined
+  const problem = category ? t.home.whatWeDo.pillars[category.id] : service.solves && service.who ? { solves: service.solves, who: service.who } : undefined
   const projects = (serviceProjects[service.id as ServiceId] ?? []).flatMap((id) => allProjects.find((project) => project.id === id) ?? [])
 
-  const related = services.filter((item) => item.id !== service.id).slice(0, 3)
+  // Neighbours in the same practice area, starting after this one, so every page gets linked.
+  const group = serviceGroups.find((item) => item.services.includes(service.id as ServiceId))?.services ?? []
+  const position = group.indexOf(service.id as ServiceId)
+  const related = [1, 2, 3].flatMap((step) => services.find((item) => item.id === group[(position + step) % group.length]) ?? [])
 
   return (
     <>
@@ -84,10 +107,13 @@ export default function ServiceDetail() {
                 <p className="lead mt-5">{service.description}</p>
               </div>
             </div>
-            <Button to="/contact" className="group mt-8">
-              {t.common.startProject}
-              <ArrowRight aria-hidden="true" className={arrow} />
-            </Button>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button to="/contact" className="group">
+                {t.common.startProject}
+                <ArrowRight aria-hidden="true" className={arrow} />
+              </Button>
+              <Button to="/book-consultation" variant="secondary">{t.common.bookConsultation}</Button>
+            </div>
             {problem ? (
               <dl className="mt-10 grid gap-x-12 gap-y-6 border-t border-navy-300 pt-6 text-[17px] leading-relaxed sm:grid-cols-2">
                 <div>
@@ -143,6 +169,22 @@ export default function ServiceDetail() {
         </Container>
       </Section>
 
+      {service.details ? (
+        <Section className="border-t border-navy-200 bg-ivory">
+          <Container className="grid gap-x-14 gap-y-10 lg:grid-cols-12">
+            <h2 className="section-heading lg:col-span-4">{copy.detailsTitle}</h2>
+            <div className="lg:col-span-8">
+              {service.details.map((item) => (
+                <div key={item.title} className="border-t border-navy-300 py-7 first:border-t-0 first:pt-0">
+                  <h3 className="font-display text-xl font-semibold text-navy-950 sm:text-2xl">{item.title}</h3>
+                  <p className="mt-3 max-w-[66ch] text-[17px] leading-relaxed text-charcoal-700">{item.body}</p>
+                </div>
+              ))}
+            </div>
+          </Container>
+        </Section>
+      ) : null}
+
       {projects.length > 0 ? (
         <Section className="border-t border-navy-200 bg-white">
           <Container>
@@ -188,6 +230,15 @@ export default function ServiceDetail() {
           <ProcessSteps compact className="mt-10" />
         </Container>
       </Section>
+
+      {service.faqs ? (
+        <Section className="border-b border-navy-200">
+          <Container className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+            <h2 className="section-heading lg:col-span-4">{copy.faqTitle}</h2>
+            <Accordion items={service.faqs.map((item, index) => ({ id: `faq-${index}`, ...item }))} className="lg:col-span-8" />
+          </Container>
+        </Section>
+      ) : null}
 
       <Section>
         <Container>

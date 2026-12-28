@@ -48,6 +48,7 @@ export default function ProductDetail() {
     description: product?.description,
     path: `/products/${productId ?? ''}`,
     noindex: !product,
+    breadcrumbs: product ? [{ name: copy.eyebrow, path: '/products' }, { name: product.name, path: `/products/${product.id}` }] : undefined,
   })
 
   if (!product) return <NotFound />

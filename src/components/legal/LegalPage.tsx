@@ -9,7 +9,7 @@ export function LegalPage({ doc, path }: { doc: 'privacy' | 'terms'; path: strin
   const legal = usePageCopy(miscCopy).legal
   const page = legal[doc]
 
-  useSeo({ title: page.title, description: page.seoDescription, path, noindex: true })
+  useSeo({ title: page.title, description: page.seoDescription, path })
 
   return (
     <>

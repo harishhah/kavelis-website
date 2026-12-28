@@ -1,7 +1,7 @@
 import { useId, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight, Mail, Plus } from 'lucide-react'
-import { pillars, solutionLinks } from '@/data/home'
+import { serviceGroups, solutionLinks } from '@/data/home'
 import { useI18n } from '@/i18n'
 import { siteConfig } from '@/lib/site'
 import { cn } from '@/lib/utils'
@@ -10,7 +10,7 @@ import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 import { LanguageSwitch } from '@/components/navigation/LanguageSwitch'
 
 const rowClass =
-  'flex w-full items-center justify-between gap-4 py-4 text-start font-display text-[1.75rem] font-semibold leading-tight transition-colors'
+  'flex w-full items-center justify-between gap-4 py-4 text-start font-display text-2xl font-semibold leading-tight transition-colors'
 const subLinkClass = 'flex min-h-11 items-center py-2 text-base transition-colors hover:text-gold-300'
 
 /** Three bars that climb like the steps in the logo, and cross into an X when open. */
@@ -65,10 +65,11 @@ export function MobileMenu() {
   return (
     <nav aria-label={t.nav.mobile} className="container-page flex min-h-full flex-col pb-8 pt-3">
       <ul className="menu-stagger">
-        <MenuGroup label={t.nav.services} active={under('/services')}>
-          {pillars.map((pillar) => groupLink(`/services/${pillar.main}`, t.home.whatWeDo.pillars[pillar.id].title))}
-          {groupLink('/services', t.nav.allServices, true)}
-        </MenuGroup>
+        {serviceGroups.map((group) => (
+          <MenuGroup key={group.id} label={t.serviceGroups[group.id].title} active={group.services.some((id) => pathname === `/services/${id}`)}>
+            {group.services.map((id) => groupLink(`/services/${id}`, t.services[id].title))}
+          </MenuGroup>
+        ))}
         <MenuGroup label={t.nav.solutions} active={under('/solutions', '/products', '/pricing')}>
           {solutionLinks.map((link) => (
             <li key={link.id}>
@@ -97,8 +98,8 @@ export function MobileMenu() {
       </ul>
 
       <div className="mt-auto pt-8">
-        <Button to={siteConfig.startPath} className="h-14 w-full text-base">
-          {t.common.startProject}
+        <Button to="/book-consultation" className="h-14 w-full text-base">
+          {t.common.bookConsultation}
           <ArrowRight aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
         </Button>
         <div className="mt-5 flex items-center justify-between gap-3">

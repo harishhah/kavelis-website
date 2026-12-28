@@ -17,6 +17,13 @@ export interface Service {
   engagementOptions: string[]
   /** Optional detailed offering breakdown (e.g. Business Intelligence). */
   offerings?: ServiceOffering[]
+  solves?: string
+  who?: string
+  /** Longer guidance on approach and decisions. */
+  details?: { title: string; body: string }[]
+  seoTitle?: string
+  seoDescription?: string
+  faqs?: { question: string; answer: string }[]
 }
 
 export interface CaseStudy {

@@ -11,6 +11,9 @@ export const en = {
     skipToContent: 'Skip to content',
     loading: 'Loading page',
     startProject: 'Discuss Your Project',
+    bookConsultation: 'Book a consultation',
+    whatsappChat: 'Chat with us on WhatsApp',
+    whatsappMessage: 'Hello Kavelis, I would like to discuss a project.',
     exploreWork: 'Explore Our Work',
     letsWorkTogether: 'Let’s Work Together',
     previous: 'Previous',
@@ -35,7 +38,7 @@ export const en = {
     closeMenu: 'Close menu',
     homeLabel: 'Kavelis home',
     allServices: 'View all services',
-    servicesIntro: 'From a single integration to a full business system.',
+    servicesIntro: 'Software, websites, and marketing from one team.',
     solutionsIntro: 'Ready-made systems and reusable platforms, deployed and configured for you.',
     solutionLinks: {
       hr: { title: 'HR Management', description: 'Employee records, leave approvals, onboarding.' },
@@ -55,86 +58,67 @@ export const en = {
     'custom-software-development': {
       title: 'Custom Software Development',
       short: 'ERP and CRM systems, internal tools, and business applications built around your process.',
-      outcomes: ['One system of record instead of several spreadsheets', 'Approvals and handovers that can be followed from start to finish'],
-      engagement: ['Discovery-to-delivery project', 'Phased build, one module at a time'],
     },
     'saas-product-development': {
       title: 'SaaS & Product Development',
       short: 'Design, build, and launch subscription software from concept to release.',
-      outcomes: [
-        'A shippable SaaS product with clear release milestones',
-        'Subscription-ready account, billing, and access structures',
-      ],
-      engagement: ['Fixed-scope MVP build', 'Dedicated product team (monthly)'],
     },
     'business-automation': {
       title: 'Workflow Automation',
       short: 'Remove repetitive work with reliable, observable workflows.',
-      outcomes: [
-        'Fewer manual handoffs and copy-paste steps between systems',
-        'Faster processing times for routine operations',
-      ],
-      engagement: ['Automation discovery sprint', 'Build and integrate engagement'],
     },
     'ecommerce-development': {
       title: 'E-commerce Development',
       short: 'Digital commerce experiences built for conversion and operations.',
-      outcomes: [
-        'A fast, accessible storefront that supports your catalog and brand',
-        'Checkout flows integrated with your payment and shipping providers',
-      ],
-      engagement: ['New store build', 'Replatform and migration'],
     },
     'custom-web-applications': {
       title: 'Web Application Development',
       short: 'Purpose-built platforms for operations, customers, and internal teams.',
-      outcomes: [
-        'Software shaped to your processes instead of forcing process around software',
-        'Role-based experiences for staff, customers, or partners',
-      ],
-      engagement: ['Discovery-to-delivery project', 'Embedded engineering team'],
     },
     'api-system-integrations': {
       title: 'System Integration & APIs',
       short: 'Connect the tools your business depends on.',
-      outcomes: [
-        'Data flows reliably between systems without manual reconciliation',
-        'Faster onboarding of new tools and partners through clear API contracts',
-      ],
-      engagement: ['Focused integration project', 'API platform build'],
     },
     'ai-enabled-solutions': {
       title: 'AI Solutions',
       short: 'Practical AI features embedded in real workflows.',
-      outcomes: [
-        'Reduced time spent on repetitive reading, routing, and data entry',
-        'Faster access to knowledge across documents and systems',
-      ],
-      engagement: ['AI discovery workshop', 'Pilot feature build'],
     },
     'business-intelligence-analytics': {
       title: 'Business Dashboards & Analytics',
       short: 'Dashboards, reporting, and analytics that make business data usable.',
-      outcomes: [
-        'Faster access to the numbers that drive daily and monthly decisions',
-        'Shared source of truth across teams instead of conflicting spreadsheets',
-      ],
-      engagement: ['BI discovery and data audit', 'Dashboard build engagement'],
     },
     'maintenance-support': {
       title: 'Product Maintenance & Technical Support',
       short: 'Keep products stable, secure, and improving after launch.',
-      outcomes: [
-        'Predictable handling of bugs, incidents, and security updates',
-        'Continuous small improvements instead of costly rewrites',
-      ],
-      engagement: ['Monthly support retainer', 'Business-hours support plan'],
     },
+    'erp-development': { title: 'ERP Development', short: 'One system for sales, stock, purchasing, projects, finance, and people.' },
+    'full-stack-development': { title: 'Full Stack Development', short: 'Interface, server, database, and deployment from one accountable team.' },
+    'wordpress-development': { title: 'WordPress Development', short: 'Fast, editable business websites with search basics built in.' },
+    'wordpress-plugin-development': { title: 'WordPress Plugins & Themes', short: 'Custom features and themes that survive WordPress updates.' },
+    'elementor-website-design': { title: 'Elementor Website Design', short: 'Visual editing for your team, with templates that keep pages consistent.' },
+    'woocommerce-development': { title: 'WooCommerce Development', short: 'Online stores you own, connected to payments, shipping, and stock.' },
+    'wordpress-website-redesign': { title: 'WordPress Website Redesign', short: 'A modern site that keeps the search traffic you already have.' },
+    'wordpress-maintenance-security': { title: 'WordPress Maintenance & Security', short: 'Tested updates, real backups, monitoring, and recovery.' },
+    'wordpress-speed-optimization': { title: 'WordPress Speed Optimization', short: 'Find what makes the site slow, fix it, and measure the difference.' },
+    'digital-marketing': { title: 'Digital Marketing', short: 'Search, ads, social, and content planned together and measured by enquiries.' },
+    'seo-services': { title: 'SEO Services', short: 'Technical fixes, keyword mapping, and content that get pages found.' },
+    'google-ads-management': { title: 'Google Ads Management', short: 'Campaigns for searches with buying intent, tracked properly.' },
+    'meta-ads-management': { title: 'Meta Ads Management', short: 'Facebook and Instagram campaigns with tested creative.' },
+    'social-media-marketing': { title: 'Social Media Marketing', short: 'A steady, useful presence where your buyers look.' },
+    'content-marketing': { title: 'Content Marketing', short: 'Articles, guides, and case studies built on your expertise.' },
+    'conversion-rate-optimization': { title: 'Conversion Rate Optimization', short: 'More enquiries and sales from the visitors you already have.' },
+  },
+
+  /** The three practice areas used in menus, the homepage, and /services. */
+  serviceGroups: {
+    software: { title: 'Software & AI', intro: 'Business systems, web applications, and automation built around the way you work.' },
+    wordpress: { title: 'WordPress & e-commerce', intro: 'Websites and online stores your team can run, from first build to long-term care.' },
+    marketing: { title: 'Digital marketing', intro: 'Search, advertising, and content that bring the right people to your business.' },
   },
 
   footer: {
     positioning:
-      'Kavelis Solutions designs, builds, and maintains custom software, business automation, data dashboards, and e-commerce — built to keep working long after launch.',
+      'Kavelis Solutions designs, builds, and maintains custom software, ERP systems, and WordPress websites, and helps companies grow with digital marketing. We work with clients internationally.',
     services: 'Services',
     solutions: 'Solutions',
     company: 'Company',
@@ -158,9 +142,9 @@ export const en = {
   },
 
   home: {
-    seoTitle: 'Custom Software Development, Dashboards & Automation',
+    seoTitle: 'Software Development, WordPress & Marketing',
     seoDescription:
-      'Kavelis builds custom business software, ERP systems, dashboards, and automation that help companies simplify operations and connect their systems.',
+      'Kavelis is a software development company building custom software, ERP, SaaS, and WordPress websites, with digital marketing for clients worldwide.',
     whatWeDo: {
       pillars: {
         software: {
@@ -224,7 +208,7 @@ export const en = {
         {
           question: 'What types of software does Kavelis build?',
           answer:
-            'Custom business software such as ERP and CRM systems, web applications and portals, dashboards and reports, workflow automation, SaaS products, integrations between systems, and online stores. The portfolio shows the projects we have published.',
+            'Custom business software such as ERP and CRM systems, web applications and portals, dashboards and reports, workflow automation, SaaS products, integrations between systems, WordPress websites, and online stores. We also provide digital marketing. The portfolio shows the projects we have published.',
         },
         {
           question: 'Can you develop custom ERP or CRM systems?',
@@ -342,9 +326,9 @@ export const en = {
   },
 
   contactPage: {
-    seoTitle: 'Discuss a Software Project',
+    seoTitle: 'Contact Us & Request a Quote',
     seoDescription:
-      'Discuss custom software, automation, dashboards, or e-commerce with Kavelis Solutions. Email info@kavelisllc.com, call our UAE and Saudi Arabia numbers, or message us on WhatsApp.',
+      'Request a quote for software, WordPress, or digital marketing. Use the project form, email info@kavelisllc.com, call us, or send a WhatsApp message.',
     eyebrow: 'Contact',
     title: 'Let’s build something your business actually needs.',
     description:
@@ -385,9 +369,9 @@ export const en = {
   },
 
   about: {
-    seoTitle: 'About Our Software Company',
+    seoTitle: 'About Our Software Company & Team',
     seoDescription:
-      'Kavelis Solutions is a focused software studio building custom software, automation, dashboards, and e-commerce — led by founder and CEO Asad Ullah Khan.',
+      'Meet Kavelis: founder Asad Ullah Khan, co-founder Haris Shah, WordPress developer Sohaib Khan, and the team behind our software and websites.',
     eyebrow: 'About',
     title: 'A small software company that starts with the business problem',
     description:
@@ -409,11 +393,12 @@ export const en = {
     teamEyebrow: 'The team',
     teamTitle: 'Built by the people you talk to',
     teamDescription:
-      'Kavelis is a small, senior studio. The team stays close to the work — from the first scoping conversation to support after launch.',
+      'Kavelis is a small team that stays close to the work — from the first scoping conversation to support after launch.',
     team: [
-      { name: 'Asad Ullah Khan', role: 'Founder & CEO', bio: 'Founded Kavelis Solutions to help businesses turn complex challenges into practical technology solutions.', initials: 'AK' },
-      { name: 'Haris Shah', role: 'Senior Full Stack Developer', bio: 'Architecture, full-stack delivery, and client communication — working directly with clients.', initials: 'HS' },
-      { name: 'Ihtisham', role: 'Web Developer', bio: 'Building and maintaining the web applications and storefronts Kavelis delivers.', initials: 'I' },
+      { id: 'asad', name: 'Asad Ullah Khan', role: 'Founder & CEO', bio: 'Founded Kavelis Solutions to help businesses turn complex challenges into practical technology solutions.' },
+      { id: 'haris', name: 'Haris Shah', role: 'Co-Founder', bio: 'Haris leads software development and technology solutions at Kavelis: planning architecture, building business systems and web applications full stack, and working directly with clients from the first scope to delivery.' },
+      { id: 'sohaib', name: 'Sohaib Khan', role: 'WordPress Developer', bio: 'Sohaib builds and maintains WordPress websites at Kavelis, turning designs into responsive, easy-to-edit sites with attention to the details that keep them fast, secure, and simple to manage.' },
+      { id: 'ihtesham', name: 'Ihtesham Ulhaq', role: 'Software Developer', bio: 'Ihtesham builds and maintains the web applications and storefronts Kavelis delivers.' },
     ],
     principlesEyebrow: 'Principles',
     principlesTitle: 'How we work',
@@ -434,13 +419,13 @@ export const en = {
   },
 
   servicesPage: {
-    seoTitle: 'Software Development Services',
+    seoTitle: 'Software, WordPress & Marketing Services',
     seoDescription:
-      'Custom software and ERP development, web applications, business dashboards, workflow automation, SaaS products, API integrations, and practical AI.',
+      'All Kavelis services: custom software, ERP, SaaS, automation, and AI; WordPress and WooCommerce; SEO, Google Ads, Meta Ads, social media, and content.',
     eyebrow: 'Services',
-    title: 'What we build, and when you need it',
+    title: 'Software, websites, and growth under one roof',
     description:
-      'Seven areas of work. Take one on its own, or combine them in a single project.',
+      'Three practice areas, covering everything from the first system to the first customer. Take one service, or combine them in a single project.',
     viewPricing: 'View pricing',
     viewService: 'View service',
     processEyebrow: 'How we work',

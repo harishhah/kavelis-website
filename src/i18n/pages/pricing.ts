@@ -2,7 +2,7 @@ import { definePageCopy } from '@/i18n/localize'
 
 export const pricingCopy = definePageCopy(
   {
-    seoTitle: 'Pricing',
+    seoTitle: 'Software Development Pricing & Plans',
     seoDescription:
       'Monthly development subscriptions from $950/month, one-time digital products from $199, and custom project quotes — transparent ways to work with Kavelis.',
     eyebrow: 'Pricing',

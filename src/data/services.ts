@@ -8,10 +8,29 @@ import {
   Code2,
   Workflow,
   Layers,
+  Boxes,
+  FileText,
+  Gauge,
+  Globe,
+  LayoutTemplate,
+  Megaphone,
+  MousePointerClick,
+  Plug,
+  RefreshCw,
+  Search,
+  Share2,
+  ShieldCheck,
+  Store,
+  Target,
+  TerminalSquare,
+  TrendingUp,
+  type LucideIcon,
 } from 'lucide-react'
+import { extraServices, serviceSeo } from '@/data/servicesExtra'
+import { en } from '@/i18n/en'
 import type { Service } from '@/types'
 
-export const services: Service[] = [
+const coreServices: Service[] = [
   {
     id: 'custom-software-development',
     title: 'Custom Software Development',
@@ -325,3 +344,34 @@ export const services: Service[] = [
     ],
   },
 ]
+
+const extraIcons: Record<keyof typeof extraServices, LucideIcon> = {
+  'erp-development': Boxes,
+  'full-stack-development': TerminalSquare,
+  'wordpress-development': Globe,
+  'wordpress-plugin-development': Plug,
+  'elementor-website-design': LayoutTemplate,
+  'woocommerce-development': Store,
+  'wordpress-website-redesign': RefreshCw,
+  'wordpress-maintenance-security': ShieldCheck,
+  'wordpress-speed-optimization': Gauge,
+  'digital-marketing': TrendingUp,
+  'seo-services': Search,
+  'google-ads-management': Target,
+  'meta-ads-management': Megaphone,
+  'social-media-marketing': Share2,
+  'content-marketing': FileText,
+  'conversion-rate-optimization': MousePointerClick,
+}
+
+/** Every service, with its search title, description, and questions attached. */
+export const services: Service[] = [
+  ...coreServices,
+  ...(Object.keys(extraServices) as (keyof typeof extraServices)[]).map((id) => ({
+    id,
+    title: en.services[id].title,
+    shortDescription: en.services[id].short,
+    icon: extraIcons[id],
+    ...extraServices[id],
+  })),
+].map((service) => ({ ...service, ...serviceSeo[service.id] }))

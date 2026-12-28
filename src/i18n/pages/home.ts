@@ -4,9 +4,9 @@ import { definePageCopy } from '@/i18n/localize'
 export const homeCopy = definePageCopy(
   {
     hero: {
-      title: 'Software that makes business work better.',
-      lead: 'Kavelis builds custom software, business dashboards, and automation solutions that help companies simplify operations, connect systems, and work more efficiently.',
-      audience: 'For companies running real operations on spreadsheets, inboxes, and tools that do not talk to each other, and for founders building a first product.',
+      title: 'Custom software that makes business work better.',
+      lead: 'Kavelis is a software development company and technology partner. We build ERP systems, SaaS products, and WordPress websites, then help the right customers find them.',
+      audience: 'For startups, growing companies, and established businesses in the Gulf, the UK, the USA, and beyond.',
       caption: 'A live Shopify store built by Kavelis, where shoppers check which bags their venue allows.',
       secondary: 'Explore Our Work',
     },
@@ -23,7 +23,7 @@ export const homeCopy = definePageCopy(
       ],
     },
     practices: {
-      title: 'What we build',
+      title: 'What we do',
       solves: 'The problem it solves',
       uses: 'Common uses',
       all: 'View all services',
@@ -37,9 +37,12 @@ export const homeCopy = definePageCopy(
         { area: 'Dashboards', tools: 'Power BI, DAX, data modelling', note: 'Two published reports, with the approach explained step by step.', link: 'See a report' },
         { area: 'Integrations', tools: 'REST APIs, payment providers, third-party services', note: 'We check what each system allows before we propose a connection.', link: '' },
         { area: 'Languages', tools: 'English and Arabic interfaces', note: 'Full right-to-left layouts. Switch this site to Arabic to see one.', link: '' },
+        { area: 'Websites', tools: 'WordPress, Elementor, WooCommerce', note: 'For company websites and stores that your own team will edit.', link: '' },
       ],
     },
     faqAll: 'See all questions',
+    industries: { title: 'Who we work with', intro: 'Different businesses, the same first question: what is getting in the way?', all: 'How we work with each' },
+    team: { title: 'The people behind the work', intro: 'You deal directly with the people who plan and build your project.', all: 'Meet the whole team' },
     work: {
       title: 'Selected work',
       intro: 'An ERP system, live web stores, and Power BI reports. Open any of them to see the problem and what was built.',
@@ -69,9 +72,9 @@ export const homeCopy = definePageCopy(
   },
   {
     hero: {
-      title: 'برمجيات تجعل العمل يسير بشكل أفضل.',
-      lead: 'تبني Kavelis برمجيات مخصّصة ولوحات معلومات وحلول أتمتة تساعد الشركات على تبسيط عملياتها وربط أنظمتها والعمل بكفاءة أعلى.',
-      audience: 'للشركات التي تدير عملياتها على الجداول والبريد وأدوات لا تتواصل فيما بينها، وللمؤسسين الذين يبنون منتجهم الأول.',
+      title: 'برمجيات مخصّصة تجعل عملك يسير بشكل أفضل.',
+      lead: 'Kavelis شركة تطوير برمجيات وشريك تقني. نبني أنظمة ERP ومنتجات SaaS ومواقع ووردبريس، ثم نساعد العملاء المناسبين على الوصول إليها.',
+      audience: 'للشركات الناشئة والنامية والقائمة في الخليج وبريطانيا والولايات المتحدة وغيرها.',
       caption: 'متجر Shopify يعمل فعليًا من بناء Kavelis، يعرف فيه المتسوّق الحقائب المسموح بها في مكان الفعالية.',
       secondary: 'استكشف أعمالنا',
     },
@@ -88,7 +91,7 @@ export const homeCopy = definePageCopy(
       ],
     },
     practices: {
-      title: 'ماذا نبني',
+      title: 'ماذا نقدّم',
       solves: 'المشكلة التي تحلّها',
       uses: 'استخدامات شائعة',
       all: 'عرض جميع الخدمات',
@@ -102,9 +105,12 @@ export const homeCopy = definePageCopy(
         { area: 'لوحات المعلومات', tools: 'Power BI وDAX ونمذجة البيانات', note: 'تقريران منشوران، مع شرح منهجية البناء خطوة بخطوة.', link: 'شاهد تقريرًا' },
         { area: 'التكاملات', tools: 'واجهات REST API ومزوّدو الدفع وخدمات خارجية', note: 'نتحقق مما يسمح به كل نظام قبل اقتراح أي ربط.', link: '' },
         { area: 'اللغات', tools: 'واجهات بالعربية والإنجليزية', note: 'تخطيطات كاملة من اليمين إلى اليسار، وهذه الصفحة مثال على ذلك.', link: '' },
+        { area: 'المواقع', tools: 'WordPress وElementor وWooCommerce', note: 'لمواقع الشركات والمتاجر التي سيحرّرها فريقك بنفسه.', link: '' },
       ],
     },
-    faqAll: 'شاهد كل الأسئلة',
+    faqAll: 'عرض جميع الأسئلة',
+    industries: { title: 'مع من نعمل', intro: 'شركات مختلفة وسؤال أول واحد: ما الذي يعيق العمل؟', all: 'كيف نعمل مع كل فئة' },
+    team: { title: 'الأشخاص وراء العمل', intro: 'تتعامل مباشرةً مع من يخطّط لمشروعك ويبنيه.', all: 'تعرّف على الفريق كاملًا' },
     work: {
       title: 'أعمال مختارة',
       intro: 'نظام ERP ومتاجر إلكترونية تعمل فعليًا وتقارير Power BI. افتح أيًا منها لترى المشكلة وما بُني لحلّها.',

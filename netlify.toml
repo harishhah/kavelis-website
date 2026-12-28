@@ -5,8 +5,7 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# Email backend (Nodemailer). Functions declare their own /api/* paths, which
-# take precedence over the SPA fallback below. The signature PNGs ship with
+# Email backend (Nodemailer). Functions declare their own /api/* paths. The signature PNGs ship with
 # the functions so they can be attached inline.
 [functions]
   directory = "netlify/functions"
@@ -25,16 +24,33 @@
   to = "/portfolio"
   status = 301
 
-# SPA fallback so deep links resolve to the client router.
+# Arabic versions of the two redirects above.
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/ar/work/sales-growth-forecast-dashboard"
+  to = "/ar/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/ar/work"
+  to = "/ar/portfolio"
+  status = 301
+
+# Every page is prerendered, so there is no SPA fallback: unknown addresses get
+# dist/404.html with a real 404 status. Arabic addresses get the Arabic version.
+[[redirects]]
+  from = "/ar/*"
+  to = "/ar/404.html"
+  status = 404
 
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/team/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
 
 [[headers]]
   for = "/*"

@@ -1,6 +1,6 @@
 # Kavelis — Digital Platform
 
-Corporate website for **Kavelis**, a technology partner building SaaS products, custom web applications, business automation, digital commerce, and API integrations for growing businesses.
+Corporate website for **Kavelis**, a technology partner for custom software, ERP and SaaS systems, WordPress websites, and digital marketing.
 
 Built with **React 18**, **TypeScript (strict)**, **Vite**, **Tailwind CSS**, **React Router**, and **Lucide React**.
 
@@ -8,20 +8,25 @@ Built with **React 18**, **TypeScript (strict)**, **Vite**, **Tailwind CSS**, **
 
 | Route | Purpose |
 |-------|---------|
-| `/` | Home: hero with a live project, selected work, seven service categories, business problems, capabilities, six-step process, what to expect, FAQ, enquiry form |
-| `/services` | Service overview (8 services) linking to detail pages |
-| `/services/:serviceId` | Service detail — outcomes, deliverables, use cases, engagement options, related services (BI service also shows its 8 offerings and a sample dashboard; unknown IDs show 404) |
-| `/products` | Digital product marketplace — 15 products in 4 categories with one-time starting prices, category filters (editable placeholders until commercial terms are confirmed) |
-| `/products/:productId` | Product detail — features, customization, implementation, add-ons, recurring costs, “Get This Product” CTA (unknown IDs show 404) |
-| `/portfolio` | All published projects with category filters (`/work` redirects here) |
-| `/work/:caseStudyId` | Case study for any published project: problem, what was built, functionality, technologies, live link |
-| `/pricing` | Monthly subscription plans ($950 / $1,500 / $3,000), how the request system works, products vs subscriptions vs custom, pricing FAQ |
-| `/solutions` | Industry / business-type engagement patterns |
-| `/about` | Mission, principles, delivery process, engineering quality |
-| `/contact` | Project inquiry form with validation and honest submission states; plan/product CTAs prefill a selection chip via `?plan=` / `?product=` query params |
-| `/privacy` | Privacy policy template (requires legal review before publication) |
-| `/terms` | Terms of service template (requires legal review before publication) |
-| `*` | 404 page |
+| `/` | Home |
+| `/services`, `/services/:serviceId` | 25 services in three groups, each with its own page |
+| `/products`, `/products/:productId` | 15 products with one-time starting prices |
+| `/portfolio`, `/work/:caseStudyId` | Projects and case studies (`/work` redirects to `/portfolio`) |
+| `/pricing` | Monthly plans |
+| `/solutions` | Industries and business types |
+| `/about` | Company, team, and process |
+| `/book-consultation` | Consultation request; the team confirms the time by hand |
+| `/contact` | Enquiry form; `?plan=` and `?product=` prefill a selection |
+| `/careers` | Open roles and application form |
+| `/privacy`, `/terms` | Legal pages |
+
+Every page also exists in Arabic under `/ar`. Unknown addresses return a real 404 page.
+
+## How pages are built
+
+`npm run build` type-checks, builds the browser bundle, builds `src/app/entry-server.tsx` for Node, writes one HTML file per page (`scripts/prerender.mjs`), generates `sitemap.xml`, and checks the result (`scripts/check-seo.mjs`). The browser then hydrates that HTML. Code that runs during render must therefore not use `window` or `document`.
+
+Each page sets its title, description, and structured data through `useSeo`. See [docs/SEO.md](docs/SEO.md) for the keyword map, Search Console setup, and monthly routine.
 
 ## Getting started
 
@@ -75,8 +80,10 @@ Copy `.env.example` to `.env` and fill in values as they become available:
 | `VITE_SITE_URL` | Production origin for canonical URLs, Open Graph tags, robots.txt, and sitemap (`https://kavelis.llc`). |
 | `VITE_CONTACT_EMAIL` | Public business email. Rendered on the contact page and footer only when set. |
 | `VITE_CONTACT_ENDPOINT` | HTTP endpoint accepting `POST` JSON project inquiries (Formspree form endpoint configured). When unset, the contact form shows an honest “not connected” state. |
+| `VITE_GA_MEASUREMENT_ID` | Google Analytics 4 ID. Off when empty; loads only after the visitor accepts. |
+| `VITE_GOOGLE_SITE_VERIFICATION` | Search Console HTML-tag value. |
 
-Live sitemap: `public/sitemap.xml` · robots: `public/robots.txt` (both point at `https://kavelis.llc`).
+The sitemap is generated at build time. `public/robots.txt` points to it.
 
 ### Contact form integration
 
@@ -147,13 +154,13 @@ public/                # Static assets (favicon)
 
 All business content is centralized and typed:
 
-- **Services (incl. Business Intelligence)** — `src/data/services.ts`
+- **Services** — `src/data/services.ts` and `src/data/servicesExtra.ts` (also search titles, descriptions, and FAQs); Arabic in `src/i18n/data/`
+- **Team** — text in `src/i18n/en.ts` and `ar.ts`; photos in `public/team/`
 - **Marketplace products (15) & categories** — `src/data/marketplace.ts` (entries marked `isPlaceholder: true` are proposed pricing examples — confirm commercial terms before publishing)
-- **Case studies** — `src/data/caseStudies.ts` (templates only; add outcomes only with evidence)
+- **Case studies** — `src/data/caseStudies.ts` (add outcomes only with evidence)
 - **Subscription plans, request system, pricing FAQs** — `src/data/pricing.ts` (Starter $950/mo, Growth $1,500/mo, Scale $3,000/mo — names, prices, and inclusions are the commercial offer; keep copy in sync)
 - **Industries** — `src/data/industries.ts`
-- **Process (7 steps), FAQs, differentiators, trust principles** — `src/data/content.ts`
-- **Navigation** — `src/data/navigation.ts` (service dropdown and footer links derive from `services.ts`)
+- **Page text, FAQs, and process** — `src/i18n/` (English and Arabic)
 
 ## Design system
 
@@ -177,7 +184,7 @@ Brand tokens live in `tailwind.config.js`, derived from the Kavelis identity:
 
 Additional principles:
 
-- Inter typography, generous spacing, card-based layouts on a warm white canvas
+- Archivo headings, IBM Plex Sans text (Arabic: IBM Plex Sans Arabic), generous spacing on a warm white canvas
 - White content surfaces; pale gold highlights; navy reserved for feature bands, footer, and primary buttons
 - Gold used selectively — active nav, links, eyebrows, accents, featured tiers
 - No teal/mint palette, neon gradients, glassmorphism, or particle effects
@@ -191,12 +198,12 @@ Additional principles:
 
 - Build command: `npm run build`
 - Publish directory: `dist`
-- SPA redirect: `/* → /index.html`
+- No SPA fallback: pages are static files, and unknown addresses get `404.html` with status 404
 - Security headers and immutable asset caching
 
 ### Vercel / static hosts
 
-Import the repository, framework preset **Vite**, and set the SPA fallback to serve `index.html` for unknown paths.
+Serve `dist/` with extensionless addresses (`/services` → `services.html`) and `404.html` for unknown paths. Do not add an SPA fallback.
 
 ## Pre-launch checklist
 
@@ -204,9 +211,9 @@ Import the repository, framework preset **Vite**, and set the SPA fallback to se
 - [ ] Set `VITE_CONTACT_EMAIL` to the confirmed business email (or leave empty to hide)
 - [ ] Connect `VITE_CONTACT_ENDPOINT` to a real form backend and test end-to-end (including a `reference` from a plan/product CTA)
 - [ ] Confirm marketplace pricing in `src/data/marketplace.ts` and flip `isPlaceholder` flags (remove the “Example” badges)
-- [ ] Replace case-study templates in `src/data/caseStudies.ts` with approved write-ups
 - [ ] Have legal counsel review `/privacy` and `/terms` before publishing
-- [ ] Add verified structured data (Organization JSON-LD) once the legal entity details are confirmed
+- [ ] Confirm the company details in `ORGANIZATION` (`src/lib/site.ts`), which are published as structured data
+- [ ] Follow “After the first deployment” in [docs/SEO.md](docs/SEO.md)
 
 ## License
 

@@ -14,9 +14,9 @@ import type {
 export const siteConfig = {
   name: 'Kavelis',
   slogan: 'Build Smarter. Automate Better. Scale Faster.',
-  tagline: 'Custom software, automation, and e-commerce for growing businesses',
+  tagline: 'Custom software, WordPress, and digital marketing for growing businesses',
   description:
-    'Kavelis designs, builds, and maintains custom software, business automation, e-commerce experiences, and data-driven solutions for growing businesses.',
+    'Kavelis is a software development company building custom software, ERP, SaaS, and WordPress websites, with digital marketing for clients worldwide.',
   /** Production origin. Used for canonical URLs, Open Graph tags, and the sitemap. */
   url: import.meta.env.VITE_SITE_URL ?? 'https://kavelis.llc',
   /** Verified public business email — used for project inquiries. */
@@ -42,6 +42,9 @@ export const siteConfig = {
   applicationEndpoint: import.meta.env.VITE_APPLICATION_ENDPOINT ?? import.meta.env.VITE_CONTACT_ENDPOINT ?? '',
   startPath: '/contact',
 } as const
+
+/** Reference to the Organization described in index.html, for structured data. */
+export const ORGANIZATION = { '@type': 'Organization', '@id': 'https://kavelis.llc/#organization', name: 'Kavelis', url: 'https://kavelis.llc/' }
 
 /** Absolute URL for the site origin (used for canonical and social tags). */
 export function absoluteUrl(path = '/'): string {

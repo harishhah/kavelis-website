@@ -19,7 +19,7 @@ export default function Products() {
   const copy = usePageCopy(productsCopy)
   const { products, categories, internal, getCategory } = useMarketplace()
 
-  useSeo({ title: copy.seoTitle, description: copy.seoDescription, path: '/products' })
+  useSeo({ title: copy.seoTitle, description: copy.seoDescription, path: '/products', breadcrumbs: [{ name: copy.eyebrow, path: '/products' }] })
 
   const [activeCategory, setActiveCategory] = useState(ALL)
   const filtered = activeCategory === ALL ? products : products.filter((product) => product.categoryId === activeCategory)

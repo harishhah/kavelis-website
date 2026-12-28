@@ -1,16 +1,20 @@
 import { Globe } from 'lucide-react'
+import { useLocation } from 'react-router-dom'
 import { useI18n } from '@/i18n'
 import { cn } from '@/lib/utils'
 
-/** Toggles English ⇄ Arabic. The label is always shown in the target language. */
+/** Links to this page in the other language. The label is always in the target language. */
 export function LanguageSwitch({ className, onDark = false }: { className?: string; onDark?: boolean }) {
-  const { lang, setLang, t } = useI18n()
+  const { lang, t } = useI18n()
+  const { pathname } = useLocation()
   const target = lang === 'ar' ? 'en' : 'ar'
+  const path = pathname === '/404' ? '/' : pathname
+  const href = target === 'en' ? path : `/ar${path === '/' ? '' : path}`
 
   return (
-    <button
-      type="button"
-      onClick={() => setLang(target)}
+    <a
+      href={href}
+      hrefLang={target}
       lang={target}
       aria-label={`${t.common.switchTo} — ${t.common.switchLabel}`}
       className={cn(
@@ -23,6 +27,6 @@ export function LanguageSwitch({ className, onDark = false }: { className?: stri
     >
       <Globe aria-hidden="true" className="h-4 w-4" />
       {t.common.switchTo}
-    </button>
+    </a>
   )
 }

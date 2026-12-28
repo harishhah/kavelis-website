@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ArrowRight, ChevronDown } from 'lucide-react'
-import { pillars, solutionLinks } from '@/data/home'
+import { serviceGroups, solutionLinks } from '@/data/home'
 import { useI18n } from '@/i18n'
-import { siteConfig } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import { Logo } from '@/components/ui/Logo'
 import { Button } from '@/components/ui/Button'
@@ -201,8 +200,8 @@ export function Navbar() {
 
           <div className="flex items-center gap-2">
             <LanguageSwitch className="hidden sm:inline-flex" />
-            <Button to={siteConfig.startPath} className="group hidden sm:inline-flex">
-              {t.common.startProject}
+            <Button to="/book-consultation" className="group hidden sm:inline-flex">
+              {t.common.bookConsultation}
               <ArrowRight
                 aria-hidden="true"
                 className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
@@ -248,22 +247,16 @@ export function Navbar() {
                       <ArrowRight aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
                     </Link>
                   </div>
-                  <div className="col-span-9 grid grid-cols-4 gap-x-6 gap-y-8">
-                    {pillars.map((pillar) => (
-                      <div key={pillar.id} className="border-s border-navy-200 ps-4">
-                        <Link
-                          to={`/services/${pillar.main}`}
-                          className="block text-sm font-bold leading-snug text-navy-950 hover:text-gold-700"
-                        >
-                          {t.home.whatWeDo.pillars[pillar.id].title}
+                  <div className="col-span-9 grid grid-cols-3 gap-x-8">
+                    {serviceGroups.map((group) => (
+                      <div key={group.id} className="border-t-2 border-gold-500 pt-4">
+                        <Link to={`/services#${group.id}`} className="font-display text-base font-semibold text-navy-950 hover:text-gold-700">
+                          {t.serviceGroups[group.id].title}
                         </Link>
                         <ul className="mt-3 space-y-2">
-                          {pillar.also.map((serviceId) => (
+                          {group.services.map((serviceId) => (
                             <li key={serviceId}>
-                              <Link
-                                to={`/services/${serviceId}`}
-                                className="block text-sm leading-snug text-charcoal-600 transition-colors hover:text-navy-950"
-                              >
+                              <Link to={`/services/${serviceId}`} className="block text-sm leading-snug text-charcoal-600 transition-colors hover:text-navy-950">
                                 {t.services[serviceId].title}
                               </Link>
                             </li>

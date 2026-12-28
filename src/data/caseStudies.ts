@@ -89,7 +89,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'Regional Sales Overview Dashboard',
     category: 'Sales analytics',
     summary:
-      'A one-page Power BI sales overview comparing current-year against previous-year revenue, profit, and quantity across four US regions — with monthly trends and a state map.',
+      'A one-page Power BI sales overview comparing current-year against previous-year revenue, profit, and quantity across four US regions, with monthly trends.',
     clientLabel: 'Kavelis analytics work sample',
     overview:
       'A sales overview report designed to give leadership a fast read on how each US region performs against the previous year — sales, profit, and quantity in one interactive page.',

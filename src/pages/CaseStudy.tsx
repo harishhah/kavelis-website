@@ -21,12 +21,13 @@ export default function CaseStudy() {
   const project = projects.find((item) => item.id === caseStudyId)
 
   useSeo({
-    title: project ? project.title : copy.notFound,
+    title: project ? project.title.split(' — ')[0]! + (project.liveUrl ? `: ${copy.storeSuffix}` : project.group === 'erp' ? `: ${project.category}` : '') : copy.notFound,
     description: project?.summary,
     path: `/work/${caseStudyId ?? ''}`,
     image: project?.image,
     type: 'article',
     noindex: !project,
+    breadcrumbs: project ? [{ name: copy.eyebrow, path: '/portfolio' }, { name: project.title, path: `/work/${project.id}` }] : undefined,
   })
 
   if (!project) return <NotFound />

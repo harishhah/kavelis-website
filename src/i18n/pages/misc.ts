@@ -4,8 +4,8 @@ import { definePageCopy } from '@/i18n/localize'
 export const miscCopy = definePageCopy(
   {
     solutions: {
-      seoTitle: 'Solutions',
-      seoDescription: 'How Kavelis works with startups, SaaS companies, e-commerce businesses, SMEs, and operations-heavy organizations.',
+      seoTitle: 'Industries & Business Solutions',
+      seoDescription: 'Software and digital solutions for startups, SaaS companies, e-commerce businesses, SMEs, and operations-heavy organisations: needs and first steps.',
       eyebrow: 'Solutions',
       title: 'Built around how your business operates',
       description:
@@ -28,6 +28,8 @@ export const miscCopy = definePageCopy(
       useCases: 'Common use cases',
       includedEyebrow: 'What’s included',
       includedTitle: 'Eight ways this service works in practice',
+      detailsTitle: 'How we approach it',
+      faqTitle: 'Common questions',
       processEyebrow: 'How we work',
       processTitle: 'Every service follows the same disciplined process',
       processLink: 'Full process details',
@@ -36,30 +38,30 @@ export const miscCopy = definePageCopy(
       examples: 'See it in our work',
       viewAll: 'View all services',
       learnMore: 'Learn more',
-      ctaTitle: (title: string) => `Ready to discuss ${title.toLowerCase()}?`,
+      ctaTitle: (title: string) => `Ready to discuss ${title}?`,
       ctaDescription: 'Share your goals and constraints. We will respond with clarifying questions and a realistic first step.',
       ctaSecondary: 'See our work',
     },
     legal: {
       eyebrow: 'Legal',
-      updated: 'Last updated: October 2026. This document is a template for review by qualified legal counsel before publication — it is not legal advice.',
+      updated: 'Last updated: December 2026.',
       privacy: {
         title: 'Privacy Policy',
-        seoDescription: 'How Kavelis handles information submitted through this website.',
+        seoDescription: 'What information Kavelis collects through this website, why we use it, which providers process it, and how to ask for access or deletion.',
         sections: [
           { title: 'Information we collect', body: 'When you contact Kavelis through the project inquiry form, we collect the information you provide — such as your name, business email, company, project type, preferred contact method, phone number (if you choose a call or WhatsApp), budget range, timeline, and project details. This website does not require accounts and does not intentionally collect sensitive personal data.' },
           { title: 'How we use information', body: 'Submitted information is used only to respond to your inquiry, assess project fit, and — if an engagement follows — to deliver and support the agreed services. We do not sell personal information.' },
-          { title: 'Storage and service providers', body: 'Inquiry submissions are processed through the endpoint configured for this deployment (for example, a transactional email service or form provider). The specific provider and data-retention practices should be documented here once the production form integration is finalized.' },
-          { title: 'Cookies and analytics', body: 'This website is built to function without non-essential tracking cookies. Your language choice is stored in your browser so the site remembers it. If analytics or marketing tools are added later, this policy must be updated to describe them before they are enabled.' },
+          { title: 'Storage and service providers', body: 'Form submissions are delivered to our business inbox through a form or email service provider (currently Formspree), which processes them on our behalf. The website is hosted on Netlify and delivered through Cloudflare. We keep enquiries only as long as needed to respond, to manage an engagement that follows, or to meet legal obligations.' },
+          { title: 'Cookies and analytics', body: 'This website works without non-essential cookies. Where we use Google Analytics to understand how pages are used, it loads only after you accept it, and your choice is stored in your browser. If you decline, no analytics cookies are set. You can change your choice by clearing this site’s data in your browser.' },
           { title: 'Your rights', body: 'Depending on your jurisdiction, you may have rights regarding access, correction, or deletion of personal data held about you. Contact the Kavelis team through the project inquiry form to make such a request.' },
           { title: 'Changes to this policy', body: 'This policy may be updated as the website and its integrations evolve. The “last updated” date above reflects the most recent revision.' },
         ],
       },
       terms: {
         title: 'Terms of Service',
-        seoDescription: 'Terms governing use of the Kavelis website.',
+        seoDescription: 'The terms that apply when you use the Kavelis website, including enquiries, intellectual property, liability, and how engagements begin.',
         sections: [
-          { title: 'Overview', body: 'These Terms of Service govern use of the Kavelis website and, where a separate signed agreement exists, that agreement governs the commercial relationship for project work. This page is a template for review by qualified legal counsel before publication — it is not legal advice.' },
+          { title: 'Overview', body: 'These Terms of Service govern use of the Kavelis website and, where a separate signed agreement exists, that agreement governs the commercial relationship for project work.' },
           { title: 'Website use', body: 'You may browse this website and submit project inquiries. You agree not to misuse the site, attempt unauthorized access, or submit false or malicious content through its forms.' },
           { title: 'No formation of engagement', body: 'Submitting an inquiry through this website does not create a client relationship, contract, or obligation for either party. Engagements begin only through a separately agreed and signed proposal or statement of work.' },
           { title: 'Intellectual property', body: 'Website content, branding, and code on this site are the property of Kavelis unless otherwise stated. Client work, product names, and third-party materials remain subject to their respective agreements and licenses.' },
@@ -81,7 +83,7 @@ export const miscCopy = definePageCopy(
   },
   {
     solutions: {
-      seoTitle: 'الحلول',
+      seoTitle: 'القطاعات وحلول الأعمال',
       seoDescription: 'كيف تعمل Kavelis مع الشركات الناشئة وشركات SaaS والتجارة الإلكترونية والمؤسسات الصغيرة والمتوسطة والشركات ذات العمليات الكثيفة.',
       eyebrow: 'الحلول',
       title: 'مبنية حول طريقة عمل شركتك',
@@ -105,6 +107,8 @@ export const miscCopy = definePageCopy(
       useCases: 'حالات الاستخدام الشائعة',
       includedEyebrow: 'ما المشمول',
       includedTitle: 'ثمانية أشكال عملية لهذه الخدمة',
+      detailsTitle: 'كيف نتعامل مع هذا العمل',
+      faqTitle: 'أسئلة شائعة',
       processEyebrow: 'كيف نعمل',
       processTitle: 'كل خدمة تتبع المنهجية المنضبطة نفسها',
       processLink: 'تفاصيل المنهجية الكاملة',
@@ -119,24 +123,24 @@ export const miscCopy = definePageCopy(
     },
     legal: {
       eyebrow: 'قانوني',
-      updated: 'آخر تحديث: أكتوبر 2026. هذه الوثيقة نموذج يُراجَع من مستشار قانوني مؤهّل قبل النشر — وليست استشارة قانونية.',
+      updated: 'آخر تحديث: ديسمبر 2026.',
       privacy: {
         title: 'سياسة الخصوصية',
-        seoDescription: 'كيف تتعامل Kavelis مع المعلومات المرسلة عبر هذا الموقع.',
+        seoDescription: 'ما المعلومات التي تجمعها Kavelis عبر هذا الموقع، ولماذا نستخدمها، ومن يعالجها، وكيف تطلب الوصول إليها أو حذفها.',
         sections: [
           { title: 'المعلومات التي نجمعها', body: 'عند تواصلك مع Kavelis عبر نموذج استفسار المشروع، نجمع المعلومات التي تقدّمها — مثل اسمك وبريدك الإلكتروني للعمل وشركتك والخدمة المطلوبة ونطاق الميزانية والإطار الزمني وتفاصيل المشروع. لا يتطلب هذا الموقع إنشاء حسابات، ولا يجمع بيانات شخصية حساسة عن قصد.' },
           { title: 'كيف نستخدم المعلومات', body: 'تُستخدم المعلومات المرسلة فقط للرد على استفسارك وتقييم ملاءمة المشروع — وإذا تلاه تعاون، لتقديم الخدمات المتفق عليها ودعمها. لا نبيع المعلومات الشخصية.' },
-          { title: 'التخزين ومزوّدو الخدمات', body: 'تُعالَج الاستفسارات عبر عنوان الاستقبال المضبوط لهذا الموقع (مثل خدمة بريد معاملات أو مزوّد نماذج). يجب توثيق المزوّد المحدّد وممارسات الاحتفاظ بالبيانات هنا عند اعتماد تكامل النموذج الفعلي.' },
-          { title: 'ملفات تعريف الارتباط والتحليلات', body: 'صُمّم هذا الموقع ليعمل دون ملفات تتبّع غير ضرورية. يُحفظ اختيارك للغة في متصفحك ليتذكّره الموقع. إذا أُضيفت أدوات تحليلات أو تسويق لاحقًا، يجب تحديث هذه السياسة لوصفها قبل تفعيلها.' },
+          { title: 'التخزين ومزوّدو الخدمات', body: 'تصل النماذج المرسلة إلى بريد أعمالنا عبر مزوّد خدمة نماذج أو بريد (حاليًا Formspree) يعالجها نيابةً عنا. يُستضاف الموقع على Netlify ويُقدَّم عبر Cloudflare. ونحتفظ بالاستفسارات فقط للمدة اللازمة للرد أو لإدارة تعاون لاحق أو للوفاء بالتزامات قانونية.' },
+          { title: 'ملفات تعريف الارتباط والتحليلات', body: 'يعمل هذا الموقع دون ملفات تعريف ارتباط غير ضرورية. وحيثما نستخدم Google Analytics لفهم استخدام الصفحات، فإنه لا يُحمَّل إلا بعد موافقتك، ويُحفظ اختيارك في متصفحك. وإذا رفضت فلن تُنشأ ملفات تحليلات. ويمكنك تغيير اختيارك بمسح بيانات هذا الموقع من متصفحك.' },
           { title: 'حقوقك', body: 'بحسب نطاقك القضائي، قد تكون لك حقوق تتعلق بالوصول إلى بياناتك الشخصية المحفوظة لدينا أو تصحيحها أو حذفها. تواصل مع فريق Kavelis عبر نموذج استفسار المشروع لتقديم هذا الطلب.' },
           { title: 'التغييرات على هذه السياسة', body: 'قد تُحدَّث هذه السياسة مع تطوّر الموقع وتكاملاته. يعكس تاريخ «آخر تحديث» أعلاه أحدث مراجعة.' },
         ],
       },
       terms: {
         title: 'شروط الخدمة',
-        seoDescription: 'الشروط التي تحكم استخدام موقع Kavelis.',
+        seoDescription: 'الشروط التي تنطبق عند استخدام موقع Kavelis، ومنها الاستفسارات والملكية الفكرية والمسؤولية وكيف يبدأ التعاون.',
         sections: [
-          { title: 'نظرة عامة', body: 'تحكم شروط الخدمة هذه استخدام موقع Kavelis، وحيثما وُجدت اتفاقية موقّعة منفصلة، فإنها تحكم العلاقة التجارية لأعمال المشاريع. هذه الصفحة نموذج يُراجَع من مستشار قانوني مؤهّل قبل النشر — وليست استشارة قانونية.' },
+          { title: 'نظرة عامة', body: 'تحكم شروط الخدمة هذه استخدام موقع Kavelis، وحيثما وُجدت اتفاقية موقّعة منفصلة، فإنها تحكم العلاقة التجارية لأعمال المشاريع.' },
           { title: 'استخدام الموقع', body: 'يمكنك تصفّح هذا الموقع وإرسال استفسارات المشاريع. وتوافق على عدم إساءة استخدام الموقع، أو محاولة الوصول غير المصرّح به، أو إرسال محتوى كاذب أو ضار عبر نماذجه.' },
           { title: 'لا ينشأ تعاقد', body: 'إرسال استفسار عبر هذا الموقع لا يُنشئ علاقة عميل أو عقدًا أو التزامًا على أي طرف. يبدأ التعاون فقط عبر عرض أو بيان عمل يُتفق عليه ويُوقَّع بشكل منفصل.' },
           { title: 'الملكية الفكرية', body: 'محتوى الموقع وهويته وشيفرته ملك لـ Kavelis ما لم يُذكر خلاف ذلك. تبقى أعمال العملاء وأسماء المنتجات ومواد الأطراف الأخرى خاضعة لاتفاقياتها وتراخيصها.' },

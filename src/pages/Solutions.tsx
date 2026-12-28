@@ -26,7 +26,7 @@ export default function Solutions() {
   const copy = usePageCopy(miscCopy).solutions
   const industries = useIndustries()
 
-  useSeo({ title: copy.seoTitle, description: copy.seoDescription, path: '/solutions' })
+  useSeo({ title: copy.seoTitle, description: copy.seoDescription, path: '/solutions', breadcrumbs: [{ name: copy.eyebrow, path: '/solutions' }] })
 
   return (
     <>

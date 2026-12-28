@@ -2,39 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script>
-      // Apply the saved language before first paint so RTL never flashes as LTR.
-      try {
-        if (localStorage.getItem('kavelis-lang') === 'ar') {
-          document.documentElement.lang = 'ar'
-          document.documentElement.dir = 'rtl'
-        }
-      } catch (e) {}
-    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#111629" />
-    <meta
-      name="description"
-      content="Kavelis builds custom software, business automation, e-commerce experiences, and data-driven solutions that help businesses work more efficiently."
-    />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://kavelis.llc/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Fonts load without blocking the first paint; text shows in a fallback face until then. -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" /></noscript>
-    <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Kavelis" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:url" content="https://kavelis.llc/" />
-    <meta property="og:title" content="Kavelis — Custom Software, Automation & E-commerce" />
-    <meta
-      property="og:description"
-      content="Kavelis builds custom software, business automation, e-commerce experiences, and data-driven solutions that help businesses work more efficiently."
-    />
-    <meta property="og:image" content="https://kavelis.llc/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="627" />
     <meta
@@ -42,26 +18,27 @@
       content="Kavelis — Software that makes business work better."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Kavelis — Custom Software, Automation & E-commerce" />
-    <meta
-      name="twitter:description"
-      content="Kavelis builds custom software, business automation, e-commerce experiences, and data-driven solutions that help businesses work more efficiently."
-    />
-    <meta name="twitter:image" content="https://kavelis.llc/og-image.png" />
-    <title>Kavelis — Custom Software, Automation & E-commerce</title>
+    <!-- scripts/prerender.mjs replaces the title with each page's title, description, canonical, and social tags. -->
+    <title>Kavelis</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "name": "Kavelis Solutions",
-        "alternateName": "Kavelis",
-        "url": "https://kavelis.llc",
+        "@id": "https://kavelis.llc/#organization",
+        "name": "Kavelis",
+        "legalName": "Kavelis LLC",
+        "alternateName": "Kavelis Solutions",
+        "url": "https://kavelis.llc/",
         "logo": "https://kavelis.llc/favicon.svg",
         "slogan": "Build Smarter. Automate Better. Scale Faster.",
-        "description": "Kavelis designs, builds, and maintains custom software, business automation, e-commerce experiences, and data-driven solutions for growing businesses.",
+        "description": "Kavelis is a software development company building custom software, ERP, SaaS, and WordPress websites, with digital marketing for clients worldwide.",
         "email": "info@kavelisllc.com",
         "telephone": ["+971507221495", "+966559645341", "+923189049099"],
-        "founder": { "@type": "Person", "name": "Asad Ullah Khan", "jobTitle": "Founder & CEO" },
+        "founder": [
+          { "@type": "Person", "name": "Asad Ullah Khan", "jobTitle": "Founder & CEO" },
+          { "@type": "Person", "name": "Haris Shah", "jobTitle": "Co-Founder" }
+        ],
+        "knowsAbout": ["Custom software development", "ERP systems", "SaaS development", "Business automation", "WordPress development", "Search engine optimization"],
         "contactPoint": [
           {
             "@type": "ContactPoint",

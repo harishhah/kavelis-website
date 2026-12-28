@@ -10,8 +10,8 @@ interface RevealProps {
 }
 
 export function Reveal({ children, className, delayMs = 0, as = 'div' }: RevealProps) {
-  const { visible, setNode } = useReveal<HTMLElement>()
-  const classes = cn('reveal', visible && 'reveal-visible', className)
+  const { hidden, setNode } = useReveal<HTMLElement>()
+  const classes = cn('reveal', hidden && 'reveal-hidden', className)
   const style = delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined
 
   if (as === 'li') {

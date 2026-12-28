@@ -2,7 +2,7 @@ import { definePageCopy } from '@/i18n/localize'
 
 export const productsCopy = definePageCopy(
   {
-    seoTitle: 'Digital Products',
+    seoTitle: 'Ready-Made Business Software & Prices',
     seoDescription:
       'Ready-made digital products — inventory systems, e-commerce stores, BI dashboards, and workflow automation — with one-time starting prices from $199.',
     eyebrow: 'Digital products',

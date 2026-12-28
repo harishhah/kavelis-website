@@ -1,11 +1,14 @@
+import { extraServices } from '@/data/servicesExtra'
 import { services } from '@/data/services'
+import { ar } from '@/i18n/ar'
+import { extraServicesAr, serviceSeoAr } from '@/i18n/data/servicesExtra'
 import { useLocalizedItems, type Overlay } from '@/i18n/localize'
 import type { Service } from '@/types'
 
-type ServiceText = 'title' | 'shortDescription' | 'description' | 'outcomes' | 'deliverables' | 'useCases' | 'engagementOptions' | 'offerings'
+type ServiceText = 'title' | 'shortDescription' | 'description' | 'outcomes' | 'deliverables' | 'useCases' | 'engagementOptions' | 'offerings' | 'solves' | 'who' | 'details' | 'seoTitle' | 'seoDescription' | 'faqs'
 
 /** Arabic text for every service detail page. Mirrors src/data/services.ts. */
-const servicesAr: Overlay<Service, ServiceText> = {
+const coreServicesAr: Overlay<Service, ServiceText> = {
   'custom-software-development': {
     title: 'تطوير البرمجيات المخصّصة',
     shortDescription: 'أنظمة ERP وCRM وأدوات داخلية وتطبيقات أعمال مبنية حول إجراءاتك.',
@@ -219,6 +222,17 @@ const servicesAr: Overlay<Service, ServiceText> = {
     engagementOptions: ['عقد دعم شهري', 'خطة دعم خلال ساعات العمل', 'جولات تحديث قائمة على المشاريع'],
   },
 }
+
+const servicesAr: Overlay<Service, ServiceText> = {
+  ...coreServicesAr,
+  ...Object.fromEntries(
+    (Object.keys(extraServices) as (keyof typeof extraServices)[]).map((id) => [
+      id,
+      { title: ar.services[id].title, shortDescription: ar.services[id].short, ...extraServicesAr[id] },
+    ]),
+  ),
+}
+for (const [id, seo] of Object.entries(serviceSeoAr)) Object.assign(servicesAr[id] ?? {}, seo)
 
 /** Services with text in the active language. */
 export function useServices(): Service[] {

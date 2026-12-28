@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Mail, Phone } from 'lucide-react'
-import { pillars, solutionLinks } from '@/data/home'
+import { solutionLinks, type ServiceId } from '@/data/home'
 import { useI18n } from '@/i18n'
 import { siteConfig } from '@/lib/site'
 import { formatYear } from '@/lib/utils'
@@ -9,6 +9,18 @@ import { LanguageSwitch } from '@/components/navigation/LanguageSwitch'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 
 const linkClass = 'link-underline text-sm text-navy-300 transition-colors hover:text-white'
+/** The main landing pages; the rest are one click away on /services. */
+const footerServices: ServiceId[] = [
+  'custom-software-development',
+  'erp-development',
+  'saas-product-development',
+  'business-automation',
+  'ai-enabled-solutions',
+  'wordpress-development',
+  'woocommerce-development',
+  'digital-marketing',
+  'seo-services',
+]
 const headingClass = 'font-sans text-sm font-semibold text-gold-300'
 
 export function Footer() {
@@ -47,10 +59,10 @@ export function Footer() {
           <nav aria-label={t.footer.services} className="lg:col-span-2">
             <h2 className={headingClass}>{t.footer.services}</h2>
             <ul className="mt-5 space-y-3">
-              {pillars.map((pillar) => (
-                <li key={pillar.id}>
-                  <Link to={`/services/${pillar.main}`} className={linkClass}>
-                    {t.home.whatWeDo.pillars[pillar.id].title}
+              {footerServices.map((id) => (
+                <li key={id}>
+                  <Link to={`/services/${id}`} className={linkClass}>
+                    {t.services[id].title}
                   </Link>
                 </li>
               ))}

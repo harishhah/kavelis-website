@@ -3,14 +3,15 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Kavelis — SaaS products, custom web applications, automation, and digital commerce for growing businesses.",
+  "description": "Kavelis: custom software, WordPress, and digital marketing.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/app/entry-server.tsx --outDir node_modules/.kavelis-ssr --logLevel warn",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "prerender": "node scripts/prerender.mjs",
-    "postbuild": "node scripts/prerender.mjs",
+    "postbuild": "node scripts/prerender.mjs && node scripts/check-seo.mjs",
+    "seo:check": "node scripts/check-seo.mjs",
     "email:preview": "node scripts/preview-emails.mjs"
   },
   "dependencies": {

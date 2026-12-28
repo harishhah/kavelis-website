@@ -24,7 +24,7 @@ export function Section({ children, className, id, dark = false }: SectionProps)
   return (
     <section
       id={id}
-      className={cn('section', dark ? 'bg-navy-950 text-white' : 'bg-transparent', className)}
+      className={cn('section', dark && 'bg-navy-950 text-white', className)}
     >
       {children}
     </section>

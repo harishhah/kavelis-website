@@ -262,18 +262,16 @@
   background-size: 100% 1px;
 }
 
-/* Scroll reveal — only applied when JavaScript is running (see main.tsx). */
-.has-reveal .reveal {
-  opacity: 0;
-  transform: translateY(18px);
+/* Scroll reveal: useReveal hides only what is still below the fold. */
+.reveal {
   transition:
     opacity 0.55s ease,
     transform 0.55s ease;
 }
 
-.has-reveal .reveal-visible {
-  opacity: 1;
-  transform: none;
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(18px);
 }
 
 /* WhatsApp icon — gentle ring on hover only */
@@ -298,10 +296,3 @@
   filter: drop-shadow(0 4px 10px rgba(37, 211, 102, 0.45));
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .has-reveal .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}

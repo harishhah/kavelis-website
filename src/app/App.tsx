@@ -1,7 +1,9 @@
-import { Suspense, lazy } from 'react'
+import { Suspense, lazy, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Navbar } from '@/components/navigation/Navbar'
 import { Footer } from '@/components/navigation/Footer'
+import { Analytics } from '@/components/Analytics'
+import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { useScrollManager } from '@/hooks/useScrollManager'
 import { useI18n } from '@/i18n'
 
@@ -17,6 +19,7 @@ const Solutions = lazy(() => import('@/pages/Solutions'))
 const About = lazy(() => import('@/pages/About'))
 const Careers = lazy(() => import('@/pages/Careers'))
 const Contact = lazy(() => import('@/pages/Contact'))
+const BookConsultation = lazy(() => import('@/pages/BookConsultation'))
 const Privacy = lazy(() => import('@/pages/Privacy'))
 const Terms = lazy(() => import('@/pages/Terms'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
@@ -35,6 +38,8 @@ export default function App() {
   useScrollManager()
   const { pathname } = useLocation()
   const { t } = useI18n()
+  // The first page is already painted from HTML; only later pages fade in.
+  const [firstPath] = useState(pathname)
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -47,7 +52,7 @@ export default function App() {
       <Navbar />
       <main id="main-content" className="flex-1">
         <Suspense fallback={<RouteFallback />}>
-          <div key={pathname} className="page-enter">
+          <div key={pathname} className={pathname === firstPath ? undefined : 'page-enter'}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/services" element={<Services />} />
@@ -65,6 +70,7 @@ export default function App() {
               <Route path="/about" element={<About />} />
               <Route path="/careers" element={<Careers />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/book-consultation" element={<BookConsultation />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="*" element={<NotFound />} />
@@ -73,6 +79,8 @@ export default function App() {
         </Suspense>
       </main>
       <Footer />
+      <WhatsAppButton />
+      <Analytics />
     </div>
   )
 }

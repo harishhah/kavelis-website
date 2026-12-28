@@ -1,58 +1,32 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useContext, useMemo, type ReactNode } from 'react'
 import { en, type Dictionary } from '@/i18n/en'
 import { ar } from '@/i18n/ar'
 
 export type Language = 'en' | 'ar'
 export type Direction = 'ltr' | 'rtl'
 
-const STORAGE_KEY = 'kavelis-lang'
 const dictionaries: Record<Language, Dictionary> = { en, ar }
 
 /**
- * Reads the saved language. index.html applies the same value to <html>
- * before first paint, so the initial render and the document never disagree.
+ * The address decides the language: Arabic pages live under /ar, so search
+ * engines can index both versions and a shared link always opens as sent.
  */
-function readStoredLanguage(): Language {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) === 'ar' ? 'ar' : 'en'
-  } catch {
-    return 'en'
-  }
+export function languageFromPath(pathname: string): Language {
+  return pathname === '/ar' || pathname.startsWith('/ar/') ? 'ar' : 'en'
 }
+
+export const basenameFor = (lang: Language) => (lang === 'ar' ? '/ar' : '/')
 
 interface I18nValue {
   lang: Language
   dir: Direction
   t: Dictionary
-  setLang: (lang: Language) => void
 }
 
 const I18nContext = createContext<I18nValue | null>(null)
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Language>(readStoredLanguage)
-  const dir: Direction = lang === 'ar' ? 'rtl' : 'ltr'
-
-  useEffect(() => {
-    const root = document.documentElement
-    root.lang = lang
-    root.dir = dir
-    document
-      .querySelector('meta[property="og:locale"]')
-      ?.setAttribute('content', lang === 'ar' ? 'ar_AE' : 'en_US')
-  }, [lang, dir])
-
-  const setLang = useCallback((next: Language) => {
-    setLangState(next)
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next)
-    } catch {
-      // Storage unavailable (private mode) — the choice lasts for this visit only.
-    }
-  }, [])
-
-  const value = useMemo(() => ({ lang, dir, t: dictionaries[lang], setLang }), [lang, dir, setLang])
-
+export function LanguageProvider({ lang, children }: { lang: Language; children: ReactNode }) {
+  const value = useMemo<I18nValue>(() => ({ lang, dir: lang === 'ar' ? 'rtl' : 'ltr', t: dictionaries[lang] }), [lang])
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }
 
@@ -63,4 +37,3 @@ export function useI18n(): I18nValue {
   }
   return context
 }
-

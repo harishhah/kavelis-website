@@ -6,6 +6,7 @@ import { useMarketplace } from '@/i18n/data/marketplace'
 import { getInternalProductById } from '@/data/internalProducts'
 import { useSeo } from '@/hooks/useSeo'
 import { useI18n } from '@/i18n'
+import { Button } from '@/components/ui/Button'
 import { Accordion } from '@/components/ui/Accordion'
 import { InquirySteps } from '@/components/ui/InquirySteps'
 import { ContactLines } from '@/components/ui/ContactLines'
@@ -23,11 +24,12 @@ export default function Contact() {
     title: copy.seoTitle,
     description: copy.seoDescription,
     path: '/contact',
+    breadcrumbs: [{ name: t.nav.contact, path: '/contact' }],
     jsonLd: [
       {
         '@context': 'https://schema.org',
         '@type': 'ContactPage',
-        name: 'Contact Kavelis Solutions',
+        name: 'Contact Kavelis',
         url: 'https://kavelis.llc/contact',
       },
       {
@@ -85,7 +87,9 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
+      <PageHero eyebrow={copy.eyebrow} title={copy.title} description={copy.description}>
+        <Button to="/book-consultation" variant="secondary">{t.common.bookConsultation}</Button>
+      </PageHero>
 
       <section className="border-b border-navy-200 bg-white py-10 md:py-12">
         <Container>

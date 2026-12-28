@@ -1,8 +1,11 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { AlertCircle, CheckCircle2, Info, Send, Tag, X } from 'lucide-react'
-import { services } from '@/data/services'
+import { serviceGroups } from '@/data/home'
 import { useI18n } from '@/i18n'
-import type { Dictionary } from '@/i18n/en'
+import { en, type Dictionary } from '@/i18n/en'
+import { usePageCopy } from '@/i18n/localize'
+import { bookingCopy } from '@/i18n/pages/booking'
+import { trackEvent } from '@/lib/analytics'
 import { siteConfig, submitContactForm } from '@/lib/site'
 import { cn, isEmail } from '@/lib/utils'
 import type { ContactFormData, ContactFormErrors, ContactStatus } from '@/types'
@@ -39,8 +42,8 @@ function validate(data: ContactFormData, errors: Dictionary['form']['errors']): 
 }
 
 interface EnquiryFormProps {
-  /** `full` adds budget, timeline, and contact preference (contact page). */
-  variant?: 'compact' | 'full'
+  /** `full` adds budget, timeline, and contact preference; `consultation` asks for a preferred time. */
+  variant?: 'compact' | 'full' | 'consultation'
   /** Plan or product the visitor arrived from, shown as a removable chip. */
   reference?: { label: string; detail: string; /** English text sent to the inbox. */ inbox: string } | null
   onClearReference?: () => void
@@ -60,13 +63,14 @@ export function EnquiryForm({ variant = 'compact', reference, onClearReference, 
   const [errors, setErrors] = useState<ContactFormErrors>({})
   const [status, setStatus] = useState<ContactStatus>('idle')
   const gotchaRef = useRef<HTMLInputElement>(null)
+  const booking = usePageCopy(bookingCopy).form
+  const [slot, setSlot] = useState({ date: '', time: 'Morning' })
+  const [slotError, setSlotError] = useState('')
+  const consultation = variant === 'consultation'
 
   const serviceOptions = [
     { value: '', label: f.selectService },
-    ...services.map((service) => ({
-      value: service.title,
-      label: t.services[service.id as keyof Dictionary['services']]?.title ?? service.title,
-    })),
+    ...serviceGroups.flatMap((group) => group.services).map((id) => ({ value: en.services[id].title, label: t.services[id].title })),
     { value: 'Not sure yet', label: f.notSure },
   ]
   const budgetOptions = [
@@ -102,6 +106,14 @@ export function EnquiryForm({ variant = 'compact', reference, onClearReference, 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const validationErrors = validate(formData, f.errors)
+    const today = new Date()
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60_000).toISOString().slice(0, 10)
+    const missingSlot = consultation && (!slot.date || slot.date < localToday)
+    setSlotError(missingSlot ? booking.dateError : '')
+    if (missingSlot && Object.keys(validationErrors).length === 0) {
+      document.getElementById('date')?.focus()
+      return
+    }
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors)
       const firstErrorId = Object.keys(validationErrors)[0]
@@ -112,10 +124,13 @@ export function EnquiryForm({ variant = 'compact', reference, onClearReference, 
       setStatus('unconfigured')
       return
     }
+    // Delivered in the existing `reference` field, so both mail backends show it.
+    const consultationNote = `Consultation request — ${slot.date}, ${slot.time} (${Intl.DateTimeFormat().resolvedOptions().timeZone})`
     setStatus('submitting')
     try {
-      await submitContactForm(needsPhone(formData) ? formData : { ...formData, phone: '' }, reference?.inbox, gotchaRef.current?.value, lang)
+      await submitContactForm(needsPhone(formData) ? formData : { ...formData, phone: '' }, consultation ? consultationNote : reference?.inbox, gotchaRef.current?.value, lang)
       setStatus('success')
+      trackEvent('generate_lead', { form: variant })
       setFormData(emptyForm)
       setErrors({})
     } catch {
@@ -239,7 +254,32 @@ export function EnquiryForm({ variant = 'compact', reference, onClearReference, 
           </div>
         ) : null}
 
-        {variant === 'full' ? (
+        {consultation ? (
+          <div className="grid gap-5 sm:grid-cols-2">
+            <TextField
+              id="date"
+              label={booking.date}
+              type="date"
+              required
+              value={slot.date}
+              error={slotError}
+              onChange={(event) => {
+                setSlot((prev) => ({ ...prev, date: event.target.value }))
+                setSlotError('')
+              }}
+            />
+            <SelectField
+              id="time"
+              label={booking.time}
+              required
+              options={booking.times}
+              value={slot.time}
+              onChange={(event) => setSlot((prev) => ({ ...prev, time: event.target.value }))}
+            />
+          </div>
+        ) : null}
+
+        {variant !== 'compact' ? (
           <div className="grid gap-5 sm:grid-cols-2">
             <SelectField
               id="contactMethod"
@@ -288,7 +328,7 @@ export function EnquiryForm({ variant = 'compact', reference, onClearReference, 
               f.submitting
             ) : (
               <>
-                {f.submit}
+                {consultation ? booking.submit : f.submit}
                 <Send aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
               </>
             )}

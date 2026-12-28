@@ -1,9 +1,8 @@
-import { pillars } from '@/data/home'
-import { useServices } from '@/i18n/data/services'
-import { homeCopy } from '@/i18n/pages/home'
-import { usePageCopy } from '@/i18n/localize'
+import { serviceGroups } from '@/data/home'
 import { useSeo } from '@/hooks/useSeo'
 import { useI18n } from '@/i18n'
+import { absoluteUrl } from '@/lib/site'
+import { ServiceIndex } from '@/components/sections/ServiceIndex'
 import { ArrowLink } from '@/components/ui/ArrowLink'
 import { Button } from '@/components/ui/Button'
 import { CtaBand } from '@/components/ui/CtaBand'
@@ -12,29 +11,21 @@ import { ProcessSteps } from '@/components/ui/ProcessSteps'
 import { Container, Section } from '@/components/ui/Section'
 
 export default function Services() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const copy = t.servicesPage
-  const home = usePageCopy(homeCopy).practices
-  const services = useServices()
+  const prefix = lang === 'ar' ? '/ar' : ''
 
   useSeo({
     title: copy.seoTitle,
     description: copy.seoDescription,
     path: '/services',
+    breadcrumbs: [{ name: t.nav.services, path: '/services' }],
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      itemListElement: services.map((service, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        item: {
-          '@type': 'Service',
-          name: service.title,
-          description: service.shortDescription,
-          url: `https://kavelis.llc/services/${service.id}`,
-          provider: { '@type': 'Organization', name: 'Kavelis Solutions' },
-        },
-      })),
+      itemListElement: serviceGroups
+        .flatMap((group) => group.services)
+        .map((id, index) => ({ '@type': 'ListItem', position: index + 1, name: t.services[id].title, url: absoluteUrl(`${prefix}/services/${id}`) })),
     },
   })
 
@@ -42,43 +33,14 @@ export default function Services() {
     <>
       <PageHero eyebrow={copy.eyebrow} title={copy.title} description={copy.description}>
         <div className="flex flex-wrap gap-3">
-          <Button to="/contact">{t.common.startProject}</Button>
+          <Button to="/book-consultation">{t.common.bookConsultation}</Button>
           <Button to="/pricing" variant="secondary">{copy.viewPricing}</Button>
         </div>
       </PageHero>
 
-      <section className="py-6 md:py-10">
+      <section className="bg-white py-12 md:py-16">
         <Container>
-          {pillars.map(({ id, main, also }) => {
-            const category = t.home.whatWeDo.pillars[id]
-            const useCases = services.find((service) => service.id === main)?.useCases ?? []
-            return (
-              <article key={id} id={id} className="grid scroll-mt-24 gap-x-14 gap-y-8 border-b border-navy-300 py-12 last:border-b-0 md:py-14 lg:grid-cols-12">
-                <div className="lg:col-span-6">
-                  <h2 className="text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.02em] text-navy-950 sm:text-4xl">{category.title}</h2>
-                  <p className="mt-4 max-w-[50ch] text-lg leading-relaxed text-charcoal-700">{category.description}</p>
-                  <div className="mt-6 flex flex-wrap gap-x-7 gap-y-3">
-                    <ArrowLink to={`/services/${main}`} label={`${copy.viewService}: ${category.title}`}>{copy.viewService}</ArrowLink>
-                    {also.map((serviceId) => (
-                      <ArrowLink key={serviceId} to={`/services/${serviceId}`}>{t.services[serviceId].title}</ArrowLink>
-                    ))}
-                  </div>
-                </div>
-                <dl className="space-y-5 text-base leading-relaxed lg:col-span-6">
-                  <div>
-                    <dt className="font-semibold text-navy-950">{home.solves}</dt>
-                    <dd className="mt-1 text-charcoal-700">{category.solves}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-semibold text-navy-950">{home.uses}</dt>
-                    {useCases.map((item) => (
-                      <dd key={item} className="mt-1 text-charcoal-700">{item}</dd>
-                    ))}
-                  </div>
-                </dl>
-              </article>
-            )
-          })}
+          <ServiceIndex />
         </Container>
       </section>
 

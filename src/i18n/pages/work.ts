@@ -23,6 +23,7 @@ export const workCopy = definePageCopy(
     ctaSecondary: 'See our services',
     // Case study
     notFound: 'Case study not found',
+    storeSuffix: 'Shopify Store Case Study',
     all: 'All projects',
     type: 'Type',
     technologies: 'Technologies',
@@ -55,6 +56,7 @@ export const workCopy = definePageCopy(
     ctaDescription: 'أخبرنا بما تريد إصلاحه أو بناءه، وبالأدوات المستخدمة اليوم.',
     ctaSecondary: 'اطّلع على خدماتنا',
     notFound: 'دراسة الحالة غير موجودة',
+    storeSuffix: 'دراسة حالة متجر Shopify',
     all: 'جميع المشاريع',
     type: 'النوع',
     technologies: 'التقنيات',

@@ -8,6 +8,8 @@ import { Reveal } from '@/components/ui/Reveal'
 import { ProcessSteps } from '@/components/ui/ProcessSteps'
 import { CtaBand } from '@/components/ui/CtaBand'
 import { Capabilities } from '@/components/sections/Capabilities'
+import { TeamCards, teamPhotos } from '@/components/ui/TeamCards'
+import { absoluteUrl, ORGANIZATION } from '@/lib/site'
 import { ArrowLink } from '@/components/ui/ArrowLink'
 import { FounderMessage } from '@/components/sections/FounderMessage'
 
@@ -19,27 +21,22 @@ export default function About() {
     title: copy.seoTitle,
     description: copy.seoDescription,
     path: '/about',
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'AboutPage',
-      name: 'About Kavelis Solutions',
-      url: 'https://kavelis.llc/about',
-      description:
-        'Kavelis Solutions is a focused software studio building custom software, automation, dashboards, and e-commerce for growing businesses.',
-      mainEntity: {
-        '@type': 'Organization',
-        name: 'Kavelis Solutions',
-        url: 'https://kavelis.llc/',
-        email: 'info@kavelisllc.com',
-        telephone: ['+971507221495', '+966559645341', '+923189049099'],
-        founder: {
+    breadcrumbs: [{ name: t.nav.about, path: '/about' }],
+    jsonLd: [
+      { '@context': 'https://schema.org', '@type': 'AboutPage', name: copy.seoTitle, url: absoluteUrl('/about'), about: ORGANIZATION },
+      ...copy.team.map((member) => {
+        const photo = teamPhotos[member.id]
+        return {
+          '@context': 'https://schema.org',
           '@type': 'Person',
-          name: 'Asad Ullah Khan',
-          jobTitle: 'Founder & CEO',
-          image: 'https://kavelis.llc/CEO.jpg',
-        },
-      },
-    },
+          name: member.name,
+          jobTitle: member.role,
+          description: member.bio,
+          worksFor: ORGANIZATION,
+          ...(photo ? { image: absoluteUrl(photo.src) } : {}),
+        }
+      }),
+    ],
   })
 
   return (
@@ -90,18 +87,10 @@ export default function About() {
 
       <Capabilities className="border-b border-navy-200" />
 
-      <Section className="border-b border-navy-100 bg-white">
+      <Section id="team" className="scroll-mt-16 border-b border-navy-100 bg-white">
         <Container>
           <SectionHeader eyebrow={copy.teamEyebrow} title={copy.teamTitle} description={copy.teamDescription} />
-          <ul className="mt-12">
-            {copy.team.map((member) => (
-              <li key={member.name} className="grid gap-x-10 gap-y-1 border-t border-navy-300 py-6 last:border-b md:grid-cols-[1fr_1fr_1.6fr] md:items-baseline">
-                <h3 className="font-display text-xl font-semibold text-navy-950">{member.name}</h3>
-                <p className="font-medium text-gold-700">{member.role}</p>
-                <p className="text-base leading-relaxed text-charcoal-700">{member.bio}</p>
-              </li>
-            ))}
-          </ul>
+          <TeamCards ids={['asad', 'haris', 'sohaib', 'ihtesham']} className="mt-12" />
         </Container>
       </Section>
 

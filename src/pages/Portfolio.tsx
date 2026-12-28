@@ -21,6 +21,7 @@ export default function Portfolio() {
     title: copy.seoTitle,
     description: copy.seoDescription,
     path: '/portfolio',
+    breadcrumbs: [{ name: copy.eyebrow, path: '/portfolio' }],
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'ItemList',

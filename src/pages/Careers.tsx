@@ -125,20 +125,7 @@ export default function Careers() {
       name: 'Careers at Kavelis | Join Our Team',
       description: 'Explore open positions at Kavelis and apply to build custom software, automation, and e-commerce products.',
       url: 'https://kavelis.llc/careers',
-      employer: { '@type': 'Organization', name: 'Kavelis Solutions', email: siteConfig.careersEmail },
-      ...(jobListings.length > 0
-        ? {
-            hasPart: jobListings.map((job) => ({
-              '@type': 'JobPosting',
-              title: job.title,
-              description: job.summary,
-              employmentType: job.employmentType.toUpperCase().replace(/-/g, '_'),
-              hiringOrganization: { '@type': 'Organization', name: 'Kavelis Solutions', email: siteConfig.careersEmail },
-              jobLocationType: 'TELECOMMUTE',
-              applicantLocationRequirements: { '@type': 'Country', name: 'Worldwide' },
-            })),
-          }
-        : {}),
+      about: { '@type': 'Organization', '@id': 'https://kavelis.llc/#organization' },
     },
   })
 
