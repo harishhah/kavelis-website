@@ -18,7 +18,7 @@ export const siteConfig = {
   description:
     'Kavelis is a software development company building custom software, ERP, SaaS, and WordPress websites, with digital marketing for clients worldwide.',
   /** Production origin. Used for canonical URLs, Open Graph tags, and the sitemap. */
-  url: import.meta.env.VITE_SITE_URL ?? 'https://kavelis.llc',
+  url: import.meta.env.VITE_SITE_URL || 'https://kavelis.llc',
   /** Verified public business email — used for project inquiries. */
   businessEmail: 'info@kavelisllc.com',
   /** Verified recruitment email — used on the Careers page only. */
