@@ -4,6 +4,7 @@ import { ORGANIZATION } from '@/lib/site'
 import { Hero } from '@/components/sections/home/Hero'
 import { Capabilities } from '@/components/sections/Capabilities'
 import { Problems } from '@/components/sections/home/Problems'
+import { Journey } from '@/components/worlds/Journey'
 import { Practices } from '@/components/sections/home/Practices'
 import { SelectedWork } from '@/components/sections/home/SelectedWork'
 import { Process } from '@/components/sections/home/Process'
@@ -34,6 +35,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Journey />
       <Practices />
       <SelectedWork />
       <Problems />

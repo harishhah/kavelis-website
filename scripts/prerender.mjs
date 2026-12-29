@@ -36,7 +36,7 @@ function preloads(page) {
   visit(`src/pages/${page}.tsx`)
   return [...files]
     .filter((file) => !template.includes(file))
-    .map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`)
+    .map((file) => `<link rel="modulepreload" fetchpriority="low" crossorigin href="/${file}" />`)
 }
 
 function headTags(head, page) {

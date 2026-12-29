@@ -18,7 +18,12 @@ const markers = [
 export function ProcessSteps({ className, compact = false }: { className?: string; compact?: boolean }) {
   const { t } = useI18n()
   return (
-    <ol className={cn('grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-6 lg:gap-x-6', className)}>
+    <div className={cn('relative', className)}>
+    {/* The flight path through the markers, drawn as it scrolls into view. */}
+    <svg aria-hidden="true" viewBox="0 0 600 80" preserveAspectRatio="none" className="absolute inset-x-0 top-0 hidden h-20 w-full lg:block rtl:-scale-x-100">
+      <path className="trajectory" pathLength={1} d="M4 72C40 70 70 66 106 59S170 54 208 46S270 42 310 34S375 30 412 21S480 12 514 8" fill="none" stroke="#C58D3E" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+    </svg>
+    <ol className={cn('relative grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-6 lg:gap-x-6')}>
       {processOrder.map((id, index) => {
         const step = t.home.process.steps[id]
         return (
@@ -34,5 +39,6 @@ export function ProcessSteps({ className, compact = false }: { className?: strin
         )
       })}
     </ol>
+    </div>
   )
 }

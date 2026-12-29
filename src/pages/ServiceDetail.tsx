@@ -12,10 +12,11 @@ import { ORGANIZATION, absoluteUrl } from '@/lib/site'
 import { Accordion } from '@/components/ui/Accordion'
 import { Button } from '@/components/ui/Button'
 import { Container, Section } from '@/components/ui/Section'
-import { Reveal } from '@/components/ui/Reveal'
 import { ProcessSteps } from '@/components/ui/ProcessSteps'
 import { CtaBand } from '@/components/ui/CtaBand'
 import { ProjectCard } from '@/components/ui/ProjectCard'
+import { Scene } from '@/components/worlds/scenes'
+import { worldForService, worlds } from '@/data/worlds'
 import NotFound from '@/pages/NotFound'
 
 const arrow = 'h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5'
@@ -88,23 +89,25 @@ export default function ServiceDetail() {
   const position = group.indexOf(service.id as ServiceId)
   const related = [1, 2, 3].flatMap((step) => services.find((item) => item.id === group[(position + step) % group.length]) ?? [])
 
+  const world = worldForService(service.id)
+
   return (
     <>
-      <section className="border-b border-navy-200 bg-ivory">
-        <Container className="section-tight">
-          <Reveal>
+      <section className="sky overflow-hidden text-white" style={{ backgroundColor: worlds.find((item) => item.id === world)?.sky }}>
+        <Container className="section-tight grid items-center gap-x-10 gap-y-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
             <Link
               to="/services"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal-500 transition-colors hover:text-gold-700"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-200 transition-colors hover:text-white"
             >
               <ArrowLeft aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
               {copy.all}
             </Link>
             <div className="mt-6 flex items-start gap-5">
               <div className="max-w-3xl">
-                <p className="eyebrow">{copy.eyebrow}</p>
-                <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-[-0.025em] text-navy-950 sm:text-5xl">{service.title}</h1>
-                <p className="lead mt-5">{service.description}</p>
+                <p className="eyebrow !text-gold-300">{copy.eyebrow}</p>
+                <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-[-0.025em] sm:text-5xl xl:text-6xl">{service.title}</h1>
+                <p className="lead mt-5 !text-navy-100">{service.description}</p>
               </div>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -115,18 +118,19 @@ export default function ServiceDetail() {
               <Button to="/book-consultation" variant="secondary">{t.common.bookConsultation}</Button>
             </div>
             {problem ? (
-              <dl className="mt-10 grid gap-x-12 gap-y-6 border-t border-navy-300 pt-6 text-[17px] leading-relaxed sm:grid-cols-2">
+              <dl className="mt-10 grid gap-x-12 gap-y-6 border-t border-white/25 pt-6 text-[17px] leading-relaxed sm:grid-cols-2">
                 <div>
-                  <dt className="font-semibold text-navy-950">{home.solves}</dt>
-                  <dd className="mt-1 max-w-[48ch] text-charcoal-700">{problem.solves}</dd>
+                  <dt className="font-semibold text-gold-300">{home.solves}</dt>
+                  <dd className="mt-1 max-w-[48ch] text-navy-100">{problem.solves}</dd>
                 </div>
                 <div>
-                  <dt className="font-semibold text-navy-950">{copy.who}</dt>
-                  <dd className="mt-1 max-w-[48ch] text-charcoal-700">{problem.who}</dd>
+                  <dt className="font-semibold text-gold-300">{copy.who}</dt>
+                  <dd className="mt-1 max-w-[48ch] text-navy-100">{problem.who}</dd>
                 </div>
               </dl>
             ) : null}
-          </Reveal>
+          </div>
+          <Scene id={world} className="mx-auto w-full max-w-[30rem] lg:col-span-5 lg:max-w-none" />
         </Container>
       </section>
 

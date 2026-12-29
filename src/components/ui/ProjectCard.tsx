@@ -18,7 +18,7 @@ export function ProjectCard({ project, onDark = false, headingLevel: Heading = '
   const copy = usePageCopy(workCopy)
   return (
     <article>
-      <Link to={`/work/${project.id}`} tabIndex={-1} aria-hidden="true" className={cn('flex aspect-[13/6] flex-col justify-center bg-navy-950', project.image && 'overflow-hidden')}>
+      <Link to={`/work/${project.id}`} tabIndex={-1} aria-hidden="true" className={cn('shot flex aspect-[13/6] flex-col justify-center bg-navy-950', project.image && 'overflow-hidden')}>
         {project.image ? (
           <Picture src={project.image} alt="" sizes={sizes} className="h-full w-full object-cover object-top" />
         ) : (

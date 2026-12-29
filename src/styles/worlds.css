@@ -1,0 +1,595 @@
+/* ——— Worlds: a star atlas drawn in engineering notation ———
+ * Rules for everything here:
+ * - Only transform and opacity move, so the compositor does the work.
+ * - .loop animations run only while their stage is on screen (data-live, set by
+ *   <Stage>) and never on low-powered devices (html[data-lite]).
+ * - Camera moves use CSS scroll timelines. No scroll listeners; browsers
+ *   without support show the same scenes standing still.
+ * - Text is never hidden or delayed by any of it.
+ */
+.sky {
+  position: relative;
+  isolation: isolate;
+}
+
+.sky::before,
+.sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.sky::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Ccircle cx='0' cy='387' r='0.5' fill='%23C9CFDA' opacity='0.69'/%3E%3Ccircle cx='224' cy='138' r='0.8' fill='%23C9CFDA' opacity='0.58'/%3E%3Ccircle cx='287' cy='267' r='0.8' fill='%23C9CFDA' opacity='0.47'/%3E%3Ccircle cx='297' cy='293' r='0.4' fill='%23C9CFDA' opacity='0.53'/%3E%3Ccircle cx='387' cy='339' r='0.5' fill='%23C9CFDA' opacity='0.80'/%3E%3Ccircle cx='289' cy='270' r='0.7' fill='%23C9CFDA' opacity='0.80'/%3E%3Ccircle cx='156' cy='141' r='0.8' fill='%23C9CFDA' opacity='0.34'/%3E%3Ccircle cx='125' cy='180' r='0.5' fill='%23C9CFDA' opacity='0.58'/%3E%3Ccircle cx='306' cy='369' r='0.4' fill='%23C9CFDA' opacity='0.59'/%3E%3Ccircle cx='214' cy='177' r='0.5' fill='%23C9CFDA' opacity='0.28'/%3E%3Ccircle cx='153' cy='145' r='0.7' fill='%23C9CFDA' opacity='0.56'/%3E%3Ccircle cx='70' cy='170' r='0.5' fill='%23C9CFDA' opacity='0.50'/%3E%3Ccircle cx='140' cy='223' r='0.7' fill='%23C9CFDA' opacity='0.79'/%3E%3Ccircle cx='192' cy='362' r='0.7' fill='%23C9CFDA' opacity='0.56'/%3E%3Ccircle cx='212' cy='289' r='0.9' fill='%23C9CFDA' opacity='0.67'/%3E%3Ccircle cx='105' cy='246' r='0.6' fill='%23C9CFDA' opacity='0.48'/%3E%3Ccircle cx='334' cy='369' r='0.5' fill='%23C9CFDA' opacity='0.30'/%3E%3Ccircle cx='171' cy='65' r='0.4' fill='%23C9CFDA' opacity='0.38'/%3E%3Ccircle cx='266' cy='61' r='0.6' fill='%23C9CFDA' opacity='0.33'/%3E%3Ccircle cx='387' cy='372' r='0.8' fill='%23C9CFDA' opacity='0.79'/%3E%3Ccircle cx='320' cy='116' r='0.4' fill='%23C9CFDA' opacity='0.30'/%3E%3Ccircle cx='1' cy='259' r='0.5' fill='%23C9CFDA' opacity='0.54'/%3E%3Ccircle cx='289' cy='100' r='0.8' fill='%23C9CFDA' opacity='0.47'/%3E%3Ccircle cx='376' cy='50' r='0.6' fill='%23DFC08A' opacity='0.80'/%3E%3Ccircle cx='268' cy='387' r='0.4' fill='%23C9CFDA' opacity='0.36'/%3E%3Ccircle cx='407' cy='237' r='0.7' fill='%23C9CFDA' opacity='0.38'/%3E%3Ccircle cx='88' cy='237' r='0.4' fill='%23C9CFDA' opacity='0.67'/%3E%3Ccircle cx='300' cy='209' r='0.4' fill='%23DFC08A' opacity='0.80'/%3E%3Ccircle cx='55' cy='289' r='0.8' fill='%23DFC08A' opacity='0.78'/%3E%3Ccircle cx='362' cy='417' r='0.9' fill='%23C9CFDA' opacity='0.50'/%3E%3C/svg%3E");
+}
+
+/* Faint enough not to be mistaken for punctuation behind text. */
+.sky::before {
+  opacity: 0.6;
+}
+
+.sky::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='890' height='890'%3E%3Ccircle cx='0' cy='303' r='1.6' fill='%23DFC08A' opacity='0.57'/%3E%3Ccircle cx='201' cy='492' r='1.2' fill='%23C9CFDA' opacity='0.71'/%3E%3Ccircle cx='583' cy='125' r='1.2' fill='%23DFC08A' opacity='0.67'/%3E%3Ccircle cx='427' cy='132' r='1.1' fill='%23C9CFDA' opacity='0.36'/%3E%3Ccircle cx='692' cy='591' r='1.2' fill='%23C9CFDA' opacity='0.76'/%3E%3Ccircle cx='346' cy='31' r='1.3' fill='%23C9CFDA' opacity='0.33'/%3E%3Ccircle cx='36' cy='136' r='1.4' fill='%23C9CFDA' opacity='0.41'/%3E%3Ccircle cx='740' cy='781' r='1.6' fill='%23C9CFDA' opacity='0.28'/%3E%3Ccircle cx='136' cy='378' r='1.5' fill='%23C9CFDA' opacity='0.53'/%3E%3Ccircle cx='355' cy='751' r='1.0' fill='%23C9CFDA' opacity='0.47'/%3E%3Ccircle cx='262' cy='681' r='1.5' fill='%23DFC08A' opacity='0.72'/%3E%3Ccircle cx='440' cy='49' r='1.3' fill='%23DFC08A' opacity='0.80'/%3E%3Ccircle cx='760' cy='578' r='0.9' fill='%23C9CFDA' opacity='0.56'/%3E%3Ccircle cx='268' cy='697' r='1.6' fill='%23C9CFDA' opacity='0.49'/%3E%3Ccircle cx='466' cy='602' r='1.0' fill='%23DFC08A' opacity='0.51'/%3E%3Ccircle cx='291' cy='47' r='1.4' fill='%23DFC08A' opacity='0.48'/%3E%3Ccircle cx='283' cy='122' r='1.3' fill='%23C9CFDA' opacity='0.61'/%3E%3Ccircle cx='690' cy='263' r='1.6' fill='%23C9CFDA' opacity='0.43'/%3E%3Ccircle cx='619' cy='97' r='1.3' fill='%23C9CFDA' opacity='0.53'/%3E%3Ccircle cx='816' cy='533' r='1.4' fill='%23C9CFDA' opacity='0.64'/%3E%3Ccircle cx='651' cy='393' r='1.2' fill='%23C9CFDA' opacity='0.29'/%3E%3Ccircle cx='770' cy='427' r='1.0' fill='%23C9CFDA' opacity='0.50'/%3E%3Cpath d='M212 89v14M205 96h14' stroke='%23DFC08A' stroke-width='.8' opacity='.45'/%3E%3Cpath d='M704 611v14M697 618h14' stroke='%23DFC08A' stroke-width='.8' opacity='.45'/%3E%3C/svg%3E");
+}
+
+/* ——— Stage: a square drawing. --u is one unit of its 600 × 600 grid. ——— */
+.stage {
+  --u: calc(100cqw / 600);
+  position: relative;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  direction: ltr;
+}
+
+.stage > .layer,
+.stage .layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.stage text {
+  font-size: 17px;
+  font-weight: 500;
+  fill: #e7e9ed;
+}
+
+/* Small screens: keep the labels readable. */
+@container (max-width: 440px) {
+  .stage text {
+    font-size: 22px;
+  }
+}
+
+/* !important: each loop's own `animation` shorthand would otherwise restart it. */
+.stage:not([data-live]) .loop {
+  animation-play-state: paused !important;
+}
+
+[data-lite] .loop {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loop {
+    animation: none !important;
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Decoration only, so phones skip it. */
+@media (min-width: 1024px) {
+  .turn-slow {
+    animation: turn 240s linear infinite;
+  }
+}
+
+/* A gold square from the logo, carrying work from (x0, y0) to (x1, y1). */
+.packet {
+  position: absolute;
+  left: calc(var(--u) * -6);
+  top: calc(var(--u) * -6);
+  width: calc(var(--u) * 12);
+  height: calc(var(--u) * 12);
+  background: #dfc08a;
+  transform: translate(calc(var(--u) * var(--x0)), calc(var(--u) * var(--y0)));
+}
+
+.packet.loop {
+  animation: packet var(--d, 4s) cubic-bezier(0.45, 0, 0.55, 1) var(--w, 0s) infinite both;
+}
+
+@keyframes packet {
+  0% {
+    opacity: 0;
+    transform: translate(calc(var(--u) * var(--x0)), calc(var(--u) * var(--y0)));
+  }
+  12%,
+  80% {
+    opacity: 1;
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--u) * var(--x1)), calc(var(--u) * var(--y1)));
+  }
+}
+
+/* Software: a request goes down to the data and comes back. */
+.packet.request {
+  animation-name: request;
+}
+
+@keyframes request {
+  0%,
+  100% {
+    transform: translate(calc(var(--u) * 575), calc(var(--u) * 300));
+  }
+  42%,
+  56% {
+    transform: translate(calc(var(--u) * 262), calc(var(--u) * 300));
+  }
+}
+
+/* Automation: most work goes straight through, one item takes the detour. */
+.packet.straight {
+  animation: straight 6s linear infinite;
+}
+
+.packet.detour {
+  background: #fff;
+  animation: detour 12s linear 2s infinite;
+}
+
+@keyframes straight {
+  0% { opacity: 0; transform: translate(calc(var(--u) * 30), calc(var(--u) * 380)); }
+  8% { opacity: 1; }
+  22%, 28% { transform: translate(calc(var(--u) * 210), calc(var(--u) * 380)); }
+  50%, 56% { transform: translate(calc(var(--u) * 370), calc(var(--u) * 380)); }
+  80% { opacity: 1; }
+  88%, 100% { opacity: 0; transform: translate(calc(var(--u) * 530), calc(var(--u) * 380)); }
+}
+
+@keyframes detour {
+  0% { opacity: 0; transform: translate(calc(var(--u) * 30), calc(var(--u) * 380)); }
+  4% { opacity: 1; }
+  12%, 16% { transform: translate(calc(var(--u) * 210), calc(var(--u) * 380)); }
+  26%, 64% { transform: translate(calc(var(--u) * 210), calc(var(--u) * 510)); }
+  76%, 80% { transform: translate(calc(var(--u) * 370), calc(var(--u) * 510)); }
+  88% { opacity: 1; transform: translate(calc(var(--u) * 370), calc(var(--u) * 380)); }
+  98%, 100% { opacity: 0; transform: translate(calc(var(--u) * 530), calc(var(--u) * 380)); }
+}
+
+/* A flat grid running to the horizon. */
+.floor {
+  position: absolute;
+  inset: 52% -16% -10%;
+  overflow: hidden;
+  perspective: 320px;
+  perspective-origin: 50% 0;
+  mask-image: radial-gradient(50% 75% at 50% 38%, #000 25%, transparent);
+}
+
+.floor > i {
+  position: absolute;
+  inset: -32px -60% 0;
+  background-image: linear-gradient(#5d4f55 1px, transparent 1px), linear-gradient(90deg, #5d4f55 1px, transparent 1px);
+  background-size: 32px 32px;
+  transform: rotateX(58deg);
+  transform-origin: 50% 0;
+}
+
+.floor > i.loop {
+  animation: floor 7s linear infinite;
+}
+
+@keyframes floor {
+  from { transform: rotateX(58deg) translateY(0); }
+  to { transform: rotateX(58deg) translateY(32px); }
+}
+
+/* AI: the search widens until it holds the nearest passages. */
+.search.loop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: search 6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes search {
+  0% { opacity: 0; transform: scale(0.1); }
+  12% { opacity: 1; }
+  38%, 86% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+.found.loop {
+  animation: found 6s ease-out infinite;
+}
+
+@keyframes found {
+  0%, 26% { opacity: 0; }
+  40%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Innovation: crafts swing along their orbits, pivoting on the planet's centre. */
+.arm {
+  position: absolute;
+  left: 50%;
+  top: 120%;
+  transform: rotate(var(--rest));
+}
+
+.arm > i {
+  position: absolute;
+  width: calc(var(--u) * var(--s));
+  height: calc(var(--u) * var(--s));
+  left: calc(var(--u) * var(--s) / -2);
+  top: calc(var(--u) * (var(--r) * -1 - var(--s) / 2));
+}
+
+.arm.loop {
+  animation: swing var(--d) cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+@keyframes swing {
+  from { transform: rotate(-34deg); }
+  to { transform: rotate(34deg); }
+}
+
+/* ——— Orbits in real 3D: bodies pass behind and in front of the core ——— */
+.space {
+  position: absolute;
+  inset: 0;
+  perspective: calc(var(--u) * 1500);
+}
+
+.space *,
+.space-tilt {
+  transform-style: preserve-3d;
+}
+
+.space-tilt,
+.plane,
+.spin {
+  position: absolute;
+  inset: 0;
+}
+
+.plane {
+  transform: rotateX(var(--tilt));
+}
+
+.orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--u) * var(--r) * 2);
+  height: calc(var(--u) * var(--r) * 2);
+  margin: calc(var(--u) * var(--r) * -1);
+  border: 1px solid rgb(180 186 197 / 0.38);
+  border-radius: 50%;
+}
+
+.orbit.release.loop {
+  border: 2px solid #dfc08a;
+  animation: release 7s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+@keyframes release {
+  0% { opacity: 0; transform: scale(0.25); }
+  15% { opacity: 1; }
+  70%, 100% { opacity: 0; transform: scale(1.02); }
+}
+
+.spin.loop {
+  animation: turn-z var(--d) linear infinite;
+}
+
+@keyframes turn-z {
+  to { transform: rotateZ(360deg); }
+}
+
+.body {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotateZ(var(--a)) translateX(calc(var(--u) * var(--r)));
+}
+
+/* Undo the orbit's rotation and tilt, so each body keeps facing the reader. */
+.facing {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: rotateZ(calc(var(--a) * -1)) rotateX(calc(var(--tilt) * -1));
+}
+
+.facing.loop {
+  animation: facing var(--d) linear infinite;
+}
+
+@keyframes facing {
+  from { transform: rotateZ(calc(var(--a) * -1)) rotateX(calc(var(--tilt) * -1)); }
+  to { transform: rotateZ(calc(var(--a) * -1 - 360deg)) rotateX(calc(var(--tilt) * -1)); }
+}
+
+.facing > svg {
+  position: absolute;
+  width: calc(var(--u) * var(--s));
+  height: calc(var(--u) * var(--s));
+  left: calc(var(--u) * var(--s) / -2);
+  top: calc(var(--u) * var(--s) / -2);
+}
+
+.facing > span {
+  position: absolute;
+  top: calc(var(--u) * var(--s) / 2 + 4px);
+  left: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: clamp(12px, calc(var(--u) * 15), 15px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff;
+}
+
+/* The line joining a body to the core, and the record travelling along it. */
+.tether {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 1px;
+  width: calc(var(--u) * var(--r));
+  background: linear-gradient(90deg, rgb(223 192 138 / 0.75), rgb(223 192 138 / 0.12));
+}
+
+.tether > i {
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  background: #dfc08a;
+  opacity: 0;
+}
+
+.tether > i.loop {
+  animation: inbound 5s ease-in var(--w) infinite;
+}
+
+@keyframes inbound {
+  0% { opacity: 0; transform: none; }
+  15%, 75% { opacity: 1; }
+  90%, 100% { opacity: 0; transform: translateX(calc(var(--u) * var(--r) * -0.85)); }
+}
+
+/* The shared record: the logo's gold square, given depth. */
+.cube {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotateX(-24deg) rotateY(38deg);
+}
+
+.cube.loop {
+  animation: cube 40s linear infinite;
+}
+
+@keyframes cube {
+  from { transform: rotateX(-24deg) rotateY(38deg); }
+  to { transform: rotateX(-24deg) rotateY(398deg); }
+}
+
+.cube > i {
+  --h: calc(var(--u) * 40);
+  position: absolute;
+  inset: calc(var(--h) * -1);
+  width: calc(var(--h) * 2);
+  height: calc(var(--h) * 2);
+  background: linear-gradient(rgb(17 22 41 / 0.28), rgb(17 22 41 / 0.28)) center / 44% 44% no-repeat, var(--c);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+  transform: var(--f) translateZ(var(--h));
+}
+
+/* ——— Travelling between worlds ——— */
+.world {
+  position: relative;
+  overflow: clip;
+  color: #fff;
+  background: linear-gradient(var(--from), var(--sky) 30%, var(--sky) 70%, var(--to));
+}
+
+/* The next surface rising into view: the limb of a planet. */
+.landing {
+  position: absolute;
+  inset-inline: -12%;
+  bottom: -1px;
+  height: clamp(28px, 5vw, 88px);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.rail {
+  display: none;
+}
+
+.rail a[aria-current] i {
+  background: #dfc08a;
+  border-color: #dfc08a;
+  border-radius: 0;
+  transform: scale(1.25);
+}
+
+.rail i {
+  transition: transform 0.3s, border-radius 0.3s, background-color 0.3s;
+}
+
+.rail a > span {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.rail a:hover > span,
+.rail a:focus-visible > span {
+  opacity: 1;
+}
+
+/* Phones hold the planets still; the core and the records moving to it carry on. */
+@media (max-width: 1023px) {
+  .spin.loop,
+  .facing.loop {
+    animation: none;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 620px) {
+  .world {
+    min-height: 150svh;
+  }
+
+  .world-pin {
+    position: sticky;
+    top: 4rem;
+    min-height: calc(100svh - 4rem);
+  }
+
+  .rail {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  @supports (animation-timeline: view()) {
+    html:not([data-lite]) .world {
+      view-timeline: --world;
+    }
+
+    /* Approach, hold while pinned, then fly past. */
+    html:not([data-lite]) .world-camera {
+      animation: fly linear both;
+      animation-timeline: --world;
+      animation-range: cover;
+    }
+
+    /* Nearer layers cross the view faster than distant ones. */
+    html:not([data-lite]) .world .near {
+      animation: near linear both;
+      animation-timeline: --world;
+      animation-range: cover;
+    }
+
+    html:not([data-lite]) .world.sky::before,
+    html:not([data-lite]) .world.sky::after {
+      inset-block: -160px;
+      animation: drift linear both;
+      animation-timeline: --world;
+      animation-range: cover;
+    }
+
+    html:not([data-lite]) .world.sky::after {
+      animation-name: drift-near;
+    }
+
+    html:not([data-lite]) .launch {
+      view-timeline: --launch;
+    }
+
+    html:not([data-lite]) .launch-camera {
+      animation: launch linear both;
+      animation-timeline: --launch;
+      animation-range: exit;
+    }
+
+    html:not([data-lite]) .trajectory {
+      stroke-dasharray: 1;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 50%;
+    }
+  }
+}
+
+@keyframes fly {
+  0% { opacity: 0; transform: scale(0.45); }
+  30% { opacity: 1; }
+  40%, 60% { opacity: 1; transform: none; }
+  74% { opacity: 0.9; }
+  92%, 100% { opacity: 0; transform: scale(1.75); }
+}
+
+@keyframes near {
+  from { transform: translateY(90px); }
+  to { transform: translateY(-90px); }
+}
+
+@keyframes drift {
+  from { transform: translateY(50px); }
+  to { transform: translateY(-50px); }
+}
+
+@keyframes drift-near {
+  from { transform: translateY(150px); }
+  to { transform: translateY(-150px); }
+}
+
+@keyframes launch {
+  to { opacity: 0; transform: scale(1.6); }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ——— Micro-interactions ——— */
+.btn {
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary:hover {
+  box-shadow: 4px 4px 0 rgb(223 192 138 / 0.35);
+  transform: translate(-2px, -2px);
+}
+
+/* Rows and cards: the logo's loose point becomes a square when chosen. */
+.snap::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #8d95a2;
+  transition: border-radius 0.25s, background-color 0.25s, transform 0.25s;
+}
+
+:is(a, li):hover > .snap::before,
+a:focus-visible > .snap::before {
+  border-radius: 0;
+  background: #c58d3e;
+  transform: scale(1.3);
+}
+
+.shot img {
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+article:hover .shot img {
+  transform: scale(1.045);
+}

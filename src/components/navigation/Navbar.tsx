@@ -24,8 +24,8 @@ const topLinkClass = (active: boolean) =>
     'relative inline-flex items-center gap-1 py-2 text-sm font-medium transition-colors',
     'after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-center after:bg-gold-500 after:transition-transform after:duration-300',
     active
-      ? 'text-navy-950 after:scale-x-100'
-      : 'text-charcoal-600 after:scale-x-0 hover:text-navy-950 hover:after:scale-x-100',
+      ? 'text-white after:scale-x-100'
+      : 'text-navy-200 after:scale-x-0 hover:text-white hover:after:scale-x-100',
   )
 
 /** Moves focus between links inside a menu panel with arrow / Home / End keys. */
@@ -172,8 +172,8 @@ export function Navbar() {
         ref={headerRef}
         onMouseLeave={closeOnLeave}
         className={cn(
-          'sticky top-0 z-nav border-b bg-canvas transition-[box-shadow,border-color] duration-400',
-          scrolled || openMenu ? 'border-navy-200' : 'border-transparent',
+          'sticky top-0 z-nav border-b bg-navy-950 transition-[box-shadow,border-color] duration-400',
+          scrolled || openMenu ? 'border-navy-700' : 'border-transparent',
         )}
       >
         <div
@@ -182,7 +182,7 @@ export function Navbar() {
             scrolled ? 'h-16' : 'h-16 lg:h-20',
           )}
         >
-          <Logo />
+          <Logo onDark />
 
           <nav aria-label={t.nav.primary} className="hidden items-center gap-7 lg:flex">
             {menuTrigger('services', t.nav.services)}
@@ -199,7 +199,7 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <LanguageSwitch className="hidden sm:inline-flex" />
+            <LanguageSwitch onDark className="hidden sm:inline-flex" />
             <Button to="/book-consultation" className="group hidden sm:inline-flex">
               {t.common.bookConsultation}
               <ArrowRight
@@ -212,7 +212,7 @@ export function Navbar() {
               type="button"
               className={cn(
                 'inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors duration-300 lg:hidden',
-                mobileOpen ? 'bg-gold-500' : 'bg-navy-950',
+                mobileOpen ? 'bg-gold-500' : 'bg-navy-800',
               )}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"

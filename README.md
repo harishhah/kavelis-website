@@ -190,6 +190,15 @@ Additional principles:
 - No teal/mint palette, neon gradients, glassmorphism, or particle effects
 - Reduced-motion support and visible focus states
 
+## The worlds (animated diagrams)
+
+The homepage journey and the service page headers use six diagrams in `src/components/worlds/`, driven by `src/styles/worlds.css`. There is no animation library.
+
+- Text and diagram labels: `src/i18n/pages/worlds.ts`. Order, colours, and linked services: `src/data/worlds.ts`.
+- Give every looping animation the `loop` class. `<Stage>` pauses loops that are off screen, and they stop for visitors who prefer reduced motion and on low-powered devices.
+- Animate only `transform` and `opacity`. Scroll effects use CSS scroll timelines; browsers without them show the same scenes standing still.
+- Never hide or delay text for an effect.
+
 ## Deployment
 
 ### Netlify

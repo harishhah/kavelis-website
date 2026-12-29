@@ -6,8 +6,8 @@ import { ArrowLink } from '@/components/ui/ArrowLink'
 import { ProjectCard } from '@/components/ui/ProjectCard'
 import { Container } from '@/components/ui/Section'
 
-/** HydroSeal ERP in detail, then a store and both reports. Show Tote is already in the hero. */
-const shown = ['halal-world-depot', 'regional-sales-dashboard', 'inkline-apparel', 'fleet-cost-maintenance-dashboard']
+/** HydroSeal ERP in detail, then a store and both reports. */
+const shown = ['halal-world-depot', 'regional-sales-dashboard', 'show-tote', 'fleet-cost-maintenance-dashboard']
 
 export function SelectedWork() {
   const copy = usePageCopy(homeCopy).work
@@ -16,7 +16,7 @@ export function SelectedWork() {
   const erp = projects.find((project) => project.id === 'hydroseal-erp')
 
   return (
-    <section id="work" className="bg-navy-950 py-16 text-white md:py-24">
+    <section id="work" className="sky bg-navy-950 py-16 text-white md:py-24">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
           <div>

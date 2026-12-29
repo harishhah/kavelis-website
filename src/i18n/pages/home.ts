@@ -7,7 +7,6 @@ export const homeCopy = definePageCopy(
       title: 'Custom software that makes business work better.',
       lead: 'Kavelis is a software development company and technology partner. We build ERP systems, SaaS products, and WordPress websites, then help the right customers find them.',
       audience: 'For startups, growing companies, and established businesses in the Gulf, the UK, the USA, and beyond.',
-      caption: 'A live Shopify store built by Kavelis, where shoppers check which bags their venue allows.',
       secondary: 'Explore Our Work',
     },
     problems: {
@@ -75,7 +74,6 @@ export const homeCopy = definePageCopy(
       title: 'برمجيات مخصّصة تجعل عملك يسير بشكل أفضل.',
       lead: 'Kavelis شركة تطوير برمجيات وشريك تقني. نبني أنظمة ERP ومنتجات SaaS ومواقع ووردبريس، ثم نساعد العملاء المناسبين على الوصول إليها.',
       audience: 'للشركات الناشئة والنامية والقائمة في الخليج وبريطانيا والولايات المتحدة وغيرها.',
-      caption: 'متجر Shopify يعمل فعليًا من بناء Kavelis، يعرف فيه المتسوّق الحقائب المسموح بها في مكان الفعالية.',
       secondary: 'استكشف أعمالنا',
     },
     problems: {

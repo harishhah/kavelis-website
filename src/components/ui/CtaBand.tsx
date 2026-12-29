@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { Arcs } from '@/components/worlds/Arcs'
 import { Container } from '@/components/ui/Section'
 import { useI18n } from '@/i18n'
 
@@ -29,7 +30,8 @@ export function CtaBand({
   primaryLabel ??= t.common.startProject
   secondaryLabel ??= t.nav.allServices
   return (
-    <section className="bg-gold-500 py-12 md:py-16">
+    <section className="relative isolate overflow-hidden bg-gold-500 py-12 md:py-16">
+      <Arcs onGold className="-top-40 start-[38%] -z-10 w-[38rem] opacity-35" />
       <Container>
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
